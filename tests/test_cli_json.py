@@ -35,6 +35,17 @@ class Plain(unittest.TestCase):
         json.dumps(out)
 
 
+class Scrubbing(unittest.TestCase):
+    def test_a_user_name_that_matches_a_field_name_does_not_rename_the_field(self):
+        fake = [checks.Check("a", "Alpha", "System", lambda: checks.Result(checks.OK, "logged in as status"))]
+        with mock.patch.object(checks, "CHECKS", fake), \
+                mock.patch("mintcare.report.getpass.getuser", return_value="status"):
+            _rc, d = data("scan", "--json")
+        self.assertEqual(set(d["checks"][0]), {"id", "title", "category", "status", "summary", "fix"})
+        self.assertEqual(d["checks"][0]["status"], "ok")
+        self.assertEqual(d["checks"][0]["summary"], "logged in as user")
+
+
 class Security(unittest.TestCase):
     def patches(self, audit_status="ok"):
         return (mock.patch.object(ports, "firewall_enabled", return_value=True),
