@@ -31,6 +31,18 @@ Drive SMART health, temperatures, throttling and boot time.
 .BR space " [" PATH ]
 Largest folders and files, and the number of Timeshift snapshots.
 .TP
+.B security
+Firewall state, listening ports, security checks and devices seen on the network.
+.TP
+.BR packages " [" \-\-top " N]"
+Largest packages, held packages, installed kernels and recent package changes.
+.TP
+.BR boot " [" \-\-top " N]"
+Boot time and the slowest start-up services.
+.TP
+.B flatpak
+Flatpak apps, how tightly each is sandboxed, and available updates.
+.TP
 .BR report " [" \-o " FILE] [" \-\-personal ]
 Write an HTML health report. Personal details are removed unless \-\-personal is given.
 .TP
@@ -39,6 +51,15 @@ The scheduled check-up: scan, safe user-level cleaning, desktop notification.
 .TP
 .B backup
 Back up the folders chosen on the Backup page now (what the backup timer runs).
+.SH JSON OUTPUT
+.B scan, tweaks, clean, hardware, space, security, packages, boot
+and
+.B flatpak
+accept
+.B \-\-json
+and print the result as JSON. Host name, user name, addresses and drive serial numbers are removed unless
+.B \-\-personal
+is also given. \-\-json only reads: it cannot be combined with \-\-fix, \-\-apply, \-\-revert or \-\-run.
 .SH OPTIONS
 .TP
 .B \-\-tray

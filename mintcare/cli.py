@@ -1,7 +1,10 @@
 """Command-line interface: scripting and headless use."""
 
 import argparse
+import dataclasses
+import json
 import sys
+from pathlib import Path
 
 from . import __version__, checks, cleaner, tweaks
 from .runner import run_steps
@@ -16,14 +19,51 @@ def c(status, text):
     return f"{COLORS[status]}{text}{RESET}" if sys.stdout.isatty() else text
 
 
+def plain(o):
+    """Turn what the data modules return (dataclasses, tuples, sets, paths) into plain JSON types."""
+    if dataclasses.is_dataclass(o) and not isinstance(o, type):
+        return plain(dataclasses.asdict(o))
+    if isinstance(o, dict):
+        return {str(k): plain(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [plain(v) for v in o]
+    if isinstance(o, set):
+        return [plain(v) for v in sorted(o)]
+    if isinstance(o, Path):
+        return str(o)
+    return o
+
+
+def emit(args, data):
+    """Print data as JSON. Names, paths, IP and MAC addresses are scrubbed unless --personal was given,
+    the same rule the report follows."""
+    from .report import _scrub
+    print(_scrub(json.dumps(plain(data), indent=2, ensure_ascii=False), not args.personal))
+    return 0
+
+
+def add_json(parser):
+    parser.add_argument("--json", action="store_true", help="print the result as JSON")
+    parser.add_argument("--personal", action="store_true",
+                        help="with --json: keep hostname, user name, addresses and serial numbers")
+
+
 def cmd_scan(args):
+    if args.json and args.fix:
+        sys.exit("--json cannot be combined with --fix")
     results = []
     for chk in checks.CHECKS:
         r = chk.run()
         results.append((chk, r))
-        fix = f"  [fix: {r.fix.label}]" if r.fix and r.status != "ok" else ""
-        print(f" {c(r.status, SYMBOL[r.status])} {chk.title:<28} {r.summary}{fix}")
+        if not args.json:
+            fix = f"  [fix: {r.fix.label}]" if r.fix and r.status != "ok" else ""
+            print(f" {c(r.status, SYMBOL[r.status])} {chk.title:<28} {r.summary}{fix}")
     bad = [(k, r) for k, r in results if r.status in ("warn", "fail")]
+    if args.json:
+        emit(args, {"issues": len(bad), "checks": [
+            {"id": k.id, "title": k.title, "category": k.category, "status": r.status, "summary": r.summary,
+             "fix": r.fix.label if r.fix and r.status != "ok" else None} for k, r in results]})
+        return 1 if any(r.status == "fail" for _x, r in results) else 0
     print(f"\n{len(bad)} issue(s) found.")
     if args.fix:
         fixable = [(k, r) for k, r in bad if r.fix and r.fix.kind in ("root", "user", "tweak")]
@@ -38,7 +78,13 @@ def cmd_scan(args):
 
 
 def cmd_tweaks(args):
+    if args.json and (args.apply or args.revert):
+        sys.exit("--json only lists the tweaks; it cannot be combined with --apply or --revert")
     if not args.apply and not args.revert:
+        if args.json:
+            return emit(args, [{"id": t.id, "title": t.title, "category": t.category,
+                                "state": t.state() if t.available() else "n/a", "recommended": t.recommended,
+                                "revertible": bool(t.revert), "needs_root": not t.user} for t in tweaks.TWEAKS])
         for t in tweaks.TWEAKS:
             st = t.state() if t.available() else "n/a"
             rec = "*" if t.recommended else " "
@@ -75,11 +121,17 @@ def cmd_tweaks(args):
 
 def cmd_clean(args):
     items = [i for i in cleaner.ITEMS if i.available()]
-    scripts = {}
+    scripts, rows = {}, []
     for i in items:
         size, detail, scripts[i.id] = cleaner.measure(i)
-        mark = "x" if i.default else " "
-        print(f" [{mark}] {i.id:<11} {human(size) if size else '—':>9}  {i.title}: {detail}")
+        rows.append({"id": i.id, "title": i.title, "bytes": size, "detail": detail, "default": i.default})
+        if not args.json:
+            mark = "x" if i.default else " "
+            print(f" [{mark}] {i.id:<11} {human(size) if size else '—':>9}  {i.title}: {detail}")
+    if args.json:
+        if args.run:
+            sys.exit("--json only lists what can be cleaned; it cannot be combined with --run")
+        return emit(args, rows)
     if not args.run:
         print("\nRun with --run to clean the [x] items, or --run ID... for specific ones.")
         return 0
@@ -91,6 +143,16 @@ def cmd_clean(args):
 
 def cmd_hardware(args):
     from . import hardware, boot
+    if args.json:
+        drives = hardware.drives()
+        if not args.personal:
+            for d in drives:
+                d["serial"] = ""                 # serial numbers identify the machine, like the report
+        return emit(args, {
+            "inventory": [{"kind": k, "name": n, "detail": d} for k, n, d in hardware.inventory()],
+            "drives": drives, "temperatures": hardware.sensors(),
+            "throttling": [{"component": comp, "status": lvl, "detail": t} for comp, lvl, t in hardware.throttling()],
+            "boot": {"times": boot.times(), "slowest": boot.blame(8)}})
     for kind, name, detail in hardware.inventory():
         print(f"{kind:9} {name}" + (f"  ({detail})" if detail else ""))
     print()
@@ -123,6 +185,13 @@ def cmd_space(args):
     from . import space
     root = args.path or space.HOME
     tree, big = space.scan_tree(root)
+    if args.json:
+        snaps, note = space.snapshots()
+        return emit(args, {
+            "path": root, "bytes": tree.size, "files": tree.files,
+            "children": [{"name": n.name, "bytes": n.size, "is_dir": n.is_dir} for n in tree.children[:15]],
+            "largest_files": [{"bytes": size, "path": path} for size, path, _m in big[:15]],
+            "timeshift": {"snapshots": len(snaps), "note": note}})
     print(f"{root}: {human(tree.size)} in {tree.files:,} files\n")
     for c in tree.children[:15]:
         pct = 100 * c.size / tree.size if tree.size else 0
@@ -176,6 +245,94 @@ def cmd_backup(args):
     return rc
 
 
+def cmd_security(args):
+    from . import lan, ports, secaudit
+    fw = ports.firewall_enabled()
+    listening = ports.listeners()
+    findings = [{"status": st, "title": title, "detail": detail}
+                for st, title, detail, *_rest in secaudit.audit()]
+    findings += [{"status": st, "title": title, "detail": detail} for st, title, detail, *_rest in secaudit.system_items()]
+    devices = lan.neighbours()
+    rc = 1 if any(f["status"] == "fail" for f in findings) else 0
+    if args.json:
+        emit(args, {"firewall": fw, "listening": listening, "findings": findings, "network_devices": devices})
+        return rc
+    print(f"Firewall: {'on' if fw else 'off'}")
+    print(f"\nListening ({len(listening)}):")
+    for li in listening:
+        print(f"  {li.proto:<4} {li.address}:{li.port:<6} {li.process}")
+    print("\nChecks:")
+    for f in findings:
+        print(f" {c(f['status'], SYMBOL[f['status']])} {f['title']:<22} {f['detail']}")
+    print(f"\n{len(devices)} device(s) seen on your network.")
+    return rc
+
+
+def cmd_packages(args):
+    from . import packages
+    n = args.top
+    largest = [{"name": name, "bytes": size, "version": info.get("version", ""), "section": info.get("section", "")}
+               for size, name, info in packages.largest(n=n)]
+    held = packages.held()
+    kernels = [{"version": k["version"], "running": k["running"], "newest": k["newest"], "bytes": k["size"]}
+               for k in packages.kernels()]
+    recent = [{"date": e["date"], "installed": [x["pkg"] for x in e["install"]],
+               "upgraded": len(e["upgrade"]), "removed": len(e["remove"]) + len(e["purge"])}
+              for e in packages.history()[:10]]
+    if args.json:
+        return emit(args, {"largest": largest, "held": held, "kernels": kernels, "recent_changes": recent})
+    print("Largest packages:")
+    for r in largest:
+        print(f" {human(r['bytes']):>9}  {r['name']} {r['version']}")
+    print(f"\nHeld back: {', '.join(held) if held else 'none'}")
+    print("\nKernels:")
+    for k in kernels:
+        tag = " (running)" if k["running"] else " (newest)" if k["newest"] else ""
+        print(f" {human(k['bytes']):>9}  {k['version']}{tag}")
+    print("\nRecent changes:")
+    for r in recent:
+        print(f"  {r['date']}  +{len(r['installed'])} installed, {r['upgraded']} upgraded, {r['removed']} removed")
+    return 0
+
+
+def cmd_boot(args):
+    from . import boot
+    times, slow, chain = boot.times(), boot.blame(args.top), boot.critical_chain()
+    if args.json:
+        return emit(args, {"times": times, "slowest": slow, "critical_chain": chain})
+    if times.get("total"):
+        print(f"Boot: {times['total']:.1f} s  (" +
+              ", ".join(f"{k} {v:.1f}s" for k, v in times.items() if k != "total") + ")")
+    else:
+        print("No boot timing is available.")
+    for r in slow:
+        flag = " [blocks boot]" if r["critical"] else ""
+        print(f"  {r['secs']:6.2f}s  {r['unit']}{flag}")
+    return 0
+
+
+def cmd_flatpak(args):
+    from . import flatpaks
+    if not flatpaks.available():
+        if args.json:
+            return emit(args, {"available": False, "apps": [], "updates": 0})
+        print("Flatpak is not installed.")
+        return 0
+    rows = []
+    for a in flatpaks.apps():
+        rating, score, why = flatpaks.risk(a["perms"])
+        rows.append({"id": a["id"], "name": a["name"], "version": a["version"], "origin": a["origin"],
+                     "install": a["install"], "size": a["size"], "sandbox": rating, "loosened": why})
+    updates = flatpaks.updates_available()
+    if args.json:
+        return emit(args, {"available": True, "apps": rows, "updates": updates})
+    for r in rows:
+        extra = f"  loosened: {', '.join(r['loosened'])}" if r["loosened"] else ""
+        print(f" {r['sandbox']:<8} {r['name']:<24} {r['version']:<12} {r['size']:>10}{extra}")
+    print(f"\n{len(rows)} app(s), {updates} update(s) available.")
+    return 0
+
+
 def cmd_alerts(args):
     from . import alerts
     for text in alerts.check_now():
@@ -199,7 +356,9 @@ def main(argv):
     g = t.add_mutually_exclusive_group()
     g.add_argument("--apply", nargs="+", metavar="ID")
     g.add_argument("--revert", nargs="+", metavar="ID")
-    sub.add_parser("hardware", help="disk SMART health, temperatures and boot time")
+    add_json(s)
+    add_json(t)
+    add_json(sub.add_parser("hardware", help="disk SMART health, temperatures and boot time"))
     sb = sub.add_parser("support-bundle", help="zip of the health report, hardware and activity for asking for help")
     sb.add_argument("-o", "--output", help="file to write (default: MintCare-support-<date>.zip)")
     sub.add_parser("backup", help="back up your personal folders now (used by the backup timer)")
@@ -212,12 +371,23 @@ def main(argv):
     sub.add_parser("guard", help="watch decoy files and check new downloads (used by the guard service)")
     sp = sub.add_parser("space", help="what's using disk space")
     sp.add_argument("path", nargs="?", help="folder to analyse (default: your home)")
+    add_json(sp)
     cl = sub.add_parser("clean", help="show or remove junk")
     cl.add_argument("--run", nargs="*", metavar="ID",
                     help="clean the default items (no IDs) or the listed ones")
+    add_json(cl)
+    add_json(sub.add_parser("security", help="firewall, listening ports, security checks and network devices"))
+    pk = sub.add_parser("packages", help="largest packages, held packages, kernels and recent changes")
+    pk.add_argument("--top", type=int, default=15, metavar="N", help="how many large packages to list (default 15)")
+    add_json(pk)
+    bt = sub.add_parser("boot", help="boot time and the slowest start-up services")
+    bt.add_argument("--top", type=int, default=8, metavar="N", help="how many services to list (default 8)")
+    add_json(bt)
+    add_json(sub.add_parser("flatpak", help="Flatpak apps, how tightly each is sandboxed, and updates"))
     a = ap.parse_args(argv)
     if a.cmd == "clean" and a.run == []:
         a.run = ["default"]
     return {"scan": cmd_scan, "tweaks": cmd_tweaks, "clean": cmd_clean, "hardware": cmd_hardware, "support-bundle": cmd_support_bundle, "space": cmd_space,
             "maintain": cmd_maintain, "report": cmd_report, "backup": cmd_backup, "alerts": cmd_alerts,
-            "guard": cmd_guard}[a.cmd](a)
+            "guard": cmd_guard, "security": cmd_security, "packages": cmd_packages, "boot": cmd_boot,
+            "flatpak": cmd_flatpak}[a.cmd](a)
