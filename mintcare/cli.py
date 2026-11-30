@@ -34,11 +34,22 @@ def plain(o):
     return o
 
 
-def emit(args, data):
-    """Print data as JSON. Names, paths, IP and MAC addresses are scrubbed unless --personal was given,
-    the same rule the report follows."""
+def scrubbed(o):
+    """The same data with every text value scrubbed (names, paths, IP and MAC addresses). Field names are left
+    alone, so a user or host name that matches one can't rename a field."""
     from .report import _scrub
-    print(_scrub(json.dumps(plain(data), indent=2, ensure_ascii=False), not args.personal))
+    if isinstance(o, dict):
+        return {k: scrubbed(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [scrubbed(v) for v in o]
+    return _scrub(o, True) if isinstance(o, str) else o
+
+
+def emit(args, data):
+    """Print data as JSON. Personal details are scrubbed unless --personal was given, the same rule the report
+    follows."""
+    data = plain(data)
+    print(json.dumps(data if args.personal else scrubbed(data), indent=2, ensure_ascii=False))
     return 0
 
 
