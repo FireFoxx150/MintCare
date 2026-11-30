@@ -496,8 +496,25 @@ def hidden_tips():
 
 
 def set_tip_hidden(check_id, hidden):
-    """Hide or show one tip (an info-level check). Warnings and problems are never hidden."""
+    """Hide or show one tip (an info-level check)."""
     st = load_settings()
     ids = [c for c in st.get("hidden_tips", []) if c != check_id]
     st["hidden_tips"] = ids + [check_id] if hidden else ids
+    save_settings(st)
+
+
+def dismissed_checks():
+    """{check id: summary} of the warnings and problems the user dismissed."""
+    raw = load_settings().get("dismissed_checks", {})
+    return {k: v for k, v in raw.items() if isinstance(v, str)} if isinstance(raw, dict) else {}
+
+
+def set_check_dismissed(check_id, summary):
+    """Dismiss a check while it still says `summary`, or bring it back when `summary` is None."""
+    st = load_settings()
+    raw = st.get("dismissed_checks", {})
+    cur = {k: v for k, v in raw.items() if k != check_id} if isinstance(raw, dict) else {}
+    if summary is not None:
+        cur[check_id] = summary
+    st["dismissed_checks"] = cur
     save_settings(st)
