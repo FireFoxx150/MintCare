@@ -16,6 +16,7 @@ from .gui import STATUS_ICON, STATUS_WORD, card, hbox, icon, label, list_card, p
 
 class SecurityPage:
     def _build_security(self):
+        self.root_port_names = {}
         page = vbox(14, "page")
         page.pack_start(self.page_header(
             "security-high-symbolic", _("Security"),

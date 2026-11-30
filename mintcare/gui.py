@@ -238,16 +238,10 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         self.check_results = {}
         self._action_buttons = []
         self._queue = []
-        self._diag_buttons = []
         self._tweak_initial = {}
         self.sampler = Sampler()
-        self._hw_loaded = self._boot_loaded = self._sensor_busy = self._fp_loaded = False
-        self._fp_open = set()
-        self._space_loaded = False
-        self._space_cancel = threading.Event()
-        self._sw_loaded = self._sec_loaded = False
+        self._loaded = set()           # pages whose data has been loaded (they load on first visit)
         self.update_info = None
-        self.root_port_names = {}
 
         self._gtk_settings = Gtk.Settings.get_default()
         self._system_dark = theme.system_is_dark(self._gtk_settings)
@@ -262,22 +256,8 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
 
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE,
                                transition_duration=160)
-        self.stack.add_named(self._build_dashboard(), "dashboard")
-        self.stack.add_named(self._build_diagnose(), "diagnose")
-        self.stack.add_named(self._build_optimise(), "optimise")
-        self.stack.add_named(self._build_clean(), "clean")
-        self.stack.add_named(self._build_space(), "space")
-        self.stack.add_named(self._build_software(), "software")
-        self.stack.add_named(self._build_packages(), "packages")
-        self.stack.add_named(self._build_flatpak(), "flatpak")
-        self.stack.add_named(self._build_processes(), "processes")
-        self.stack.add_named(self._build_hardware(), "hardware")
-        self.stack.add_named(self._build_security(), "security")
-        self.stack.add_named(self._build_troubleshoot(), "troubleshoot")
-        self.stack.add_named(self._build_startup(), "startup")
-        self.stack.add_named(self._build_backup(), "backup")
-        self.stack.add_named(self._build_maintenance(), "maintenance")
-        self.stack.add_named(self._build_log(), "log")
+        for key, _title, _icon in NAV:                 # one _build_<key> method per page, in sidebar order
+            self.stack.add_named(getattr(self, f"_build_{key}")(), key)
 
         body = hbox(0)
         body.pack_start(self._build_sidebar(), False, False, 0)
@@ -957,6 +937,13 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             GLib.idle_add(lambda: done(res) and False)
         threading.Thread(target=target, daemon=True).start()
 
+    def _first_visit(self, name):
+        """True the first time a page is opened: pages load their data then, not at start-up."""
+        if name in self._loaded:
+            return False
+        self._loaded.add(name)
+        return True
+
     def _on_page(self, stack, _pspec):
         name = stack.get_visible_child_name()
         if name == "maintenance":
@@ -967,19 +954,15 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             self.load_journal()
         if name == "backup":
             self._restic_refresh()
-        if name == "hardware" and not self._hw_loaded:
-            self._hw_loaded = True
+        if name == "hardware" and self._first_visit(name):
             self.load_drives()
             self._poll_sensors(force=True)
-        elif name == "space" and not self._space_loaded:
-            self._space_loaded = True
+        elif name == "space" and self._first_visit(name):
             self.scan_folders(space.HOME)
             self.load_snapshots()
-        elif name == "software" and not self._sw_loaded:
-            self._sw_loaded = True
+        elif name == "software" and self._first_visit(name):
             self.load_software()
-        elif name == "security" and not self._sec_loaded:
-            self._sec_loaded = True
+        elif name == "security" and self._first_visit(name):
             self.load_security()
         elif name == "packages" and getattr(self, "pkg_data", None) is None and not getattr(self, "_pkg_loading", False):
             self._pkg_loading = True
@@ -990,11 +973,9 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             self._poll_procs(True)
         elif name == "troubleshoot":
             self.load_troubleshoot()
-        elif name == "flatpak" and not self._fp_loaded:
-            self._fp_loaded = True
+        elif name == "flatpak" and self._first_visit(name):
             self.load_flatpaks(check_updates=True)
-        elif name == "startup" and not self._boot_loaded:
-            self._boot_loaded = True
+        elif name == "startup" and self._first_visit(name):
             self.load_boot()
 
     def log(self, text):
@@ -1193,6 +1174,73 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             if done_cb:
                 done_cb(results or {})
         self.in_thread(status, lambda: self.execute(steps, list(user_steps), heading, snap), done)
+
+    # ------------------------------------------------------------ shared by several pages
+
+    def _launch(self, cmd):
+        try:
+            subprocess.Popen([cmd], start_new_session=True)
+        except OSError as e:
+            self.set_status(_('Could not start {0}: {1}').format(cmd, e), bad=True)
+
+    def _open_uri(self, uri):
+        try:
+            Gio.AppInfo.launch_default_for_uri(uri, None)
+        except GLib.Error as e:
+            self.log(_('Could not open {0}: {1}').format(uri, e.message))
+
+    def _app_icon(self, name):
+        img = None
+        if name and os.path.isabs(name):
+            pixbuf = _thumbnail(name, 28)              # the same size limit as the duplicate list's thumbnails
+            img = Gtk.Image.new_from_pixbuf(pixbuf) if pixbuf is not None else None
+        elif name and Gtk.IconTheme.get_default().has_icon(name):
+            img = Gtk.Image.new_from_icon_name(name, Gtk.IconSize.DND)
+            img.set_pixel_size(28)
+        if img is None:
+            img = icon("application-x-executable-symbolic", Gtk.IconSize.LARGE_TOOLBAR, "tile-ico")
+        return img
+
+    def _legend(self, name, color):
+        b = hbox(5)
+        dot = Gtk.DrawingArea()
+        dot.set_size_request(8, 8)
+        dot.set_valign(Gtk.Align.CENTER)
+
+        def draw(_w, cr, col=color):
+            from .widgets import rgb
+            cr.set_source_rgba(*rgb(col))
+            cr.arc(4, 4, 4, 0, 6.3)
+            cr.fill()
+        dot.connect("draw", draw)
+        b.pack_start(dot, False, False, 0)
+        b.pack_start(label(name, ("faint", "mono")), False, False, 0)
+        return b
+
+    def _pick_from(self, folder, title, everything=None):
+        """File chooser rooted at `folder`. Returns a list of paths, [folder] for `everything`, or None."""
+        d = Gtk.FileChooserDialog(title=title, transient_for=self, action=Gtk.FileChooserAction.OPEN,
+                                  select_multiple=True)
+        d.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
+        if everything:
+            d.add_button(everything, 2)
+        d.add_button(_("Restore selected"), Gtk.ResponseType.OK)
+        d.set_current_folder(folder)
+        resp = d.run()
+        paths = d.get_filenames()
+        d.destroy()
+        if resp == 2:
+            return [folder]
+        return paths if resp == Gtk.ResponseType.OK and paths else None
+
+    def _pick_folder(self, title, start=None):
+        d = Gtk.FileChooserDialog(title=title, transient_for=self, action=Gtk.FileChooserAction.SELECT_FOLDER)
+        css(d, "mintcare")
+        d.add_buttons(_("Cancel"), Gtk.ResponseType.CANCEL, _("Choose"), Gtk.ResponseType.OK)
+        d.set_current_folder(start or "/mnt" if os.path.isdir("/mnt") else str(Path.home()))
+        resp, path = d.run(), d.get_filename()
+        d.destroy()
+        return path if resp == Gtk.ResponseType.OK else None
 
     # ------------------------------------------------------------ tray, report, about
 

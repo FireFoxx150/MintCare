@@ -3,6 +3,7 @@
 import os
 import shutil
 import subprocess
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -19,6 +20,7 @@ from .gui import _thumbnail, card, css, hbox, icon, label, list_card, pill, scro
 
 class SpacePage:
     def _build_space(self):
+        self._space_cancel = threading.Event()
         page = vbox(14, "page")
         page.pack_start(self.page_header(
             "drive-multidisk-symbolic", _("Disk space"),
@@ -618,22 +620,6 @@ class SpacePage:
             row.add(b)
             self.snap_list.add(row)
         self.snap_list.show_all()
-
-    def _pick_from(self, folder, title, everything=None):
-        """File chooser rooted at `folder`. Returns a list of paths, [folder] for `everything`, or None."""
-        d = Gtk.FileChooserDialog(title=title, transient_for=self, action=Gtk.FileChooserAction.OPEN,
-                                  select_multiple=True)
-        d.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
-        if everything:
-            d.add_button(everything, 2)
-        d.add_button(_("Restore selected"), Gtk.ResponseType.OK)
-        d.set_current_folder(folder)
-        resp = d.run()
-        paths = d.get_filenames()
-        d.destroy()
-        if resp == 2:
-            return [folder]
-        return paths if resp == Gtk.ResponseType.OK and paths else None
 
     def restore_timeshift_file(self, name):
         root = space.snapshot_root(name)
