@@ -32,6 +32,20 @@ class WindowMethodNames(unittest.TestCase):
         repeated = sorted(k for k, v in collections.Counter(names).items() if v > 1)
         self.assertEqual(repeated, [])
 
+    def test_every_sidebar_page_has_a_build_method(self):
+        """The window builds each page by calling _build_<key> for every key in NAV."""
+        gui = pathlib.Path(PKG, "gui.py").read_text(encoding="utf-8")
+        nav = next(n for n in ast.parse(gui).body
+                   if isinstance(n, ast.Assign) and any(getattr(t, "id", "") == "NAV" for t in n.targets))
+        keys = [elt.elts[0].value for elt in nav.value.elts]
+        names = set()
+        for file, cls in CLASSES.items():
+            tree = ast.parse(pathlib.Path(PKG, file).read_text(encoding="utf-8"))
+            node = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == cls)
+            names |= {n.name for n in node.body if isinstance(n, ast.FunctionDef)}
+        self.assertEqual([k for k in keys if f"_build_{k}" not in names], [])
+        self.assertEqual(len(keys), len(set(keys)))
+
 
 if __name__ == "__main__":
     unittest.main()
