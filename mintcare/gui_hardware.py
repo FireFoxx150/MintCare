@@ -15,6 +15,7 @@ from .gui import GPU_HOT_C, GPU_HOT_SAMPLES, STATUS_ICON, card, hbox, icon, labe
 
 class HardwarePage:
     def _build_hardware(self):
+        self._sensor_busy = False
         page = vbox(14, "page")
         page.pack_start(self.page_header(
             "drive-harddisk-symbolic", _("Hardware Health"),
