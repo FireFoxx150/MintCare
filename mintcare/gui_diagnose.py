@@ -30,7 +30,7 @@ class DiagnosePage:
         def work():
             if fresh:
                 checks.forget_flatpak_count()        # a user's Rescan asks for the Flatpak count again
-            return {c.id: c.run() for c in checks.CHECKS}
+            return checks.apply_dismissals({c.id: c.run() for c in checks.CHECKS}, maintenance.dismissed_checks())
 
         def done(res):
             if res is None:
@@ -81,6 +81,17 @@ class DiagnosePage:
             if row is not None and hasattr(row, "toggle_details"):
                 row.toggle_details(force=True)
 
+    def _dismiss_check(self, cid, res):
+        """Dismiss a warning (until its message changes), or restore one that was dismissed."""
+        if res.original is not None:
+            maintenance.set_check_dismissed(cid, None)
+            self.check_results[cid] = res.original
+        else:
+            maintenance.set_check_dismissed(cid, res.summary)
+            self.check_results[cid] = checks.Result(checks.OK, res.summary, None, original=res)
+        self._render_diagnose()
+        self._update_overview()
+
     def _toggle_hidden_tips(self):
         self._show_hidden = not getattr(self, "_show_hidden", False)
         self._render_diagnose()
@@ -103,14 +114,25 @@ class DiagnosePage:
                                    primary=res.status in (checks.WARN, checks.FAIL))
             self._diag_buttons.append(b)
             box.pack_end(b, False, False, 0)
-        if res.status == checks.INFO:                  # tips can be hidden; warnings and problems never are
+        if res.status in (checks.WARN, checks.FAIL) or res.original is not None:
+            gone = res.original is not None              # a dismissed warning stays listed, marked, until restored
+            db = self.action_button(_("Restore") if gone else _("Dismiss"),
+                                    lambda c=check, r=res: self._dismiss_check(c.id, r), icon_name=None)
+            db.set_tooltip_text(_("Show this warning again") if gone else
+                                _("Hide this warning until it says something different"))
+            self._diag_buttons.append(db)
+            box.pack_end(db, False, False, 0)
+        if res.status == checks.INFO:                  # tips can be hidden
             hiding = check.id not in set(maintenance.hidden_tips())
             tb = self.action_button(_("Hide this tip") if hiding else _("Show again"),
                                     lambda cid=check.id, h=hiding: (maintenance.set_tip_hidden(cid, h),
                                                                     self._render_diagnose()), icon_name=None)
             self._diag_buttons.append(tb)
             box.pack_end(tb, False, False, 0)
-        box.pack_end(pill(STATUS_WORD[res.status], cls), False, False, 0)
+        if res.original is not None:
+            box.pack_end(pill(_("Dismissed"), "dim"), False, False, 0)
+        else:
+            box.pack_end(pill(STATUS_WORD[res.status], cls), False, False, 0)
         outer.pack_start(box, False, False, 0)
         if has_details:
             chev = icon("pan-end-symbolic", Gtk.IconSize.MENU, "faint")
