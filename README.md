@@ -120,6 +120,11 @@ mintcare tweaks [--apply ID... | --apply recommended | --apply profile:gaming | 
 mintcare clean [--run [ID...]]
 mintcare hardware          # drives, temperatures, boot time
 mintcare space [PATH]      # biggest folders/files and snapshot count
+mintcare security          # firewall, listening ports, security checks, devices on your network
+mintcare packages [--top N]  # largest packages, held packages, kernels, recent changes
+mintcare boot [--top N]    # boot time and the slowest start-up services
+mintcare flatpak           # Flatpak apps, sandbox rating, updates
+mintcare scan --json       # scan, tweaks, clean, hardware, space, security, packages, boot and flatpak take --json
 mintcare maintain [--no-notify]  # what the scheduled check-up runs
 mintcare alerts            # announce new disk, battery and temperature problems (the alerts timer runs this)
 mintcare guard             # watch the decoy files and check new downloads (the guard service runs this)
