@@ -37,6 +37,18 @@ class Result:
     status: str
     summary: str
     fix: Optional[Fix] = None
+    original: Optional["Result"] = None      # set on a dismissed warning: the result it stands in for
+
+
+def apply_dismissals(results, dismissed):
+    """Swap each warning or problem the user dismissed for an OK result that remembers the original.
+    A dismissal only holds while the check says exactly what it said then, so a new failure shows again."""
+    out_ = {}
+    for cid, r in results.items():
+        if r.status in (WARN, FAIL) and dismissed.get(cid) == r.summary:
+            r = Result(OK, r.summary, None, original=r)
+        out_[cid] = r
+    return out_
 
 
 @dataclass
