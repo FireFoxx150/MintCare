@@ -1,10 +1,9 @@
 """Software and updates page (MintCare updates, package sources), mixed into MintCareWindow."""
 
 import os
-import subprocess
 import time
 
-from gi.repository import Gio, GLib, Gtk, Pango
+from gi.repository import GLib, Gtk, Pango
 
 from .i18n import _
 from . import maintenance, selfupdate, sources, __version__
@@ -161,15 +160,3 @@ class SoftwarePage:
             self.load_software()
             self.run_diagnose()
         self.in_thread(_("Testing software sources…"), work, done)
-
-    def _launch(self, cmd):
-        try:
-            subprocess.Popen([cmd], start_new_session=True)
-        except OSError as e:
-            self.set_status(_('Could not start {0}: {1}').format(cmd, e), bad=True)
-
-    def _open_uri(self, uri):
-        try:
-            Gio.AppInfo.launch_default_for_uri(uri, None)
-        except GLib.Error as e:
-            self.log(_('Could not open {0}: {1}').format(uri, e.message))

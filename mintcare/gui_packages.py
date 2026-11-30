@@ -238,7 +238,7 @@ class PackagesPage:
                             _('Linux Mint: <tt>{0}</tt>\nUbuntu: <tt>{1}</tt>\n\nThe original list is backed up and can be restored here.').format(GLib.markup_escape_text(pick[0] or '-'), GLib.markup_escape_text(pick[1] or '-'))):
             return
         self._root_job(_("Switching mirrors…"), [packages.switch_mirrors_step(*pick)], "Sources",
-                       lambda res: (self.test_mirrors(), self.load_software() if self._sw_loaded else None))
+                       lambda res: (self.test_mirrors(), self.load_software() if "software" in self._loaded else None))
 
     def restore_mirrors(self):
         self._root_job(_("Restoring mirrors…"), [packages.restore_mirrors_step()], "Sources",

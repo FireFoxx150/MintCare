@@ -1,6 +1,5 @@
 """Startup page (boot time, boot history, startup applications, undo all), mixed into MintCareWindow."""
 
-import os
 import time
 
 from gi.repository import GLib, Gtk
@@ -9,7 +8,7 @@ from .i18n import _
 from . import autostart, boot, maintenance, tweaks
 from .widgets import BLUE, EMERALD, ORANGE, VIOLET, LineChart, StackedBar, describe
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
-from .gui import _thumbnail, card, css, hbox, icon, label, list_card, pill, scrolled, vbox
+from .gui import card, css, hbox, icon, label, list_card, pill, scrolled, vbox
 
 
 class StartupPage:
@@ -161,18 +160,6 @@ class StartupPage:
             self.ess_list.add(self._app_row(a, locked=True))
         self.auto_list.show_all()
         self.ess_list.show_all()
-
-    def _app_icon(self, name):
-        img = None
-        if name and os.path.isabs(name):
-            pixbuf = _thumbnail(name, 28)              # the same size limit as the duplicate list's thumbnails
-            img = Gtk.Image.new_from_pixbuf(pixbuf) if pixbuf is not None else None
-        elif name and Gtk.IconTheme.get_default().has_icon(name):
-            img = Gtk.Image.new_from_icon_name(name, Gtk.IconSize.DND)
-            img.set_pixel_size(28)
-        if img is None:
-            img = icon("application-x-executable-symbolic", Gtk.IconSize.LARGE_TOOLBAR, "tile-ico")
-        return img
 
     def _app_row(self, a, locked):
         row = Gtk.ListBoxRow(activatable=False)
@@ -328,8 +315,8 @@ class StartupPage:
             self._refresh_tweaks()
             self.refresh_maintenance()
             self.run_diagnose()
-            if self._boot_loaded:
+            if "startup" in self._loaded:
                 self.load_boot()
-            if self._fp_loaded:
+            if "flatpak" in self._loaded:
                 self.load_flatpaks()
         self.in_thread(_("Undoing changes…"), work, done)
