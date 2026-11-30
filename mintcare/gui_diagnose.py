@@ -14,6 +14,7 @@ from .gui import css, hbox, icon, label, list_card, pill, scrolled, STATUS_ICON,
 
 class DiagnosePage:
     def _build_diagnose(self):
+        self._diag_buttons = []
         page = vbox(14, "page")
         self.diag_header = self.page_header(
             "system-search-symbolic", _("Diagnose & Fix"),

@@ -12,6 +12,7 @@ from .gui import card, hbox, label, list_card, pill, scrolled, vbox
 
 class FlatpakPage:
     def _build_flatpak(self):
+        self._fp_open = set()                          # apps whose permissions are expanded
         page = vbox(14, "page")
         page.pack_start(self.page_header(
             "system-software-install-symbolic", _("Flatpak apps"),
