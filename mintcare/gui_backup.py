@@ -349,15 +349,6 @@ class BackupPage:
             maintenance.record("backup", _("Automatic backup turned off"))
         self.load_backup()
 
-    def _pick_folder(self, title, start=None):
-        d = Gtk.FileChooserDialog(title=title, transient_for=self, action=Gtk.FileChooserAction.SELECT_FOLDER)
-        css(d, "mintcare")
-        d.add_buttons(_("Cancel"), Gtk.ResponseType.CANCEL, _("Choose"), Gtk.ResponseType.OK)
-        d.set_current_folder(start or "/mnt" if os.path.isdir("/mnt") else str(Path.home()))
-        resp, path = d.run(), d.get_filename()
-        d.destroy()
-        return path if resp == Gtk.ResponseType.OK else None
-
     def _bk_choose_dest(self):
         path = self._pick_folder(_("Choose where to keep backups"), "/mnt")
         if path:

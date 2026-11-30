@@ -281,22 +281,6 @@ class DashboardPage:
         parent.pack_start(row, False, False, 0)
         return vals
 
-    def _legend(self, name, color):
-        b = hbox(5)
-        dot = Gtk.DrawingArea()
-        dot.set_size_request(8, 8)
-        dot.set_valign(Gtk.Align.CENTER)
-
-        def draw(_w, cr, col=color):
-            from .widgets import rgb
-            cr.set_source_rgba(*rgb(col))
-            cr.arc(4, 4, 4, 0, 6.3)
-            cr.fill()
-        dot.connect("draw", draw)
-        b.pack_start(dot, False, False, 0)
-        b.pack_start(label(name, ("faint", "mono")), False, False, 0)
-        return b
-
     def _fill_details(self):
         for ch in self.kv_grid.get_children():
             ch.destroy()
