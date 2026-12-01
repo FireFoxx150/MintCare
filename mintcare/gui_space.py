@@ -11,7 +11,7 @@ from pathlib import Path
 from gi.repository import Gio, GLib, Gtk, Pango
 
 from .i18n import _, ngettext
-from . import maintenance, pictures, space
+from . import maintenance, pictures, space, tidy
 from .util import human
 from .widgets import Treemap, describe
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
@@ -33,6 +33,7 @@ class SpacePage:
         self.space_stack.add_titled(self._build_dups_tab(), "dups", _("Duplicates"))
         self.space_stack.add_titled(self._build_snaps_tab(), "snaps", _("Timeshift snapshots"))
         self.space_stack.add_titled(self._build_olddl_tab(), "olddl", _("Old files"))
+        self.space_stack.add_titled(self._build_tidy_tab(), "tidy", _("Tidy up"))
         self.space_stack.connect("notify::visible-child-name",
                                  lambda st, _p: st.get_visible_child_name() == "olddl" and self.load_old_downloads())
         page.pack_start(self.space_stack, False, False, 0)
@@ -225,6 +226,116 @@ class SpacePage:
         except GLib.Error:
             folder = path if os.path.isdir(path) else os.path.dirname(path)
             Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(folder).get_uri(), None)
+
+    # -- tidy up
+
+    def _build_tidy_tab(self):
+        box = vbox(12)
+        c = card()
+        row = hbox(8)
+        row.pack_start(label(_("Finds folders with nothing in them, and pictures or PDFs whose name doesn't match "
+                               "what they contain. Searches the folders chosen on the Duplicates tab."),
+                             ("faint",), wrap=True), True, True, 0)
+        self.tidy_scan_btn = self.action_button(_("Scan"), self.scan_tidy, primary=True,
+                                                icon_name="system-search-symbolic")
+        row.pack_end(self.tidy_scan_btn, False, False, 0)
+        c.pack_start(row, False, False, 0)
+        self.tidy_status = label("", ("faint",), wrap=True)
+        c.pack_start(self.tidy_status, False, False, 6)
+        box.pack_start(c, False, False, 0)
+        self.tidy_summary = hbox(10)
+        self.tidy_sel_lbl = label("", ("h2",))
+        self.tidy_summary.pack_start(self.tidy_sel_lbl, True, True, 0)
+        self.tidy_trash_btn = self.action_button(_("Move selected folders to Trash"), self.trash_tidy, primary=True,
+                                                 icon_name="user-trash-symbolic")
+        self.tidy_summary.pack_end(self.tidy_trash_btn, False, False, 0)
+        self.tidy_summary.set_no_show_all(True)
+        box.pack_start(self.tidy_summary, False, False, 0)
+        self.tidy_card, self.tidy_list = list_card()
+        self.tidy_card.set_no_show_all(True)
+        box.pack_start(self.tidy_card, False, False, 0)
+        self.tidy_folders, self.tidy_sel, self.tidy_mislabelled = [], {}, []
+        return box
+
+    def scan_tidy(self):
+        roots = list(self.dup_roots)
+        self.tidy_status.set_text(_("Scanning…"))
+        self.tidy_scan_btn.set_sensitive(False)
+
+        def work():
+            folders = []
+            for root in roots:
+                folders += tidy.find_empty_folders(root, cancel=self._space_cancel.is_set)
+            return folders, tidy.find_mislabelled(roots, cancel=self._space_cancel.is_set)
+
+        def done(res):
+            self.tidy_scan_btn.set_sensitive(True)
+            folders, mislabelled = res or ([], [])
+            self.tidy_folders = folders
+            self.tidy_sel = {f: True for f in folders}
+            self.tidy_mislabelled = mislabelled
+            self.tidy_status.set_text(
+                _('Found {0:,} empty folder(s) and {1:,} file(s) whose name doesn\'t match their contents.')
+                .format(len(folders), len(mislabelled)))
+            self._render_tidy()
+        self.bg(work, done)
+
+    def _render_tidy(self):
+        for ch in self.tidy_list.get_children():
+            ch.destroy()
+        for f in self.tidy_folders:
+            row = Gtk.ListBoxRow(activatable=False)
+            box = hbox(10)
+            check = Gtk.CheckButton()
+            check.set_active(self.tidy_sel.get(f, False))
+            check.connect("toggled", lambda cb, p=f: (self.tidy_sel.__setitem__(p, cb.get_active()),
+                                                      self._tidy_update_summary()))
+            box.pack_start(check, False, False, 0)
+            box.pack_start(label(f.replace(space.HOME, "~"), ("mono",), ellipsize=True), True, True, 0)
+            row.add(box)
+            self.tidy_list.add(row)
+        for p, ext, kind in self.tidy_mislabelled:
+            row = Gtk.ListBoxRow(activatable=False)
+            row.add(label(_("{0} ends in {1}, but its contents are: {2}. Rename it if that's right.")
+                          .format(p.replace(space.HOME, "~"), ext, _(kind)), ("muted",), wrap=True))
+            self.tidy_list.add(row)
+        self.tidy_list.show_all()
+        self.tidy_card.show()
+        self.tidy_summary.show()
+        self._tidy_update_summary()
+
+    def _tidy_update_summary(self):
+        n = sum(1 for f in self.tidy_folders if self.tidy_sel.get(f))
+        self.tidy_sel_lbl.set_text(ngettext("{0} empty folder selected", "{0} empty folders selected", n).format(n))
+        self.tidy_trash_btn.set_sensitive(n > 0)
+
+    def trash_tidy(self):
+        picked = [f for f in self.tidy_folders if self.tidy_sel.get(f)]
+        if not picked:
+            return
+        if not self.confirm(ngettext("Move {0} empty folder to the Trash?", "Move {0} empty folders to the Trash?",
+                                     len(picked)).format(len(picked)),
+                            _("Empty folders hold no files, so nothing is lost. They can be restored from the Trash.")):
+            return
+        ok, failed = [], []
+        for f in picked:
+            try:
+                space.trash(f)
+                ok.append(f)
+            except GLib.Error as e:
+                failed.append((f, e.message))
+        for f in ok:
+            self.log(_('Moved empty folder to Trash: {0}').format(f))
+        if ok:
+            maintenance.record("trash", _('Moved {0:,} empty folder(s) to the Trash').format(len(ok)), not failed)
+        for f, msg in failed:
+            self.log(_('Could not trash {0}: {1}').format(f, msg))
+        gone = set(ok)
+        self.tidy_folders = [f for f in self.tidy_folders if f not in gone]
+        self.tidy_sel = {f: v for f, v in self.tidy_sel.items() if f not in gone}
+        self.tidy_status.set_text(_('Moved {0:,} empty folder(s) to the Trash.').format(len(ok)) if ok
+                                  else _("Could not move the folders to the Trash."))
+        self._render_tidy()
 
     # -- duplicates
 
