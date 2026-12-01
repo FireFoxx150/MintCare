@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:33+0000\n"
+"POT-Creation-Date: 2026-12-01 22:31+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Portuguese\n"
@@ -534,7 +534,7 @@ msgstr "O Timeshift não tem dispositivo de backup selecionado"
 msgid "Timeshift is configured but no automatic schedule is set"
 msgstr "O Timeshift está configurado, mas sem agendamento automático"
 
-#: mintcare/checks.py:301 mintcare/gui_space.py:558
+#: mintcare/checks.py:301 mintcare/gui_space.py:588
 msgid "Open Timeshift"
 msgstr "Abrir o Timeshift"
 
@@ -2195,7 +2195,7 @@ msgstr "Lembrar minha escolha"
 #: mintcare/gui.py:1341 mintcare/gui.py:1395 mintcare/gui_backup.py:124
 #: mintcare/gui_backup.py:405 mintcare/gui_backup.py:418
 #: mintcare/gui_processes.py:145 mintcare/gui_processes.py:181
-#: mintcare/gui_space.py:96 mintcare/gui_space.py:255 mintcare/gui_space.py:306
+#: mintcare/gui_space.py:96 mintcare/gui_space.py:263 mintcare/gui_space.py:314
 #: mintcare/gui_startup.py:259
 msgid "Cancel"
 msgstr "Cancelar"
@@ -2585,7 +2585,7 @@ msgstr ""
 "Manter cópias diárias, semanais e mensais (7 dias, 4 semanas, 12 meses), em "
 "vez disso"
 
-#: mintcare/gui_backup.py:140 mintcare/gui_space.py:549
+#: mintcare/gui_backup.py:140 mintcare/gui_space.py:579
 msgid "SNAPSHOTS"
 msgstr "SNAPSHOTS"
 
@@ -2830,7 +2830,7 @@ msgstr ""
 msgid "Restore finished"
 msgstr "Restauração concluída"
 
-#: mintcare/gui_backup.py:318 mintcare/gui_space.py:641
+#: mintcare/gui_backup.py:318 mintcare/gui_space.py:671
 msgid "Restoring…"
 msgstr "Restaurando…"
 
@@ -2957,7 +2957,7 @@ msgstr "Limpeza"
 msgid "Freed {0}"
 msgstr "{0} liberados"
 
-#: mintcare/gui_clean.py:123 mintcare/gui_space.py:687
+#: mintcare/gui_clean.py:123 mintcare/gui_space.py:717
 #, python-brace-format
 msgid "Freed {0} on /"
 msgstr "{0} liberados em /"
@@ -5130,7 +5130,7 @@ msgstr[0] ""
 msgstr[1] ""
 "{0} nomes de arquivo não foram analisados porque contêm quebras de linha."
 
-#: mintcare/gui_security.py:345 mintcare/gui_space.py:345
+#: mintcare/gui_security.py:345 mintcare/gui_space.py:362
 msgid "Cancelled."
 msgstr "Cancelado."
 
@@ -5439,7 +5439,7 @@ msgstr "Arquivos antigos"
 msgid "Whole system"
 msgstr "Todo o sistema"
 
-#: mintcare/gui_space.py:50 mintcare/gui_space.py:487
+#: mintcare/gui_space.py:50 mintcare/gui_space.py:517
 msgid "Choose folder…"
 msgstr "Escolher pasta…"
 
@@ -5459,27 +5459,27 @@ msgstr "Tipo de arquivo"
 msgid "All types"
 msgstr "Todos os tipos"
 
-#: mintcare/gui_space.py:78 mintcare/gui_space.py:518
+#: mintcare/gui_space.py:78 mintcare/gui_space.py:548
 msgid "Pictures"
 msgstr "Imagens"
 
-#: mintcare/gui_space.py:78 mintcare/gui_space.py:518
+#: mintcare/gui_space.py:78 mintcare/gui_space.py:548
 msgid "Videos"
 msgstr "Vídeos"
 
-#: mintcare/gui_space.py:79 mintcare/gui_space.py:518
+#: mintcare/gui_space.py:79 mintcare/gui_space.py:548
 msgid "Archives"
 msgstr "Arquivos compactados"
 
-#: mintcare/gui_space.py:79 mintcare/gui_space.py:519
+#: mintcare/gui_space.py:79 mintcare/gui_space.py:549
 msgid "Disk images"
 msgstr "Imagens de disco"
 
-#: mintcare/gui_space.py:79 mintcare/gui_space.py:518
+#: mintcare/gui_space.py:79 mintcare/gui_space.py:548
 msgid "Music"
 msgstr "Música"
 
-#: mintcare/gui_space.py:80 mintcare/gui_space.py:519
+#: mintcare/gui_space.py:80 mintcare/gui_space.py:549
 msgid "Other"
 msgstr "Outros"
 
@@ -5538,19 +5538,19 @@ msgstr "Nenhum arquivo acima de 50 MB aqui."
 msgid "Modified {0} · {1}"
 msgstr "Modificado {0} · {1}"
 
-#: mintcare/gui_space.py:185 mintcare/gui_space.py:525
+#: mintcare/gui_space.py:185 mintcare/gui_space.py:555
 msgid "Trash"
 msgstr "Lixeira"
 
-#: mintcare/gui_space.py:187 mintcare/gui_space.py:524
+#: mintcare/gui_space.py:187 mintcare/gui_space.py:554
 msgid "Show"
 msgstr "Mostrar"
 
-#: mintcare/gui_space.py:197 mintcare/gui_space.py:531
+#: mintcare/gui_space.py:197 mintcare/gui_space.py:561
 msgid "Move to Trash?"
 msgstr "Mover para a lixeira?"
 
-#: mintcare/gui_space.py:198 mintcare/gui_space.py:531
+#: mintcare/gui_space.py:198 mintcare/gui_space.py:561
 #, python-brace-format
 msgid ""
 "<tt>{0}</tt>\n"
@@ -5561,12 +5561,12 @@ msgstr ""
 "\n"
 "{1} — você pode restaurá-lo da lixeira até esvaziá-la."
 
-#: mintcare/gui_space.py:203 mintcare/gui_space.py:537
+#: mintcare/gui_space.py:203 mintcare/gui_space.py:567
 #, python-brace-format
 msgid "Could not trash {0}: {1}"
 msgstr "Não foi possível mover {0} para a lixeira: {1}"
 
-#: mintcare/gui_space.py:204 mintcare/gui_space.py:538
+#: mintcare/gui_space.py:204 mintcare/gui_space.py:568
 msgid "Could not move to Trash"
 msgstr "Não foi possível mover para a lixeira"
 
@@ -5575,8 +5575,8 @@ msgstr "Não foi possível mover para a lixeira"
 msgid "Moved to Trash: {0} ({1})"
 msgstr "Movido para a lixeira: {0} ({1})"
 
-#: mintcare/gui_space.py:208 mintcare/gui_space.py:540
-#: mintcare/gui_space.py:541
+#: mintcare/gui_space.py:208 mintcare/gui_space.py:570
+#: mintcare/gui_space.py:571
 #, python-brace-format
 msgid "Moved {0} to the Trash"
 msgstr "{0} movido para a lixeira"
@@ -5590,22 +5590,38 @@ msgid "Reset"
 msgstr "Redefinir"
 
 #: mintcare/gui_space.py:244
+msgid "Look for"
+msgstr "Procurar"
+
+#: mintcare/gui_space.py:246
+msgid "Exact copies or similar pictures"
+msgstr "Cópias exatas ou imagens semelhantes"
+
+#: mintcare/gui_space.py:247
+msgid "Exact copies"
+msgstr "Cópias exatas"
+
+#: mintcare/gui_space.py:248
+msgid "Similar pictures"
+msgstr "Imagens semelhantes"
+
+#: mintcare/gui_space.py:252
 msgid "Ignore files smaller than"
 msgstr "Ignorar arquivos menores que"
 
-#: mintcare/gui_space.py:246
+#: mintcare/gui_space.py:254
 msgid "Smallest file to compare"
 msgstr "Menor arquivo a comparar"
 
-#: mintcare/gui_space.py:251
+#: mintcare/gui_space.py:259
 msgid "Include hidden files and folders"
 msgstr "Incluir arquivos e pastas ocultos"
 
-#: mintcare/gui_space.py:264 mintcare/gui_space.py:266
+#: mintcare/gui_space.py:272 mintcare/gui_space.py:274
 msgid "Find duplicates"
 msgstr "Encontrar duplicados"
 
-#: mintcare/gui_space.py:275
+#: mintcare/gui_space.py:283 mintcare/gui_space.py:382
 msgid ""
 "Duplicates are compared by content (BLAKE2 hash), not by name. The oldest "
 "copy in each group is kept by default."
@@ -5613,55 +5629,74 @@ msgstr ""
 "Os duplicados são comparados pelo conteúdo (hash BLAKE2), não pelo nome. A "
 "cópia mais antiga de cada grupo é mantida por padrão."
 
-#: mintcare/gui_space.py:283
+#: mintcare/gui_space.py:291
 msgid "Move selected to Trash"
 msgstr "Mover seleção para a lixeira"
 
-#: mintcare/gui_space.py:303
+#: mintcare/gui_space.py:311
 msgid "Add a folder to search"
 msgstr "Adicione uma pasta para pesquisar"
 
-#: mintcare/gui_space.py:306
+#: mintcare/gui_space.py:314
 msgid "Add"
 msgstr "Adicionar"
 
-#: mintcare/gui_space.py:323
+#: mintcare/gui_space.py:331
 msgid "Listing files…"
 msgstr "Listando arquivos…"
 
-#: mintcare/gui_space.py:332
+#: mintcare/gui_space.py:342
+msgid "Listing pictures… {0:,} found"
+msgstr "A listar imagens… {0:,} encontradas"
+
+#: mintcare/gui_space.py:345
+msgid "Comparing pictures… {0:,} of {1:,}"
+msgstr "A comparar imagens… {0:,} de {1:,}"
+
+#: mintcare/gui_space.py:349
 msgid "Listing files… {0:,} candidates"
 msgstr "Listando arquivos… {0:,} candidatos"
 
-#: mintcare/gui_space.py:335
+#: mintcare/gui_space.py:352
 #, python-brace-format
 msgid "Comparing contents… {0} of up to {1}"
 msgstr "Comparando conteúdos… {0} de até {1}"
 
-#: mintcare/gui_space.py:350
+#: mintcare/gui_space.py:367
+msgid "Found {0:,} groups of similar pictures — {1} could be freed."
+msgstr "Encontrados {0:,} grupos de imagens semelhantes — {1} podem ser libertados."
+
+#: mintcare/gui_space.py:368
 msgid "Found {0:,} groups of identical files — {1} could be freed."
 msgstr ""
 "{0:,} grupos de arquivos idênticos encontrados — {1} poderiam ser liberados."
 
-#: mintcare/gui_space.py:351
+#: mintcare/gui_space.py:370
 msgid "No duplicate files found."
 msgstr "Nenhum arquivo duplicado encontrado."
 
-#: mintcare/gui_space.py:375
+#: mintcare/gui_space.py:380
+msgid ""
+"Pictures are compared by how they look: rotated and mirrored copies match, "
+"but a heavily edited copy may not. The oldest copy in each group is kept by "
+"default."
+msgstr "As imagens são comparadas pelo aspeto: cópias rodadas e espelhadas coincidem, mas uma cópia muito editada pode não coincidir. Por defeito, mantém-se a cópia mais antiga de cada grupo."
+
+#: mintcare/gui_space.py:405
 #, python-brace-format
 msgid "{0} copies · {1} each"
 msgstr "{0} cópias · {1} cada"
 
-#: mintcare/gui_space.py:376
+#: mintcare/gui_space.py:406
 #, python-brace-format
 msgid "{0} wasted"
 msgstr "{0} desperdiçados"
 
-#: mintcare/gui_space.py:400
+#: mintcare/gui_space.py:430
 msgid "oldest"
 msgstr "mais antigo"
 
-#: mintcare/gui_space.py:406
+#: mintcare/gui_space.py:436
 msgid ""
 "Showing the {0} groups that waste the most space (of {1:,}). Trash these, "
 "then scan again for the rest."
@@ -5669,19 +5704,19 @@ msgstr ""
 "Mostrando os {0} grupos que mais desperdiçam espaço (de {1:,}). Mova-os para "
 "a lixeira e verifique de novo para ver o resto."
 
-#: mintcare/gui_space.py:425
+#: mintcare/gui_space.py:455
 msgid "{0:,} files selected · {1}"
 msgstr "{0:,} arquivos selecionados · {1}"
 
-#: mintcare/gui_space.py:437
+#: mintcare/gui_space.py:467
 msgid " (a group can't have every copy selected)"
 msgstr " (um grupo não pode ter todas as cópias selecionadas)"
 
-#: mintcare/gui_space.py:437
+#: mintcare/gui_space.py:467
 msgid "Nothing selected"
 msgstr "Nada selecionado"
 
-#: mintcare/gui_space.py:440
+#: mintcare/gui_space.py:470
 #, python-brace-format
 msgid ""
 "\n"
@@ -5692,48 +5727,48 @@ msgstr ""
 "\n"
 "{0} grupo(s) tinham todas as cópias marcadas e serão ignorados."
 
-#: mintcare/gui_space.py:441
+#: mintcare/gui_space.py:471
 msgid "Move {0:,} duplicate file(s) to the Trash?"
 msgstr "Mover {0:,} arquivo(s) duplicado(s) para a lixeira?"
 
-#: mintcare/gui_space.py:442
+#: mintcare/gui_space.py:472
 #, python-brace-format
 msgid "Frees {0} once you empty the Trash. One copy of each file is kept."
 msgstr ""
 "Libera {0} quando você esvaziar a lixeira. Uma cópia de cada arquivo é "
 "mantida."
 
-#: mintcare/gui_space.py:459
+#: mintcare/gui_space.py:489
 #, python-brace-format
 msgid "Moved duplicate to Trash: {0}"
 msgstr "Duplicado movido para a lixeira: {0}"
 
-#: mintcare/gui_space.py:461
+#: mintcare/gui_space.py:491
 msgid "Moved {0:,} duplicate file(s) to the Trash ({1})"
 msgstr "{0:,} arquivo(s) duplicado(s) movido(s) para a lixeira ({1})"
 
-#: mintcare/gui_space.py:463
+#: mintcare/gui_space.py:493
 #, python-brace-format
 msgid "Could not trash {0}"
 msgstr "Não foi possível mover {0} para a lixeira"
 
-#: mintcare/gui_space.py:471
+#: mintcare/gui_space.py:501
 msgid "Moved {0:,} duplicates ({1}) to the Trash"
 msgstr "{0:,} duplicados ({1}) movidos para a lixeira"
 
-#: mintcare/gui_space.py:475
+#: mintcare/gui_space.py:505
 msgid "Moving duplicates to the Trash…"
 msgstr "Movendo duplicados para a lixeira…"
 
-#: mintcare/gui_space.py:496
+#: mintcare/gui_space.py:526
 msgid "Choose a folder to check"
 msgstr "Escolha uma pasta para verificar"
 
-#: mintcare/gui_space.py:511
+#: mintcare/gui_space.py:541
 msgid "Nothing old and big in this folder."
 msgstr "Nada grande e antigo nesta pasta."
 
-#: mintcare/gui_space.py:515
+#: mintcare/gui_space.py:545
 msgid ""
 "Big files you haven't opened or changed for 3 months. They go to the Trash, "
 "so you can still get them back."
@@ -5741,32 +5776,32 @@ msgstr ""
 "Arquivos grandes que você não abriu nem alterou há 3 meses. Eles vão para a "
 "lixeira, então ainda podem ser recuperados."
 
-#: mintcare/gui_space.py:516
+#: mintcare/gui_space.py:546
 #, python-brace-format
 msgid "{0} file, {1}."
 msgid_plural "{0} files, {1}."
 msgstr[0] "{0} arquivo, {1}."
 msgstr[1] "{0} arquivos, {1}."
 
-#: mintcare/gui_space.py:520
+#: mintcare/gui_space.py:550
 msgid "Space by type: "
 msgstr "Espaço por tipo: "
 
-#: mintcare/gui_space.py:526
+#: mintcare/gui_space.py:556
 #, python-brace-format
 msgid "Last used {0}"
 msgstr "Último uso {0}"
 
-#: mintcare/gui_space.py:556
+#: mintcare/gui_space.py:586
 msgid "Delete selected"
 msgstr "Apagar selecionados"
 
-#: mintcare/gui_space.py:561 mintcare/gui_space.py:656
-#: mintcare/gui_space.py:664
+#: mintcare/gui_space.py:591 mintcare/gui_space.py:686
+#: mintcare/gui_space.py:694
 msgid "Trust this drive"
 msgstr "Confiar neste disco"
 
-#: mintcare/gui_space.py:564
+#: mintcare/gui_space.py:594
 msgid ""
 "Snapshots share unchanged files, so deleting one frees only what changed "
 "around it. The newest snapshot is always kept, and snapshots you gave a "
@@ -5776,55 +5811,55 @@ msgstr ""
 "libera o que mudou ao redor dele. O mais novo é sempre mantido, e os que "
 "você comentou nunca vêm pré-selecionados."
 
-#: mintcare/gui_space.py:583
+#: mintcare/gui_space.py:613
 msgid "Schedule: "
 msgstr "Agendamento: "
 
-#: mintcare/gui_space.py:583
+#: mintcare/gui_space.py:613
 #, python-brace-format
 msgid "{0} (keeps {1})"
 msgstr "{0} (mantém {1})"
 
-#: mintcare/gui_space.py:586
+#: mintcare/gui_space.py:616
 msgid "No automatic schedule."
 msgstr "Sem agendamento automático."
 
-#: mintcare/gui_space.py:588
+#: mintcare/gui_space.py:618
 #, python-brace-format
 msgid "A full system copy is about {0}; later snapshots store only changes."
 msgstr ""
 "Uma cópia completa do sistema tem cerca de {0}; os snapshots seguintes "
 "guardam só as mudanças."
 
-#: mintcare/gui_space.py:597
+#: mintcare/gui_space.py:627
 msgid "No snapshots."
 msgstr "Nenhum snapshot."
 
-#: mintcare/gui_space.py:612
+#: mintcare/gui_space.py:642
 msgid "newest · kept"
 msgstr "mais novo · mantido"
 
-#: mintcare/gui_space.py:616
+#: mintcare/gui_space.py:646
 msgid "{0} · {1:,} files"
 msgstr "{0} · {1:,} arquivos"
 
-#: mintcare/gui_space.py:618
+#: mintcare/gui_space.py:648
 msgid "Restore a file…"
 msgstr "Restaurar um arquivo…"
 
-#: mintcare/gui_space.py:626
+#: mintcare/gui_space.py:656
 #, python-brace-format
 msgid "Restore from the {0} snapshot"
 msgstr "Restaurar do snapshot {0}"
 
-#: mintcare/gui_space.py:635
+#: mintcare/gui_space.py:665
 #, python-brace-format
 msgid "Restore {0} file?"
 msgid_plural "Restore {0} files?"
 msgstr[0] "Restaurar {0} arquivo?"
 msgstr[1] "Restaurar {0} arquivos?"
 
-#: mintcare/gui_space.py:637
+#: mintcare/gui_space.py:667
 msgid ""
 "Each file goes back to where it was. The current version is kept beside it "
 "as NAME.~1~, so you can switch back."
@@ -5832,26 +5867,26 @@ msgstr ""
 "Cada arquivo volta para onde estava. A versão atual fica ao lado como NOME."
 "~1~, para você poder voltar."
 
-#: mintcare/gui_space.py:639
+#: mintcare/gui_space.py:669
 msgid "Restored files are owned by root and have no setuid or setgid bit."
 msgstr ""
 "Os arquivos restaurados pertencem ao root e não têm o bit setuid nem o "
 "setgid."
 
-#: mintcare/gui_space.py:641
+#: mintcare/gui_space.py:671
 msgid "Restore files from Timeshift"
 msgstr "Restaurar arquivos do Timeshift"
 
-#: mintcare/gui_space.py:642
+#: mintcare/gui_space.py:672
 #, python-brace-format
 msgid "Restored {0} from snapshot {1}"
 msgstr "{0} restaurado do snapshot {1}"
 
-#: mintcare/gui_space.py:648
+#: mintcare/gui_space.py:678
 msgid "Mount the Timeshift backup drive first, then trust it."
 msgstr "Primeiro monte o disco de backup do Timeshift e depois confie nele."
 
-#: mintcare/gui_space.py:657
+#: mintcare/gui_space.py:687
 #, python-brace-format
 msgid ""
 "Only the drive with serial {0} will be used for Timeshift file restores. "
@@ -5860,20 +5895,20 @@ msgstr ""
 "Só o disco com o número de série {0} será usado para restaurar arquivos do "
 "Timeshift. Confiar nele?"
 
-#: mintcare/gui_space.py:663
+#: mintcare/gui_space.py:693
 msgid "This drive is now trusted for Timeshift file restores."
 msgstr "Este disco agora é confiável para restaurar arquivos do Timeshift."
 
-#: mintcare/gui_space.py:669
+#: mintcare/gui_space.py:699
 msgid "Tick the snapshots you want to delete first"
 msgstr "Marque primeiro os snapshots que quer apagar"
 
-#: mintcare/gui_space.py:676
+#: mintcare/gui_space.py:706
 #, python-brace-format
 msgid "Delete {0} Timeshift snapshot(s)?"
 msgstr "Apagar {0} snapshot(s) do Timeshift?"
 
-#: mintcare/gui_space.py:677
+#: mintcare/gui_space.py:707
 msgid ""
 "\n"
 "\n"
@@ -5883,21 +5918,21 @@ msgstr ""
 "\n"
 "Isso não pode ser desfeito; você não poderá voltar a esses pontos."
 
-#: mintcare/gui_space.py:680
+#: mintcare/gui_space.py:710
 #, python-brace-format
 msgid "Delete snapshot {0}"
 msgstr "Apagar o snapshot {0}"
 
-#: mintcare/gui_space.py:685
+#: mintcare/gui_space.py:715
 msgid "Snapshot clean-up"
 msgstr "Limpeza de snapshots"
 
-#: mintcare/gui_space.py:688
+#: mintcare/gui_space.py:718
 #, python-brace-format
 msgid "Deleted {0} snapshot(s), freed {1}"
 msgstr "{0} snapshot(s) apagado(s), {1} liberados"
 
-#: mintcare/gui_space.py:690
+#: mintcare/gui_space.py:720
 msgid "Deleting snapshots…"
 msgstr "Apagando snapshots…"
 
