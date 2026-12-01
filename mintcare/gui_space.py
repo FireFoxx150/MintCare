@@ -11,7 +11,7 @@ from pathlib import Path
 from gi.repository import Gio, GLib, Gtk, Pango
 
 from .i18n import _, ngettext
-from . import maintenance, space
+from . import maintenance, pictures, space
 from .util import human
 from .widgets import Treemap, describe
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
@@ -241,6 +241,14 @@ class SpacePage:
                     False, False, 0)
         c.pack_start(r1, False, False, 0)
         r2 = hbox(12)
+        r2.pack_start(label(_("Look for"), ("muted",)), False, False, 0)
+        self.dup_kind = Gtk.ComboBoxText()
+        describe(self.dup_kind, _("Exact copies or similar pictures"))
+        self.dup_kind.append("copies", _("Exact copies"))
+        self.dup_kind.append("pictures", _("Similar pictures"))
+        self.dup_kind.set_active_id("copies")
+        self.dup_kind.connect("changed", lambda *_x: self._dup_kind_changed())
+        r2.pack_start(self.dup_kind, False, False, 0)
         r2.pack_start(label(_("Ignore files smaller than"), ("muted",)), False, False, 0)
         self.dup_min = Gtk.ComboBoxText()
         describe(self.dup_min, _("Smallest file to compare"))
@@ -324,9 +332,18 @@ class SpacePage:
         min_size = {"1 MB": 1 << 20, "10 MB": 10 << 20, "100 MB": 100 << 20}[self.dup_min.get_active_id()]
         hidden = self.dup_hidden.get_active()
         roots = list(self.dup_roots)
+        look_pictures = self.dup_kind.get_active_id() == "pictures"
 
         def progress(stage, done, total):
             def ui():
+                if look_pictures:
+                    if stage == "Listing":
+                        self.dup_progress.pulse()
+                        self.dup_status.set_text(_('Listing pictures… {0:,} found').format(done))
+                    else:
+                        self.dup_progress.set_fraction(min(1.0, done / max(total, 1)))
+                        self.dup_status.set_text(_('Comparing pictures… {0:,} of {1:,}').format(done, total))
+                    return False
                 if stage == "Listing":
                     self.dup_progress.pulse()
                     self.dup_status.set_text(_('Listing files… {0:,} candidates').format(done))
@@ -347,10 +364,23 @@ class SpacePage:
             self.dup_groups = groups or []
             self.dup_sel = {p: i > 0 for g in self.dup_groups for i, (p, _m) in enumerate(g["files"])}
             wasted = sum(g["wasted"] for g in self.dup_groups)
-            self.dup_status.set_text(_('Found {0:,} groups of identical files — {1} could be freed.').format(len(self.dup_groups), human(wasted)) if self.dup_groups
+            found = (_('Found {0:,} groups of similar pictures — {1} could be freed.') if look_pictures
+                     else _('Found {0:,} groups of identical files — {1} could be freed.'))
+            self.dup_status.set_text(found.format(len(self.dup_groups), human(wasted)) if self.dup_groups
                                      else _("No duplicate files found."))
             self._render_dups()
-        self.bg(lambda: space.duplicates(roots, min_size, hidden, progress, self._space_cancel.is_set), done)
+        if look_pictures:
+            self.bg(lambda: pictures.similar_pictures(roots, 100 << 10, hidden, progress, self._space_cancel.is_set), done)
+        else:
+            self.bg(lambda: space.duplicates(roots, min_size, hidden, progress, self._space_cancel.is_set), done)
+
+    def _dup_kind_changed(self):
+        pics = self.dup_kind.get_active_id() == "pictures"
+        self.dup_min.set_sensitive(not pics)          # pictures use their own size floor (100 KB)
+        self.dup_status.set_text(_("Pictures are compared by how they look: rotated and mirrored copies match, "
+                                   "but a heavily edited copy may not. The oldest copy in each group is kept by default.")
+                                 if pics else _("Duplicates are compared by content (BLAKE2 hash), not by name. "
+                                                "The oldest copy in each group is kept by default."))
 
     def _set_thumbnail(self, img, fut, gen):
         """Runs on the UI thread when a thumbnail is ready, unless the duplicate list was drawn again since."""
