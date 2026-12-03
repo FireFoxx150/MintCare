@@ -46,6 +46,9 @@ class ProcessesPage:
         self._proc_open = set()
         self._proc_infos = {}                 # pid -> processes.describe() for the rows that are open
         self._lowered = {}                    # pid -> (name, nice before MintCare lowered it)
+        self._proc_threads = set()            # pids whose threads are listed under their row
+        self._thread_prev = {}                # pid -> thread_sample() from the last poll, for thread CPU %
+        self._thread_rows = {}                # pid -> thread_rows() for the rows whose threads are listed
         for w in (self.proc_sort, self.proc_all):
             w.connect("changed" if isinstance(w, Gtk.ComboBoxText) else "toggled", lambda *_x: self._poll_procs(True))
         self.proc_filter.connect("search-changed", lambda *_x: self._poll_procs(True))
@@ -59,16 +62,20 @@ class ProcessesPage:
             return True
         self._proc_busy = True
         open_pids = set(self._proc_open)
+        thread_pids = set(self._proc_threads)
+        old_samples = dict(self._thread_prev)
 
         def work():
             rows, prev = processes.processes(self._proc_prev)
             infos = {r["pid"]: processes.describe(r) for r in rows if r["pid"] in open_pids}
-            return (rows, prev), processes.gpu_processes(), infos
+            samples = {pid: processes.thread_sample(pid) for pid in thread_pids}
+            threads = {pid: processes.thread_rows(s, old_samples.get(pid)) for pid, s in samples.items()}
+            return (rows, prev), processes.gpu_processes(), infos, threads, samples
 
         def done(res):
             self._proc_busy = False
             if res:
-                (rows, self._proc_prev), gpu, self._proc_infos = res
+                (rows, self._proc_prev), gpu, self._proc_infos, self._thread_rows, self._thread_prev = res
                 self._render_procs(rows)
                 self._render_gpu_procs(gpu)
         self.bg(work, done)
@@ -83,12 +90,14 @@ class ProcessesPage:
         shown.sort(key=lambda r: -r[key])
         live = {r["pid"] for r in rows}
         self._lowered = {pid: v for pid, v in self._lowered.items() if pid in live}
+        self._proc_threads = {pid for pid in self._proc_threads if pid in live}
         tot_cpu = sum(r["cpu"] for r in rows)
         # xgettext:no-python-format
         self.proc_head.set_text(_('{0} processes · {1:.0f}% of all CPU · showing {2}').format(len(rows), tot_cpu / (os.cpu_count() or 1), min(len(shown), 40)))
         for r in shown[:40]:
             pills = [] if r["mine"] else [(r["user"], "dim")]
             btns = [self._btn(_("What is this?"), lambda r=r: self._proc_info(r), tag="proc_row"),
+                    self._btn(_("Threads"), lambda r=r: self._toggle_threads(r), tag="proc_row"),
                     self._btn(_("End"), lambda r=r: self._end_proc(r), tag="proc_row")]
             if r["mine"]:
                 btns.insert(1, self._btn(_("Lower priority"), lambda r=r: self._lower_proc(r), tag="proc_row"))
@@ -102,6 +111,12 @@ class ProcessesPage:
                 if info["package"]:
                     txt += f"\nPackage: {info['package']} — {info['summary']}"
                 row.text_box.pack_start(label(txt, ("muted",), wrap=True), False, False, 0)
+            if r["pid"] in self._proc_threads and self._thread_rows.get(r["pid"]):
+                row.text_box.pack_start(label(_("Threads, busiest first"), ("faint",)), False, False, 0)
+                # xgettext:no-python-format
+                lines = [_("{0} (thread {1}) · {2:.0f}% CPU").format(name, tid, cpu)
+                         for tid, name, cpu in self._thread_rows[r["pid"]][:30]]
+                row.text_box.pack_start(label("\n".join(lines), ("muted", "mono"), wrap=True), False, False, 0)
             self.proc_list.add(row)
         self.proc_list.show_all()
 
@@ -114,6 +129,10 @@ class ProcessesPage:
 
     def _proc_info(self, r):
         (self._proc_open.discard if r["pid"] in self._proc_open else self._proc_open.add)(r["pid"])
+        self._poll_procs(True)
+
+    def _toggle_threads(self, r):
+        (self._proc_threads.discard if r["pid"] in self._proc_threads else self._proc_threads.add)(r["pid"])
         self._poll_procs(True)
 
     def _lower_proc(self, r):
