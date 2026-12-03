@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 22:59+0000\n"
+"POT-Creation-Date: 2026-12-03 23:11+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: German\n"
@@ -1776,7 +1776,7 @@ msgstr "ClamAV ist nicht installiert (clamscan nicht gefunden)"
 msgid "Backup"
 msgstr "Sicherung"
 
-#: mintcare/gui.py:35 mintcare/gui_startup.py:269
+#: mintcare/gui.py:35 mintcare/gui_startup.py:312
 msgid "Boot services"
 msgstr "Startdienste"
 
@@ -1784,7 +1784,8 @@ msgstr "Startdienste"
 msgid "Clean"
 msgstr "Bereinigen"
 
-#: mintcare/gui.py:35 mintcare/gui_hardware.py:70 mintcare/gui_startup.py:97
+#: mintcare/gui.py:35 mintcare/gui_hardware.py:70 mintcare/gui_startup.py:140
+#: mintcare/startup_list.py:9
 msgid "Firmware"
 msgstr "Firmware"
 
@@ -1829,7 +1830,7 @@ msgstr "Timeshift"
 msgid "Troubleshoot"
 msgstr "Problemlösung"
 
-#: mintcare/gui.py:38 mintcare/gui_startup.py:314
+#: mintcare/gui.py:38 mintcare/gui_startup.py:357
 msgid "Undo"
 msgstr "Rückgängig"
 
@@ -1904,7 +1905,7 @@ msgstr "Software & Aktualisierungen"
 msgid "Flatpak apps"
 msgstr "Flatpak-Apps"
 
-#: mintcare/gui.py:100 mintcare/gui_startup.py:18
+#: mintcare/gui.py:100 mintcare/gui_startup.py:20
 msgid "Boot & Startup"
 msgstr "Start & Autostart"
 
@@ -2212,7 +2213,7 @@ msgstr "Auswahl merken"
 #: mintcare/gui_backup.py:405 mintcare/gui_backup.py:418
 #: mintcare/gui_processes.py:164 mintcare/gui_processes.py:200
 #: mintcare/gui_space.py:97 mintcare/gui_space.py:374 mintcare/gui_space.py:425
-#: mintcare/gui_startup.py:259
+#: mintcare/gui_startup.py:85 mintcare/gui_startup.py:302
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -2317,7 +2318,7 @@ msgstr "Im Benachrichtigungsfeld starten: aus"
 msgid "Start in tray at login: on"
 msgstr "Im Benachrichtigungsfeld starten: an"
 
-#: mintcare/gui.py:1341 mintcare/gui_backup.py:405
+#: mintcare/gui.py:1341 mintcare/gui_backup.py:405 mintcare/gui_startup.py:85
 msgid "Export"
 msgstr "Exportieren"
 
@@ -3039,7 +3040,7 @@ msgstr "● {0} ({1}) • {2} • Kernel {3}"
 #: mintcare/gui_dashboard.py:87 mintcare/gui_diagnose.py:217
 #: mintcare/gui_flatpak.py:21 mintcare/gui_hardware.py:24
 #: mintcare/gui_log.py:52 mintcare/gui_security.py:61
-#: mintcare/gui_startup.py:20
+#: mintcare/gui_startup.py:23
 msgid "Refresh"
 msgstr "Aktualisieren"
 
@@ -3194,7 +3195,8 @@ msgstr "Arbeitsfläche"
 msgid "unknown"
 msgstr "unbekannt"
 
-#: mintcare/gui_dashboard.py:293 mintcare/gui_startup.py:133
+#: mintcare/gui_dashboard.py:293 mintcare/gui_startup.py:176
+#: mintcare/startup_list.py:19
 msgid "disabled"
 msgstr "deaktiviert"
 
@@ -3489,7 +3491,7 @@ msgstr "Keine Flatpak-Apps installiert."
 msgid " sandbox"
 msgstr " Abschottung"
 
-#: mintcare/gui_flatpak.py:108 mintcare/gui_startup.py:174
+#: mintcare/gui_flatpak.py:108 mintcare/gui_startup.py:217
 msgid "customised"
 msgstr "angepasst"
 
@@ -4098,7 +4100,7 @@ msgstr ""
 "darunter ist und nicht lädt, oder ein Prozessor oder ein Laufwerk zu heiß "
 "wird."
 
-#: mintcare/gui_maintenance.py:132 mintcare/gui_startup.py:256
+#: mintcare/gui_maintenance.py:132 mintcare/gui_startup.py:299
 msgid "Undo MintCare changes"
 msgstr "MintCare-Änderungen rückgängig machen"
 
@@ -4767,6 +4769,7 @@ msgid "Threads, busiest first"
 msgstr "Threads, die meiste Rechenzeit zuerst"
 
 #: mintcare/gui_processes.py:117
+#, no-python-format, python-brace-format
 msgid "{0} (thread {1}) · {2:.0f}% CPU"
 msgstr "{0} (Thread {1}) · {2:.0f} % CPU"
 
@@ -5212,11 +5215,13 @@ msgstr "Schadsoftware-Scan: {0} infizierte Datei(en)"
 msgid "Scanning… press the button again to cancel"
 msgstr "Scannt… zum Abbrechen erneut klicken"
 
-#: mintcare/gui_security.py:365
+#: mintcare/gui_security.py:365 mintcare/startup_list.py:30
+#: mintcare/startup_list.py:36
 msgid "off"
 msgstr "aus"
 
-#: mintcare/gui_security.py:365
+#: mintcare/gui_security.py:365 mintcare/startup_list.py:30
+#: mintcare/startup_list.py:36
 msgid "on"
 msgstr "an"
 
@@ -5383,20 +5388,20 @@ msgstr " · zuletzt getestet {0}"
 msgid "SOFTWARE SOURCES ({0}, {1} with problems){2}"
 msgstr "SOFTWAREQUELLEN ({0}, {1} mit Problemen){2}"
 
-#: mintcare/gui_software.py:114 mintcare/gui_startup.py:141
+#: mintcare/gui_software.py:114 mintcare/gui_startup.py:184
 msgid "Disable"
 msgstr "Deaktivieren"
 
-#: mintcare/gui_software.py:114 mintcare/gui_startup.py:141
+#: mintcare/gui_software.py:114 mintcare/gui_startup.py:184
 msgid "Enable"
 msgstr "Aktivieren"
 
-#: mintcare/gui_software.py:124 mintcare/gui_startup.py:236
+#: mintcare/gui_software.py:124 mintcare/gui_startup.py:279
 #, python-brace-format
 msgid "Disable {0}?"
 msgstr "{0} deaktivieren?"
 
-#: mintcare/gui_software.py:124 mintcare/gui_startup.py:236
+#: mintcare/gui_software.py:124 mintcare/gui_startup.py:279
 #, python-brace-format
 msgid "Enable {0}?"
 msgstr "{0} aktivieren?"
@@ -6076,7 +6081,7 @@ msgstr "{0} Schnappschuss/-schüsse gelöscht, {1} freigegeben"
 msgid "Deleting snapshots…"
 msgstr "Schnappschüsse werden gelöscht…"
 
-#: mintcare/gui_startup.py:19
+#: mintcare/gui_startup.py:21
 msgid ""
 "How long boot takes, what slows it down, and which apps start when you log "
 "in."
@@ -6084,28 +6089,32 @@ msgstr ""
 "Wie lange der Start dauert, was ihn bremst und welche Apps bei der Anmeldung "
 "starten."
 
-#: mintcare/gui_startup.py:25
+#: mintcare/gui_startup.py:22
+msgid "Export list"
+msgstr "Exportieren"
+
+#: mintcare/gui_startup.py:28
 msgid "LAST BOOT"
 msgstr "LETZTER START"
 
-#: mintcare/gui_startup.py:44
+#: mintcare/gui_startup.py:47
 msgid "Boot time history"
 msgstr "Verlauf der Startzeiten"
 
-#: mintcare/gui_startup.py:45 mintcare/gui_startup.py:48
-#: mintcare/gui_startup.py:98
+#: mintcare/gui_startup.py:48 mintcare/gui_startup.py:51
+#: mintcare/gui_startup.py:141 mintcare/startup_list.py:10
 msgid "Services"
 msgstr "Dienste"
 
-#: mintcare/gui_startup.py:45 mintcare/gui_startup.py:48
+#: mintcare/gui_startup.py:48 mintcare/gui_startup.py:51
 msgid "Total"
 msgstr "Gesamt"
 
-#: mintcare/gui_startup.py:55
+#: mintcare/gui_startup.py:58
 msgid "SLOWEST TO START"
 msgstr "AM LANGSAMSTEN BEIM START"
 
-#: mintcare/gui_startup.py:56
+#: mintcare/gui_startup.py:59
 msgid ""
 "Services start in parallel, so times overlap. Only those marked BLOCKS BOOT "
 "actually delay reaching the desktop."
@@ -6113,11 +6122,11 @@ msgstr ""
 "Dienste starten parallel, daher überschneiden sich die Zeiten. Nur die mit "
 "BLOCKIERT START verzögern wirklich den Weg zum Desktop."
 
-#: mintcare/gui_startup.py:62
+#: mintcare/gui_startup.py:65
 msgid "STARTUP APPLICATIONS"
 msgstr "AUTOSTART-ANWENDUNGEN"
 
-#: mintcare/gui_startup.py:64
+#: mintcare/gui_startup.py:67
 msgid ""
 "Switching an app off only affects your account and takes effect at next "
 "login. This is the same setting as Cinnamon's Startup Applications."
@@ -6125,27 +6134,59 @@ msgstr ""
 "Das Ausschalten einer App betrifft nur Ihr Konto und wirkt ab der nächsten "
 "Anmeldung. Es ist dieselbe Einstellung wie Startprogramme in Cinnamon."
 
-#: mintcare/gui_startup.py:69
+#: mintcare/gui_startup.py:72
 msgid "Desktop components (locked)"
 msgstr "Desktop-Komponenten (gesperrt)"
 
-#: mintcare/gui_startup.py:82
+#: mintcare/gui_startup.py:83
+msgid "Export startup list"
+msgstr "Startliste exportieren"
+
+#: mintcare/gui_startup.py:89
+msgid "Leave out personal details (user name, paths in your home folder)"
+msgstr "Persönliche Angaben weglassen (Benutzername, Pfade im persönlichen Ordner)"
+
+#: mintcare/gui_startup.py:110
+msgid "Could not build the startup list"
+msgstr "Startliste konnte nicht erstellt werden"
+
+#: mintcare/gui_startup.py:115
+msgid "Could not save the startup list: {0}"
+msgstr "Startliste konnte nicht gespeichert werden: {0}"
+
+#: mintcare/gui_startup.py:116
+msgid "Could not save {0}"
+msgstr "{0} konnte nicht gespeichert werden"
+
+#: mintcare/gui_startup.py:118
+msgid "Exported startup list ({0})"
+msgstr "Startliste exportiert ({0})"
+
+#: mintcare/gui_startup.py:119
+msgid "Startup list saved: {0}"
+msgstr "Startliste gespeichert: {0}"
+
+#: mintcare/gui_startup.py:120
+msgid "Reading startup data…"
+msgstr "Startdaten werden gelesen…"
+
+#: mintcare/gui_startup.py:125
 msgid "The history fills in as you restart the computer."
 msgstr "Der Verlauf füllt sich, während Sie den Computer neu starten."
 
-#: mintcare/gui_startup.py:88
+#: mintcare/gui_startup.py:131
 msgid "faster than average"
 msgstr "schneller als der Durchschnitt"
 
-#: mintcare/gui_startup.py:88
+#: mintcare/gui_startup.py:131
 msgid "slower than average"
 msgstr "langsamer als der Durchschnitt"
 
-#: mintcare/gui_startup.py:89
+#: mintcare/gui_startup.py:132
 msgid "about average"
 msgstr "etwa durchschnittlich"
 
-#: mintcare/gui_startup.py:91
+#: mintcare/gui_startup.py:134
 #, python-brace-format
 msgid ""
 "Last {0} boots: this one took {1:.1f} s, {2} ({3:.1f} s). Slowest was "
@@ -6154,19 +6195,19 @@ msgstr ""
 "Letzte {0} Starts: dieser dauerte {1:.1f} s, {2} ({3:.1f} s). Am langsamsten "
 "waren {4:.1f} s am {5}."
 
-#: mintcare/gui_startup.py:97
+#: mintcare/gui_startup.py:140 mintcare/startup_list.py:9
 msgid "Boot loader"
 msgstr "Bootloader"
 
-#: mintcare/gui_startup.py:98 mintcare/report.py:54
+#: mintcare/gui_startup.py:141 mintcare/report.py:54 mintcare/startup_list.py:9
 msgid "Kernel"
 msgstr "Kernel"
 
-#: mintcare/gui_startup.py:101
+#: mintcare/gui_startup.py:144
 msgid "Last boot"
 msgstr "Letzter Start"
 
-#: mintcare/gui_startup.py:111
+#: mintcare/gui_startup.py:154
 #, python-brace-format
 msgid ""
 "{0:.1f} s is spent in your BIOS/UEFI before Linux starts. Enabling “Fast "
@@ -6179,65 +6220,65 @@ msgstr ""
 "UEFI-Setup abzuschalten, verkürzt das meist — MintCare kann es unter Linux "
 "nicht ändern."
 
-#: mintcare/gui_startup.py:116
+#: mintcare/gui_startup.py:159
 #, python-brace-format
 msgid "{0} is on the critical path and adds {1:.1f} s."
 msgstr "{0} liegt auf dem kritischen Pfad und kostet {1:.1f} s."
 
-#: mintcare/gui_startup.py:117
+#: mintcare/gui_startup.py:160
 msgid "Boot looks lean — nothing obvious to trim."
 msgstr "Der Start ist schlank — nichts Offensichtliches zu kürzen."
 
-#: mintcare/gui_startup.py:131
+#: mintcare/gui_startup.py:174 mintcare/startup_list.py:19
 msgid "blocks boot"
 msgstr "blockiert Start"
 
-#: mintcare/gui_startup.py:155
+#: mintcare/gui_startup.py:198
 #, python-brace-format
 msgid "STARTUP APPLICATIONS ({0} of {1} on)"
 msgstr "AUTOSTART-ANWENDUNGEN ({0} von {1} an)"
 
-#: mintcare/gui_startup.py:156
+#: mintcare/gui_startup.py:199 mintcare/startup_list.py:34
 #, python-brace-format
 msgid "Desktop components ({0}, locked)"
 msgstr "Desktop-Komponenten ({0}, gesperrt)"
 
-#: mintcare/gui_startup.py:172
+#: mintcare/gui_startup.py:215 mintcare/startup_list.py:27
 msgid "added by you"
 msgstr "von Ihnen hinzugefügt"
 
-#: mintcare/gui_startup.py:176
+#: mintcare/gui_startup.py:219
 #, python-brace-format
 msgid "delay {0}s"
 msgstr "Verzögerung {0} s"
 
-#: mintcare/gui_startup.py:183
+#: mintcare/gui_startup.py:226
 #, python-brace-format
 msgid "Start {0} at login"
 msgstr "{0} bei der Anmeldung starten"
 
-#: mintcare/gui_startup.py:185
+#: mintcare/gui_startup.py:228
 msgid ""
 "Part of the desktop; switching it off can break shortcuts, keyrings or logins"
 msgstr ""
 "Teil der Arbeitsfläche; Ausschalten kann Tastenkürzel, Schlüsselbunde oder "
 "die Anmeldung stören"
 
-#: mintcare/gui_startup.py:192
+#: mintcare/gui_startup.py:235
 msgid "Start straight away"
 msgstr "Sofort starten"
 
-#: mintcare/gui_startup.py:192
+#: mintcare/gui_startup.py:235
 #, python-brace-format
 msgid "Start {0} s after login"
 msgstr "{0} s nach der Anmeldung starten"
 
-#: mintcare/gui_startup.py:194
+#: mintcare/gui_startup.py:237
 #, python-brace-format
 msgid "When {0} starts"
 msgstr "Wann {0} startet"
 
-#: mintcare/gui_startup.py:195
+#: mintcare/gui_startup.py:238
 msgid ""
 "Delaying apps that aren't needed straight away makes the desktop ready "
 "sooner."
@@ -6245,80 +6286,80 @@ msgstr ""
 "Apps, die nicht sofort gebraucht werden, später zu starten, macht die "
 "Arbeitsfläche schneller bereit."
 
-#: mintcare/gui_startup.py:206 mintcare/gui_startup.py:220
+#: mintcare/gui_startup.py:249 mintcare/gui_startup.py:263
 #, python-brace-format
 msgid "Could not change startup entry {0}: {1}"
 msgstr "Autostart-Eintrag {0} konnte nicht geändert werden: {1}"
 
-#: mintcare/gui_startup.py:207 mintcare/gui_startup.py:221
+#: mintcare/gui_startup.py:250 mintcare/gui_startup.py:264
 #, python-brace-format
 msgid "Could not change {0}"
 msgstr "{0} konnte nicht geändert werden"
 
-#: mintcare/gui_startup.py:210
+#: mintcare/gui_startup.py:253
 #, python-brace-format
 msgid "Startup app {0}: starts {1} s after login"
 msgstr "Autostart-App {0}: startet {1} s nach der Anmeldung"
 
-#: mintcare/gui_startup.py:211
+#: mintcare/gui_startup.py:254
 #, python-brace-format
 msgid "{0} will start {1} s after login"
 msgstr "{0} startet {1} s nach der Anmeldung"
 
-#: mintcare/gui_startup.py:212
+#: mintcare/gui_startup.py:255
 #, python-brace-format
 msgid "{0} will start straight away"
 msgstr "{0} startet sofort"
 
-#: mintcare/gui_startup.py:228
+#: mintcare/gui_startup.py:271
 #, python-brace-format
 msgid "Startup app {0} disabled"
 msgstr "Autostart-App {0} deaktiviert"
 
-#: mintcare/gui_startup.py:228
+#: mintcare/gui_startup.py:271
 #, python-brace-format
 msgid "Startup app {0} enabled"
 msgstr "Autostart-App {0} aktiviert"
 
-#: mintcare/gui_startup.py:229
+#: mintcare/gui_startup.py:272
 #, python-brace-format
 msgid "Startup: {0} {1} (~/.config/autostart/{2})"
 msgstr "Autostart: {0} {1} (~/.config/autostart/{2})"
 
-#: mintcare/gui_startup.py:230
+#: mintcare/gui_startup.py:273
 #, python-brace-format
 msgid "{0} will no longer start at login"
 msgstr "{0} startet nicht mehr bei der Anmeldung"
 
-#: mintcare/gui_startup.py:230
+#: mintcare/gui_startup.py:273
 #, python-brace-format
 msgid "{0} will start at login"
 msgstr "{0} startet bei der Anmeldung"
 
-#: mintcare/gui_startup.py:241
+#: mintcare/gui_startup.py:284
 #, python-brace-format
 msgid "a change to {0}"
 msgstr "eine Änderung an {0}"
 
-#: mintcare/gui_startup.py:249
+#: mintcare/gui_startup.py:292
 #, python-brace-format
 msgid "Disabling {0}…"
 msgstr "{0} wird deaktiviert…"
 
-#: mintcare/gui_startup.py:249
+#: mintcare/gui_startup.py:292
 #, python-brace-format
 msgid "Enabling {0}…"
 msgstr "{0} wird aktiviert…"
 
-#: mintcare/gui_startup.py:254
+#: mintcare/gui_startup.py:297
 msgid "Nothing to undo"
 msgstr "Nichts rückgängig zu machen"
 
-#: mintcare/gui_startup.py:259
+#: mintcare/gui_startup.py:302
 msgid "Undo selected"
 msgstr "Auswahl rückgängig machen"
 
-#: mintcare/gui_startup.py:264
+#: mintcare/gui_startup.py:307
 msgid ""
 "Untick anything you want to keep. Optimisations and boot services need your "
 "password; startup apps and Flatpak permissions don't."
@@ -6327,33 +6368,33 @@ msgstr ""
 "Startdienste brauchen Ihr Passwort, Autostart-Apps und Flatpak-"
 "Berechtigungen nicht."
 
-#: mintcare/gui_startup.py:269
+#: mintcare/gui_startup.py:312
 msgid "Optimisations"
 msgstr "Optimierungen"
 
-#: mintcare/gui_startup.py:269
+#: mintcare/gui_startup.py:312
 msgid "Startup apps"
 msgstr "Autostart-Apps"
 
-#: mintcare/gui_startup.py:270
+#: mintcare/gui_startup.py:313
 msgid "Flatpak permissions"
 msgstr "Flatpak-Berechtigungen"
 
-#: mintcare/gui_startup.py:298
+#: mintcare/gui_startup.py:341
 msgid "an undo of MintCare changes"
 msgstr "das Rückgängigmachen von MintCare-Änderungen"
 
-#: mintcare/gui_startup.py:306
+#: mintcare/gui_startup.py:349
 #, python-brace-format
 msgid "Undone: {0}"
 msgstr "Rückgängig gemacht: {0}"
 
-#: mintcare/gui_startup.py:309
+#: mintcare/gui_startup.py:352
 #, python-brace-format
 msgid "Could not undo {0}: {1}"
 msgstr "{0} konnte nicht rückgängig gemacht werden: {1}"
 
-#: mintcare/gui_startup.py:322
+#: mintcare/gui_startup.py:365
 msgid "Undoing changes…"
 msgstr "Änderungen werden rückgängig gemacht…"
 
@@ -8089,6 +8130,31 @@ msgstr ""
 "Bei {0} sind Dateifähigkeiten (Capabilities) gesetzt, daher wird es nicht "
 "wiederhergestellt.Bei {0} ist das Bit setuid oder setgid gesetzt, daher wird "
 "es nicht wiederhergestellt."
+
+#: mintcare/startup_list.py:11
+msgid "MintCare startup list, {0}"
+msgstr "MintCare-Startliste, {0}"
+
+#: mintcare/startup_list.py:14
+msgid "Last boot: {0:.1f} s ({1})"
+msgstr "Letzter Start: {0:.1f} s ({1})"
+
+#: mintcare/startup_list.py:17
+msgid "Slowest to start:"
+msgstr "Langsamste beim Start:"
+
+#: mintcare/startup_list.py:20
+msgid "{0:6.2f} s  {1}"
+msgstr "{0:6.2f} s  {1}"
+
+#: mintcare/startup_list.py:25
+#, python-brace-format
+msgid "Startup applications ({0} of {1} on)"
+msgstr "Startprogramme ({0} von {1} an)"
+
+#: mintcare/startup_list.py:29
+msgid "starts {0} s after login"
+msgstr "startet {0} s nach der Anmeldung"
 
 #: mintcare/theme.py:41
 msgid "Dark"
