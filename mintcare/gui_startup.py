@@ -1,11 +1,13 @@
 """Startup page (boot time, boot history, startup applications, undo all), mixed into MintCareWindow."""
 
+import os
 import time
+from pathlib import Path
 
 from gi.repository import GLib, Gtk
 
 from .i18n import _
-from . import autostart, boot, maintenance, tweaks
+from . import autostart, boot, maintenance, startup_list, tweaks
 from .widgets import BLUE, EMERALD, ORANGE, VIOLET, LineChart, StackedBar, describe
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
 from .gui import card, css, hbox, icon, label, list_card, pill, scrolled, vbox
@@ -17,7 +19,8 @@ class StartupPage:
         page.pack_start(self.page_header(
             "system-run-symbolic", _("Boot & Startup"),
             _("How long boot takes, what slows it down, and which apps start when you log in."),
-            [self.action_button(_("Refresh"), self.load_boot, icon_name="view-refresh-symbolic")]), False, False, 0)
+            [self.action_button(_("Export list"), self.export_startup, icon_name="document-save-symbolic"),
+             self.action_button(_("Refresh"), self.load_boot, icon_name="view-refresh-symbolic")]), False, False, 0)
 
         bc = card("ecard")
         row = hbox(20)
@@ -75,6 +78,46 @@ class StartupPage:
     def load_boot(self):
         self.bg(lambda: (boot.times(), boot.blame(), autostart.entries()), self._render_boot)
         self.bg(lambda: boot.history(20), self._render_boot_history)
+
+    def export_startup(self):
+        d = Gtk.FileChooserDialog(title=_("Export startup list"), transient_for=self, action=Gtk.FileChooserAction.SAVE)
+        css(d, "mintcare")
+        d.add_buttons(_("Cancel"), Gtk.ResponseType.CANCEL, _("Export"), Gtk.ResponseType.OK)
+        d.set_do_overwrite_confirmation(True)
+        d.set_current_folder(GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOCUMENTS) or GLib.get_home_dir())
+        d.set_current_name(f"MintCare-startup-{time.strftime('%Y-%m-%d')}.txt")
+        priv = Gtk.CheckButton(label=_("Leave out personal details (user name, paths in your home folder)"),
+                               active=True)
+        extra = vbox(6)
+        extra.pack_start(priv, False, False, 0)
+        extra.show_all()
+        d.set_extra_widget(extra)
+        resp, path, private = d.run(), d.get_filename(), priv.get_active()
+        d.destroy()
+        if resp != Gtk.ResponseType.OK or not path:
+            return
+        if not path.lower().endswith(".txt"):
+            path += ".txt"
+        from . import report
+
+        def work():
+            scrub = (lambda text: report._scrub(text, True)) if private else (lambda text: text)
+            return startup_list.render(boot.times(), boot.blame(), autostart.entries(),
+                                       time.strftime("%Y-%m-%d %H:%M"), scrub)
+
+        def done(text):
+            if text is None:
+                self.set_status(_("Could not build the startup list"), bad=True)
+                return
+            try:
+                Path(path).write_text(text)
+            except OSError as e:
+                self.log(_('Could not save the startup list: {0}').format(e))
+                self.set_status(_('Could not save {0}').format(os.path.basename(path)), bad=True)
+                return
+            maintenance.record("other", _('Exported startup list ({0})').format(os.path.basename(path)))
+            self.set_status(_('Startup list saved: {0}').format(os.path.basename(path)))
+        self.in_thread(_("Reading startup data…"), work, done)
 
     def _render_boot_history(self, h):
         h = h or []
