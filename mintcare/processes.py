@@ -114,6 +114,43 @@ def processes(prev=None):
     return rows, (cur, now)
 
 
+def thread_sample(pid):
+    """({tid: (utime+stime ticks, thread name)}, monotonic time) for every thread of one process. An empty
+    dict when the process has gone."""
+    found = {}
+    try:
+        tids = os.listdir(f"/proc/{int(pid)}/task")
+    except (OSError, ValueError):
+        tids = []
+    for t in tids:
+        if not t.isdigit():
+            continue
+        st = read(f"/proc/{pid}/task/{t}/stat")
+        if not st:
+            continue
+        f = st[st.rfind(")") + 2:].split()
+        try:
+            found[int(t)] = (int(f[11]) + int(f[12]), read(f"/proc/{pid}/task/{t}/comm"))
+        except (IndexError, ValueError):
+            pass
+    return found, time.monotonic()
+
+
+def thread_rows(sample, prev=None):
+    """[(tid, name, cpu % of one core)], busiest first, from a thread_sample() and an earlier one for the same
+    process. A thread with no earlier sample shows 0%."""
+    cur, now = sample
+    ticks = _clk()
+    rows = []
+    for tid, (total, name) in cur.items():
+        cpu = 0.0
+        if prev and tid in prev[0]:
+            dt = max(now - prev[1], 1e-3)
+            cpu = max(0.0, 100.0 * (total - prev[0][tid][0]) / ticks / dt)
+        rows.append((tid, name, cpu))
+    return sorted(rows, key=lambda r: -r[2])
+
+
 @functools.lru_cache(maxsize=256)
 def _owner(exe):
     """(package, its summary) that owns an executable. Looked up once per program, not on every refresh."""
