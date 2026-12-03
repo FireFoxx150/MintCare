@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 23:15+0000\n"
+"POT-Creation-Date: 2026-12-03 22:59+0000\n"
 "PO-Revision-Date: 2026-10-14 12:00+0000\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Spanish\n"
@@ -1801,7 +1801,7 @@ msgid "Optimise"
 msgstr "Optimizar"
 
 #: mintcare/gui.py:36 mintcare/gui.py:96 mintcare/gui_processes.py:20
-#: mintcare/gui_processes.py:137
+#: mintcare/gui_processes.py:156
 msgid "Processes"
 msgstr "Procesos"
 
@@ -2202,7 +2202,7 @@ msgstr "Recordar mi elección"
 #: mintcare/gui.py:1037 mintcare/gui.py:1224 mintcare/gui.py:1239
 #: mintcare/gui.py:1341 mintcare/gui.py:1395 mintcare/gui_backup.py:124
 #: mintcare/gui_backup.py:405 mintcare/gui_backup.py:418
-#: mintcare/gui_processes.py:145 mintcare/gui_processes.py:181
+#: mintcare/gui_processes.py:164 mintcare/gui_processes.py:200
 #: mintcare/gui_space.py:97 mintcare/gui_space.py:374 mintcare/gui_space.py:425
 #: mintcare/gui_startup.py:259
 msgid "Cancel"
@@ -4708,55 +4708,67 @@ msgstr "Pausar"
 msgid "Find memory wasters"
 msgstr "Buscar desperdicios de memoria"
 
-#: mintcare/gui_processes.py:88
+#: mintcare/gui_processes.py:96
 #, no-python-format, python-brace-format
 msgid "{0} processes · {1:.0f}% of all CPU · showing {2}"
 msgstr "{0} procesos · {1:.0f}% de toda la CPU · se muestran {2}"
 
-#: mintcare/gui_processes.py:91
+#: mintcare/gui_processes.py:99
 msgid "What is this?"
 msgstr "¿Qué es esto?"
 
-#: mintcare/gui_processes.py:92 mintcare/gui_processes.py:145
+#: mintcare/gui_processes.py:100
+msgid "Threads"
+msgstr "Hilos"
+
+#: mintcare/gui_processes.py:101 mintcare/gui_processes.py:164
 msgid "End"
 msgstr "Finalizar"
 
-#: mintcare/gui_processes.py:94
+#: mintcare/gui_processes.py:103
 msgid "Lower priority"
 msgstr "Bajar prioridad"
 
-#: mintcare/gui_processes.py:96
+#: mintcare/gui_processes.py:105
 msgid "Restore priority"
 msgstr "Restaurar prioridad"
 
-#: mintcare/gui_processes.py:101
+#: mintcare/gui_processes.py:110
 msgid "No description for this one."
 msgstr "No hay descripción para este."
 
-#: mintcare/gui_processes.py:112
+#: mintcare/gui_processes.py:115
+msgid "Threads, busiest first"
+msgstr "Hilos, los más activos primero"
+
+#: mintcare/gui_processes.py:117
+msgid "{0} (thread {1}) · {2:.0f}% CPU"
+msgstr "{0} (hilo {1}) · {2:.0f}% CPU"
+
+#: mintcare/gui_processes.py:127
 #, python-brace-format
 msgid "Graphics memory: {0}"
 msgstr "Memoria gráfica: {0}"
 
-#: mintcare/gui_processes.py:124
+#: mintcare/gui_processes.py:143
 #, python-brace-format
 msgid "{0} now runs at lower priority"
 msgstr "{0} ahora se ejecuta con prioridad baja"
 
-#: mintcare/gui_processes.py:126 mintcare/processes.py:283
+#: mintcare/gui_processes.py:145 mintcare/processes.py:320
 msgid "Could not change the priority"
 msgstr "No se pudo cambiar la prioridad"
 
-#: mintcare/gui_processes.py:137
+#: mintcare/gui_processes.py:156
 msgid "Restoring priority…"
 msgstr "Restaurando la prioridad…"
 
-#: mintcare/gui_processes.py:141
+#: mintcare/gui_processes.py:160
 #, python-brace-format
 msgid "End {0} ({1})?"
 msgstr "¿Finalizar {0} ({1})?"
 
-#: mintcare/gui_processes.py:143
+#: mintcare/gui_processes.py:162
 msgid ""
 "Unsaved work in that program will be lost. 'Force' stops a program that "
 "doesn't respond."
@@ -4764,45 +4776,45 @@ msgstr ""
 "Se perderá el trabajo sin guardar de ese programa. 'Forzar' detiene un "
 "programa que no responde."
 
-#: mintcare/gui_processes.py:145
+#: mintcare/gui_processes.py:164
 msgid "Force"
 msgstr "Forzar"
 
-#: mintcare/gui_processes.py:155
+#: mintcare/gui_processes.py:174
 #, python-brace-format
 msgid "Ended {0}"
 msgstr "{0} finalizado"
 
-#: mintcare/gui_processes.py:157
+#: mintcare/gui_processes.py:176
 msgid "It had already closed"
 msgstr "Ya se había cerrado"
 
-#: mintcare/gui_processes.py:159
+#: mintcare/gui_processes.py:178
 msgid "Not allowed to end that process"
 msgstr "No tienes permiso para finalizar ese proceso"
 
-#: mintcare/gui_processes.py:162
+#: mintcare/gui_processes.py:181
 #, python-brace-format
 msgid "Ending {0}…"
 msgstr "Finalizando {0}…"
 
-#: mintcare/gui_processes.py:171
+#: mintcare/gui_processes.py:190
 msgid "Looking for idle programs holding memory…"
 msgstr "Buscando programas inactivos que ocupan memoria…"
 
-#: mintcare/gui_processes.py:176
+#: mintcare/gui_processes.py:195
 msgid "No idle programs holding a lot of memory"
 msgstr "No hay programas inactivos que ocupen mucha memoria"
 
-#: mintcare/gui_processes.py:178
+#: mintcare/gui_processes.py:197
 msgid "Programs wasting memory"
 msgstr "Programas que desperdician memoria"
 
-#: mintcare/gui_processes.py:181
+#: mintcare/gui_processes.py:200
 msgid "End selected"
 msgstr "Finalizar lo seleccionado"
 
-#: mintcare/gui_processes.py:186
+#: mintcare/gui_processes.py:205
 msgid ""
 "These programs of yours have used almost no processor time for a while but "
 "still hold memory. Ending one closes it, and unsaved work in it will be "
@@ -4812,26 +4824,26 @@ msgstr ""
 "siguen ocupando memoria. Finalizar uno lo cierra y se perderá el trabajo sin "
 "guardar. Desmarca lo que quieras conservar."
 
-#: mintcare/gui_processes.py:194
+#: mintcare/gui_processes.py:213
 #, python-brace-format
 msgid "{0} ({1}) · {2}"
 msgstr "{0} ({1}) · {2}"
 
-#: mintcare/gui_processes.py:216
+#: mintcare/gui_processes.py:235
 #, python-brace-format
 msgid "Ended {0} program"
 msgid_plural "Ended {0} programs"
 msgstr[0] "{0} programa finalizado"
 msgstr[1] "{0} programas finalizados"
 
-#: mintcare/gui_processes.py:231
+#: mintcare/gui_processes.py:250
 #, python-brace-format
 msgid "{0} program is still running"
 msgid_plural "{0} programs are still running"
 msgstr[0] "{0} programa sigue en ejecución"
 msgstr[1] "{0} programas siguen en ejecución"
 
-#: mintcare/gui_processes.py:234
+#: mintcare/gui_processes.py:253
 #, python-brace-format
 msgid ""
 "They didn't close when asked: {0}. 'Force end' stops them straight away; "
@@ -4840,11 +4852,11 @@ msgstr ""
 "No se cerraron al pedírselo: {0}. «Forzar cierre» los detiene de inmediato; "
 "se perderá el trabajo sin guardar."
 
-#: mintcare/gui_processes.py:237
+#: mintcare/gui_processes.py:256
 msgid "Force end"
 msgstr "Forzar cierre"
 
-#: mintcare/gui_processes.py:237
+#: mintcare/gui_processes.py:256
 msgid "Leave them"
 msgstr "Dejarlos"
 
@@ -5603,7 +5615,9 @@ msgstr "{0} movido a la papelera"
 msgid ""
 "Finds folders with nothing in them, and pictures or PDFs whose name doesn't "
 "match what they contain. Searches the folders chosen on the Duplicates tab."
-msgstr "Busca carpetas vacías y fotos o PDF cuyo nombre no coincide con su contenido. Revisa las carpetas elegidas en la pestaña Duplicados."
+msgstr ""
+"Busca carpetas vacías y fotos o PDF cuyo nombre no coincide con su "
+"contenido. Revisa las carpetas elegidas en la pestaña Duplicados."
 
 #: mintcare/gui_space.py:239
 msgid "Scan"
@@ -5617,20 +5631,26 @@ msgstr "Mover la selección a la Papelera"
 msgid ""
 "Found {0:,} empty folder(s) and {1:,} file(s) whose name doesn't match their "
 "contents."
-msgstr "Se encontraron {0:,} carpeta(s) vacía(s) y {1:,} archivo(s) cuyo nombre no coincide con su contenido."
+msgstr ""
+"Se encontraron {0:,} carpeta(s) vacía(s) y {1:,} archivo(s) cuyo nombre no "
+"coincide con su contenido."
 
 #: mintcare/gui_space.py:299
 #, python-brace-format
 msgid "{0} ends in {1}, but its contents are: {2}. Rename it if that's right."
-msgstr "{0} termina en {1}, pero su contenido es: {2}. Cámbiale el nombre si eso es correcto."
+msgstr ""
+"{0} termina en {1}, pero su contenido es: {2}. Cámbiale el nombre si eso es "
+"correcto."
 
 #: mintcare/gui_space.py:309
+#, python-brace-format
 msgid "{0} empty folder selected"
 msgid_plural "{0} empty folders selected"
 msgstr[0] "{0} carpeta vacía seleccionada"
 msgstr[1] "{0} carpetas vacías seleccionadas"
 
 #: mintcare/gui_space.py:316
+#, python-brace-format
 msgid "Move {0} empty folder to the Trash?"
 msgid_plural "Move {0} empty folders to the Trash?"
 msgstr[0] "¿Mover {0} carpeta vacía a la Papelera?"
@@ -5640,9 +5660,12 @@ msgstr[1] "¿Mover {0} carpetas vacías a la Papelera?"
 msgid ""
 "Empty folders hold no files, so nothing is lost. They can be restored from "
 "the Trash."
-msgstr "Las carpetas vacías no contienen archivos, así que no se pierde nada. Se pueden restaurar desde la Papelera."
+msgstr ""
+"Las carpetas vacías no contienen archivos, así que no se pierde nada. Se "
+"pueden restaurar desde la Papelera."
 
 #: mintcare/gui_space.py:328
+#, python-brace-format
 msgid "Moved empty folder to Trash: {0}"
 msgstr "Carpeta vacía movida a la Papelera: {0}"
 
@@ -7632,37 +7655,37 @@ msgstr "Un programa de Java — la línea de comandos muestra cuál."
 msgid "A Node.js program — the command line shows which one."
 msgstr "Un programa de Node.js — la línea de comandos muestra cuál."
 
-#: mintcare/processes.py:122
+#: mintcare/processes.py:159
 msgid "no path found"
 msgstr "no se encontró la ruta"
 
-#: mintcare/processes.py:138
+#: mintcare/processes.py:175
 msgid "A kernel thread — part of Linux itself."
 msgstr "Un hilo del kernel — parte del propio Linux."
 
-#: mintcare/processes.py:212
+#: mintcare/processes.py:249
 msgid "Another copy of this program is running; this older copy has been idle"
 msgstr ""
 "Hay otra copia de este programa en ejecución; esta copia más antigua ha "
 "estado inactiva"
 
-#: mintcare/processes.py:214
+#: mintcare/processes.py:251
 #, python-brace-format
 msgid "Idle for most of the {0} hour it has been running"
 msgid_plural "Idle for most of the {0} hours it has been running"
 msgstr[0] "Inactivo casi toda la {0} hora que lleva en ejecución"
 msgstr[1] "Inactivo casi todas las {0} horas que lleva en ejecución"
 
-#: mintcare/processes.py:217
+#: mintcare/processes.py:254
 msgid "Idle since it started"
 msgstr "Inactivo desde que se inició"
 
-#: mintcare/processes.py:280
+#: mintcare/processes.py:317
 #, python-brace-format
 msgid "{0} has already closed"
 msgstr "{0} ya se ha cerrado"
 
-#: mintcare/processes.py:292
+#: mintcare/processes.py:329
 #, python-brace-format
 msgid "Restore normal priority: {0} ({1})"
 msgstr "Restaurar prioridad normal: {0} ({1})"
