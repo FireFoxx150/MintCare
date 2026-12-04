@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 00:02+0000\n"
+"POT-Creation-Date: 2026-12-04 00:21+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Portuguese\n"
@@ -2210,6 +2210,7 @@ msgid "Snapshot first"
 msgstr "Snapshot antes"
 
 #: mintcare/gui.py:1074
+#, python-brace-format
 msgid "…and {0} more"
 msgstr "…e mais {0}"
 
@@ -3546,10 +3547,12 @@ msgid "Uninstall {0}?"
 msgstr "Desinstalar {0}?"
 
 #: mintcare/gui_flatpak.py:190
+#, python-brace-format
 msgid "<tt>{0}</tt> will be removed."
 msgstr "<tt>{0}</tt> será removido."
 
 #: mintcare/gui_flatpak.py:194
+#, python-brace-format
 msgid "Move {0} data to the Trash"
 msgstr "Mover os dados de {0} para o lixo"
 
@@ -4764,7 +4767,7 @@ msgstr "Memória gráfica: {0}"
 msgid "{0} now runs at lower priority"
 msgstr "{0} agora roda com prioridade mais baixa"
 
-#: mintcare/gui_processes.py:145 mintcare/processes.py:320
+#: mintcare/gui_processes.py:145 mintcare/processes.py:330
 msgid "Could not change the priority"
 msgstr "Não foi possível alterar a prioridade"
 
@@ -6101,10 +6104,8 @@ msgstr "APLICATIVOS DE INICIALIZAÇÃO"
 #: mintcare/gui_startup.py:67
 msgid ""
 "Switching an app off only affects your account and takes effect at next "
-"login. This is the same setting as Cinnamon's Startup Applications."
-msgstr ""
-"Desligar um aplicativo só afeta sua conta e vale no próximo login. É a mesma "
-"configuração de Aplicativos de inicialização do Cinnamon."
+"login. This is the same setting as your desktop's Startup Applications tool."
+msgstr "Desligar uma aplicação afeta apenas a conta e só tem efeito no próximo início de sessão. É o mesmo ajuste da ferramenta de aplicações de arranque do ambiente de trabalho."
 
 #: mintcare/gui_startup.py:72
 msgid "Desktop components (locked)"
@@ -7638,97 +7639,129 @@ msgstr "Serviço de configurações do Cinnamon: teclas multimídia."
 msgid "Cinnamon settings daemon: power management."
 msgstr "Serviço de configurações do Cinnamon: gerenciamento de energia."
 
+#: mintcare/processes.py:38
+msgid "The Xfce panel (taskbar and menu)."
+msgstr "O painel do Xfce (barra de tarefas e menu)."
+
+#: mintcare/processes.py:39
+msgid "The Xfce window manager."
+msgstr "O gestor de janelas do Xfce."
+
 #: mintcare/processes.py:40
+msgid "Draws the Xfce desktop icons and wallpaper."
+msgstr "Desenha os ícones do ambiente de trabalho e o papel de parede do Xfce."
+
+#: mintcare/processes.py:41
+msgid "Starts and supervises the Xfce desktop session."
+msgstr "Inicia e supervisiona a sessão do ambiente de trabalho Xfce."
+
+#: mintcare/processes.py:42
+msgid "Starts and supervises the MATE desktop session."
+msgstr "Inicia e supervisiona a sessão do ambiente de trabalho MATE."
+
+#: mintcare/processes.py:43
+msgid "The MATE panel (taskbar and menu)."
+msgstr "O painel do MATE (barra de tarefas e menu)."
+
+#: mintcare/processes.py:44
+msgid "The MATE window manager."
+msgstr "O gestor de janelas do MATE."
+
+#: mintcare/processes.py:45
+msgid "Draws the MATE desktop icons."
+msgstr "Desenha os ícones do ambiente de trabalho MATE."
+
+#: mintcare/processes.py:48
 msgid "Timeshift system snapshots."
 msgstr "Snapshots do sistema do Timeshift."
 
-#: mintcare/processes.py:41
+#: mintcare/processes.py:49
 msgid "Indexes files for search."
 msgstr "Indexa arquivos para a pesquisa."
 
-#: mintcare/processes.py:42
+#: mintcare/processes.py:50
 msgid "Indexes files for search (KDE)."
 msgstr "Indexa arquivos para a pesquisa (KDE)."
 
-#: mintcare/processes.py:43
+#: mintcare/processes.py:51
 msgid "Stores passwords and keys."
 msgstr "Guarda senhas e chaves."
 
-#: mintcare/processes.py:44
+#: mintcare/processes.py:52
 msgid "Handles administrator password prompts."
 msgstr "Cuida dos pedidos de senha de administrador."
 
-#: mintcare/processes.py:45
+#: mintcare/processes.py:53
 msgid "Manages disks and USB drives."
 msgstr "Gerencia discos e pendrives."
 
-#: mintcare/processes.py:46
+#: mintcare/processes.py:54
 msgid "Battery and power information."
 msgstr "Informações de bateria e energia."
 
-#: mintcare/processes.py:47
+#: mintcare/processes.py:55
 msgid "The printing service."
 msgstr "O serviço de impressão."
 
-#: mintcare/processes.py:48
+#: mintcare/processes.py:56
 msgid "Finds printers and devices on the network."
 msgstr "Encontra impressoras e dispositivos na rede."
 
-#: mintcare/processes.py:49
+#: mintcare/processes.py:57
 msgid "Monitors disk health in the background."
 msgstr "Monitora a saúde dos discos em segundo plano."
 
-#: mintcare/processes.py:50
+#: mintcare/processes.py:58
 msgid "Firmware update service."
 msgstr "Serviço de atualização de firmware."
 
-#: mintcare/processes.py:51
+#: mintcare/processes.py:59
 msgid "Software install/update service."
 msgstr "Serviço de instalação e atualização de software."
 
-#: mintcare/processes.py:52
+#: mintcare/processes.py:60
 msgid "A Python program — the command line shows which one."
 msgstr "Um programa Python — a linha de comando mostra qual."
 
-#: mintcare/processes.py:53
+#: mintcare/processes.py:61
 msgid "A Java program — the command line shows which one."
 msgstr "Um programa Java — a linha de comando mostra qual."
 
-#: mintcare/processes.py:54
+#: mintcare/processes.py:62
 msgid "A Node.js program — the command line shows which one."
 msgstr "Um programa Node.js — a linha de comando mostra qual."
 
-#: mintcare/processes.py:159
+#: mintcare/processes.py:167
 msgid "no path found"
 msgstr "nenhum caminho encontrado"
 
-#: mintcare/processes.py:175
+#: mintcare/processes.py:183
 msgid "A kernel thread — part of Linux itself."
 msgstr "Uma thread do kernel — parte do próprio Linux."
 
-#: mintcare/processes.py:249
+#: mintcare/processes.py:259
 msgid "Another copy of this program is running; this older copy has been idle"
 msgstr ""
 "Outra cópia deste programa está em execução; esta cópia mais antiga tem "
 "estado inativa"
 
-#: mintcare/processes.py:251
+#: mintcare/processes.py:261
 #, python-brace-format
 msgid "Idle for most of the {0} hour it has been running"
 msgid_plural "Idle for most of the {0} hours it has been running"
 msgstr[0] "Inativo durante quase toda a {0} hora em que está em execução"
 msgstr[1] "Inativo durante quase todas as {0} horas em que está em execução"
 
-#: mintcare/processes.py:254
+#: mintcare/processes.py:264
 msgid "Idle since it started"
 msgstr "Inativo desde que foi iniciado"
 
-#: mintcare/processes.py:317
+#: mintcare/processes.py:327
 #, python-brace-format
 msgid "{0} has already closed"
 msgstr "{0} já foi fechado"
 
-#: mintcare/processes.py:329
+#: mintcare/processes.py:339
 #, python-brace-format
 msgid "Restore normal priority: {0} ({1})"
 msgstr "Restaurar prioridade normal: {0} ({1})"
