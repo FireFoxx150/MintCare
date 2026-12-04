@@ -1059,6 +1059,29 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         d.destroy()
         return resp == Gtk.ResponseType.OK
 
+    def confirm_with_leftovers(self, title, body, folders):
+        """confirm(), plus the folders [(path, bytes)] a removal leaves behind and a tick box, on by default, to
+        move them to the Trash too. Returns (ok, tick is on). With no folders it is a plain confirm."""
+        d = Gtk.MessageDialog(transient_for=self, modal=True, message_type=Gtk.MessageType.QUESTION,
+                              buttons=Gtk.ButtonsType.OK_CANCEL, text=title)
+        css(d, "mintcare")
+        tick = None
+        if folders:
+            home = os.path.expanduser("~")
+            lines = [f"<tt>{GLib.markup_escape_text(str(p).replace(home, '~', 1))}</tt>  {human(n)}"
+                     for p, n in folders[:12]]
+            if len(folders) > 12:
+                lines.append(_("…and {0} more").format(len(folders) - 12))
+            body += "\n\n<b>" + _("Folders from these programs in your home folder:") + "</b>\n" + "\n".join(lines)
+            tick = Gtk.CheckButton(label=_("Also move these folders to the Trash"), active=True)
+            d.get_content_area().pack_start(tick, False, False, 0)
+        d.format_secondary_markup(body)
+        d.show_all()
+        resp = d.run()
+        on = bool(tick and tick.get_active())
+        d.destroy()
+        return resp == Gtk.ResponseType.OK, on
+
     def notify_done(self, results, what):
         failed = [k for k, rc in results.items() if rc != 0]
         if failed:
