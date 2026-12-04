@@ -5,6 +5,7 @@ firewall is in front of it. Read with `ss` (no root); root only reveals extra pr
 import ipaddress
 import re
 from dataclasses import dataclass
+from typing import Optional
 
 from .i18n import _
 from .util import out, read, run
@@ -98,6 +99,9 @@ class Connection:
     port: int
     process: str = ""
     pid: int = 0
+    local: str = ""
+    sent: Optional[int] = None         # TCP only: bytes this end has sent, from the kernel's tcp_info
+    received: Optional[int] = None     # TCP only: bytes this end has received
 
 
 def _loopback(host):
@@ -107,10 +111,24 @@ def _loopback(host):
         return True
 
 
+def _counter(line, name):
+    m = re.search(rf"\b{name}:(\d+)", line)
+    return int(m.group(1)) if m else None
+
+
 def parse_connections(text):
-    """Connections to other computers from `ss -tunpH` (established ones only). Loopback is skipped."""
+    """Connections to other computers from `ss -tunpiH` (established ones only). Loopback is skipped.
+    The tcp_info line under a TCP connection gives its byte counters; plain `ss -tunpH` output has none."""
     found = []
+    last = None
     for line in text.splitlines():
+        if line[:1].isspace():                 # the tcp_info line for the connection above it
+            if last is not None and last.proto == "tcp":
+                last.sent = _counter(line, "bytes_sent") or 0        # a missing counter counts as zero
+                last.received = _counter(line, "bytes_received") or 0
+            last = None
+            continue
+        last = None
         f = line.split()
         if len(f) < 6 or f[1] != "ESTAB":
             continue
@@ -119,13 +137,46 @@ def parse_connections(text):
         if not port.isdigit() or _loopback(host):
             continue
         m = re.search(r'users:\(\("([^"]+)",pid=(\d+)', line)
-        found.append(Connection(f[0], host, int(port), m.group(1) if m else "", int(m.group(2)) if m else 0))
+        last = Connection(f[0], host, int(port), m.group(1) if m else "", int(m.group(2)) if m else 0, f[4])
+        found.append(last)
     return found
 
 
 def connections():
-    rc, o = run(["ss", "-tunpH"])
+    rc, o = run(["ss", "-tunpiH"])
     return parse_connections(o) if rc == 0 else []
+
+
+def _key(c):
+    return (c.pid, c.local, c.remote, c.port)
+
+
+def counters(conns):
+    """{connection: (sent, received)} for the TCP connections, kept to compare with the next sample."""
+    return {_key(c): (c.sent, c.received) for c in conns if c.sent is not None}
+
+
+def _moved(now, was):
+    # A connection missing from the last sample, or whose counter went down (the socket was reused), has
+    # moved everything it shows since it began, which was after the last sample.
+    return now - was if was is not None and now >= was else now
+
+
+def traffic(conns, before):
+    """{(program, pid): [received, sent, connections]} bytes moved since `before`, the counters() of the sample
+    before. None on the first sample, when there is nothing to compare with. UDP connections are not counted."""
+    if before is None:
+        return None
+    totals = {}
+    for c in conns:
+        if c.sent is None:
+            continue
+        g = totals.setdefault((c.process, c.pid), [0, 0, 0])
+        prev = before.get(_key(c))
+        g[0] += _moved(c.received, prev[1] if prev else None)
+        g[1] += _moved(c.sent, prev[0] if prev else None)
+        g[2] += 1
+    return totals
 
 
 def by_program(conns):
