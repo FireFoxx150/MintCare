@@ -8,9 +8,9 @@ from gi.repository import GLib, Gtk
 from .i18n import _, ngettext
 from . import maintenance, processes
 from .util import human
-from .widgets import describe
+from .widgets import describe, LineChart
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
-from .gui import css, hbox, label, list_card, scrolled, vbox
+from .gui import card, css, hbox, icon, label, list_card, rate, scrolled, vbox
 
 
 class ProcessesPage:
@@ -40,6 +40,18 @@ class ProcessesPage:
         page.pack_start(self.proc_head, False, False, 0)
         self.proc_gpu = label("", ("faint", "mono"), wrap=True)
         page.pack_start(self.proc_gpu, False, False, 0)
+        net = card()                                  # whole-PC network use, above the process list
+        nh = hbox(8)
+        nh.pack_start(icon("network-wired-symbolic", Gtk.IconSize.BUTTON, "info"), False, False, 0)
+        nh.pack_start(label(_("Network use"), ("h2",)), False, False, 0)
+        self.proc_net_lbl = label("", ("faint", "mono"), xalign=1.0, ellipsize=True)
+        nh.pack_end(self.proc_net_lbl, True, True, 0)
+        net.pack_start(nh, False, False, 0)
+        c1, c2 = self._dash_colours()
+        self.proc_net_chart = LineChart([(_("Down"), c1), (_("Up"), c2)], points=90, height=76, fmt=rate, log=True)
+        net.pack_start(self.proc_net_chart, False, False, 6)
+        page.pack_start(net, False, False, 0)
+        self._sys_net_prev = None             # ((received, sent) bytes, monotonic time) from the last poll
         self.proc_card, self.proc_list = list_card()
         page.pack_start(self.proc_card, False, False, 0)
         self._proc_prev = None
@@ -66,18 +78,20 @@ class ProcessesPage:
         old_samples = dict(self._thread_prev)
 
         def work():
+            sys_net = (processes.net_bytes(), time.monotonic())
             rows, prev = processes.processes(self._proc_prev)
             infos = {r["pid"]: processes.describe(r) for r in rows if r["pid"] in open_pids}
             samples = {pid: processes.thread_sample(pid) for pid in thread_pids}
             threads = {pid: processes.thread_rows(s, old_samples.get(pid)) for pid, s in samples.items()}
-            return (rows, prev), processes.gpu_processes(), infos, threads, samples
+            return (rows, prev), processes.gpu_processes(), infos, threads, samples, sys_net
 
         def done(res):
             self._proc_busy = False
             if res:
-                (rows, self._proc_prev), gpu, self._proc_infos, self._thread_rows, self._thread_prev = res
+                (rows, self._proc_prev), gpu, self._proc_infos, self._thread_rows, self._thread_prev, sys_net = res
                 self._render_procs(rows)
                 self._render_gpu_procs(gpu)
+                self._render_sys_net(sys_net)
         self.bg(work, done)
         return True
 
@@ -119,6 +133,18 @@ class ProcessesPage:
                 row.text_box.pack_start(label("\n".join(lines), ("muted", "mono"), wrap=True), False, False, 0)
             self.proc_list.add(row)
         self.proc_list.show_all()
+
+    def _render_sys_net(self, sample):
+        """Whole-PC download and upload rates, from the change since the last poll."""
+        prev, self._sys_net_prev = self._sys_net_prev, sample
+        if not prev:
+            return
+        (rx0, tx0), t0 = prev
+        (rx1, tx1), t1 = sample
+        seconds = max(t1 - t0, 1e-3)
+        down, up = max(0, rx1 - rx0) / seconds, max(0, tx1 - tx0) / seconds
+        self.proc_net_chart.push(down, up)
+        self.proc_net_lbl.set_text(f"↓ {rate(down)}   ↑ {rate(up)}")
 
     def _render_gpu_procs(self, procs):
         if not procs:
