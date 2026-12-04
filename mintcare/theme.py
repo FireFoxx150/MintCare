@@ -218,6 +218,9 @@ textview.log, textview.log text { background-color: @panel; color: @logtext;
 .mintcare scrollbar slider { background-color: rgba(16,185,129,0.30); min-width: 6px;
   min-height: 6px; border: none; border-radius: 4px; }
 .mintcare scrollbar slider:hover { background-color: rgba(16,185,129,0.60); }
+/* dashboard: quiet surfaces that work in every theme, so the charts carry the colour */
+.dashboard .card { background-color: alpha(@ink, 0.035); }
+.dashboard .card.ecard { border-color: alpha(@ink, 0.08); }
 """
 
 
