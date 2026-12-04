@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 23:11+0000\n"
+"POT-Creation-Date: 2026-12-04 00:02+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: German\n"
@@ -1388,7 +1388,7 @@ msgstr "{0:,} Dateien in ~/.cache seit über 30 Tagen ungenutzt"
 
 #: mintcare/cleaner.py:141 mintcare/cleaner.py:158 mintcare/cleaner.py:191
 #: mintcare/cleaner.py:217 mintcare/cleaner.py:338 mintcare/cleaner.py:349
-#: mintcare/cleaner.py:411 mintcare/cleaner.py:452
+#: mintcare/cleaner.py:411 mintcare/cleaner.py:474
 msgid "none found"
 msgstr "keine gefunden"
 
@@ -1449,85 +1449,85 @@ msgid_plural "{0} broken links or launchers, for example {1}"
 msgstr[0] "{0} defekter Link oder Starter, zum Beispiel {1}"
 msgstr[1] "{0} defekte Links oder Starter, zum Beispiel {1}"
 
-#: mintcare/cleaner.py:454
+#: mintcare/cleaner.py:476
 #, python-brace-format
 msgid "{0} folder from a removed app, for example {1}"
 msgid_plural "{0} folders from removed apps, for example {1}"
 msgstr[0] "{0} Ordner einer entfernten App, zum Beispiel {1}"
 msgstr[1] "{0} Ordner entfernter Apps, zum Beispiel {1}"
 
-#: mintcare/cleaner.py:469
+#: mintcare/cleaner.py:491
 msgid "Downloaded .deb files that are already installed."
 msgstr "Heruntergeladene .deb-Dateien, die bereits installiert sind."
 
-#: mintcare/cleaner.py:469
+#: mintcare/cleaner.py:491
 msgid "Package download cache"
 msgstr "Paket-Download-Cache"
 
-#: mintcare/cleaner.py:471
+#: mintcare/cleaner.py:493
 msgid "Old kernels & orphaned packages"
 msgstr "Alte Kernel und verwaiste Pakete"
 
-#: mintcare/cleaner.py:472
+#: mintcare/cleaner.py:494
 msgid ""
 "Dependencies no longer needed and kernels older than the current fallback."
 msgstr ""
 "Nicht mehr benötigte Abhängigkeiten und Kernel, die älter als der Ersatz-"
 "Kernel sind."
 
-#: mintcare/cleaner.py:474
+#: mintcare/cleaner.py:496
 msgid "Config files of packages you already removed."
 msgstr "Konfigurationsdateien bereits entfernter Pakete."
 
-#: mintcare/cleaner.py:474
+#: mintcare/cleaner.py:496
 msgid "Leftover package configs"
 msgstr "Paketkonfigurationsreste"
 
-#: mintcare/cleaner.py:476
+#: mintcare/cleaner.py:498
 msgid "Old systemd log entries."
 msgstr "Alte systemd-Protokolleinträge."
 
-#: mintcare/cleaner.py:476
+#: mintcare/cleaner.py:498
 msgid "System journal older than 7 days"
 msgstr "Systemjournal älter als 7 Tage"
 
-#: mintcare/cleaner.py:478
+#: mintcare/cleaner.py:500
 msgid "Compressed and rotated logs in /var/log."
 msgstr "Komprimierte und rotierte Protokolle in /var/log."
 
-#: mintcare/cleaner.py:478
+#: mintcare/cleaner.py:500
 msgid "Rotated log files"
 msgstr "Rotierte Protokolldateien"
 
-#: mintcare/cleaner.py:482 mintcare/gui_troubleshoot.py:26
+#: mintcare/cleaner.py:504 mintcare/gui_troubleshoot.py:26
 msgid "Crash reports"
 msgstr "Absturzberichte"
 
-#: mintcare/cleaner.py:482
+#: mintcare/cleaner.py:504
 msgid "Saved crash dumps in /var/crash."
 msgstr "Gespeicherte Absturzabbilder in /var/crash."
 
-#: mintcare/cleaner.py:484
+#: mintcare/cleaner.py:506
 msgid "Runtimes left behind after apps were removed."
 msgstr "Laufzeiten, die nach dem Entfernen von Apps übrig sind."
 
-#: mintcare/cleaner.py:484
+#: mintcare/cleaner.py:506
 msgid "Unused Flatpak runtimes"
 msgstr "Ungenutzte Flatpak-Laufzeiten"
 
-#: mintcare/cleaner.py:489
+#: mintcare/cleaner.py:511
 msgid "Cached file previews."
 msgstr "Zwischengespeicherte Dateivorschauen."
 
-#: mintcare/cleaner.py:489 mintcare/gui_maintenance.py:58
+#: mintcare/cleaner.py:511 mintcare/gui_maintenance.py:58
 msgid "Thumbnail cache"
 msgstr "Vorschaubild-Cache"
 
-#: mintcare/cleaner.py:491
+#: mintcare/cleaner.py:513
 msgid "Recent files list"
 msgstr "Liste der zuletzt verwendeten Dateien"
 
-#: mintcare/cleaner.py:492
+#: mintcare/cleaner.py:514
 msgid ""
 "The list of recently opened files that the file manager and apps show. Your "
 "files aren't touched."
@@ -1535,19 +1535,19 @@ msgstr ""
 "Die Liste der zuletzt geöffneten Dateien, die der Dateimanager und die Apps "
 "anzeigen. Deine Dateien bleiben unverändert."
 
-#: mintcare/cleaner.py:494
+#: mintcare/cleaner.py:516
 msgid "Cache files no app has touched in 30 days."
 msgstr "Cache-Dateien, die seit 30 Tagen keine App angefasst hat."
 
-#: mintcare/cleaner.py:494
+#: mintcare/cleaner.py:516
 msgid "Stale application cache"
 msgstr "Veralteter Anwendungs-Cache"
 
-#: mintcare/cleaner.py:497
+#: mintcare/cleaner.py:519
 msgid "Data of removed Flatpak apps"
 msgstr "Daten entfernter Flatpak-Apps"
 
-#: mintcare/cleaner.py:498
+#: mintcare/cleaner.py:520
 msgid ""
 "Settings and files that uninstalled Flatpak apps left in ~/.var/app. Moved "
 "to the Trash."
@@ -1555,11 +1555,11 @@ msgstr ""
 "Einstellungen und Dateien, die deinstallierte Flatpak-Apps in ~/.var/app "
 "hinterlassen haben. Werden in den Papierkorb verschoben."
 
-#: mintcare/cleaner.py:501
+#: mintcare/cleaner.py:523
 msgid "Unused Cinnamon add-ons"
 msgstr "Ungenutzte Cinnamon-Erweiterungen"
 
-#: mintcare/cleaner.py:502
+#: mintcare/cleaner.py:524
 msgid ""
 "Applets, desklets and extensions you downloaded but don't use. Moved to the "
 "Trash."
@@ -1567,19 +1567,19 @@ msgstr ""
 "Heruntergeladene Applets, Desklets und Erweiterungen, die Sie nicht nutzen. "
 "Werden in den Papierkorb verschoben."
 
-#: mintcare/cleaner.py:505
+#: mintcare/cleaner.py:527
 msgid "Developer caches"
 msgstr "Entwickler-Caches"
 
-#: mintcare/cleaner.py:505
+#: mintcare/cleaner.py:527
 msgid "pip, npm, yarn, Go and Cargo download caches."
 msgstr "Download-Caches von pip, npm, yarn, Go und Cargo."
 
-#: mintcare/cleaner.py:508
+#: mintcare/cleaner.py:530
 msgid "Unused Docker images and build cache"
 msgstr "Ungenutzte Docker-Images und Build-Cache"
 
-#: mintcare/cleaner.py:509
+#: mintcare/cleaner.py:531
 msgid ""
 "Dangling images and the build cache. Containers, volumes and images in use "
 "are kept."
@@ -1587,11 +1587,11 @@ msgstr ""
 "Verwaiste Images und der Build-Cache. Container, Volumes und Images, die "
 "verwendet werden, bleiben erhalten."
 
-#: mintcare/cleaner.py:512
+#: mintcare/cleaner.py:534
 msgid "AI model downloads"
 msgstr "KI-Modell-Downloads"
 
-#: mintcare/cleaner.py:513
+#: mintcare/cleaner.py:535
 msgid ""
 "Hugging Face and Ollama models in your account. They download again when you "
 "need them. Moved to the Trash; empty the Trash to free the space."
@@ -1600,11 +1600,11 @@ msgstr ""
 "erneut heruntergeladen. In den Papierkorb verschoben; leeren Sie den "
 "Papierkorb, um den Speicherplatz freizugeben."
 
-#: mintcare/cleaner.py:518
+#: mintcare/cleaner.py:540
 msgid "Unused project folders"
 msgstr "Nicht genutzte Projektordner"
 
-#: mintcare/cleaner.py:519
+#: mintcare/cleaner.py:541
 #, python-brace-format
 msgid ""
 "Dependency and build folders (node_modules, Rust target, Python venvs) of "
@@ -1615,11 +1615,11 @@ msgstr ""
 "von Projekten, in denen seit {0} Tagen keine Datei geändert wurde. Sie "
 "werden in den Papierkorb verschoben; Ihr Code bleibt erhalten."
 
-#: mintcare/cleaner.py:522
+#: mintcare/cleaner.py:544
 msgid "Broken links and launchers"
 msgstr "Defekte Links und Starter"
 
-#: mintcare/cleaner.py:523
+#: mintcare/cleaner.py:545
 msgid ""
 "Symbolic links and app launchers whose target is gone, in your home folder. "
 "Links to unplugged drives are listed too. Moved to the Trash."
@@ -1628,11 +1628,11 @@ msgstr ""
 "persönlichen Ordner. Links zu nicht angeschlossenen Laufwerken werden "
 "ebenfalls aufgelistet. Sie werden in den Papierkorb verschoben."
 
-#: mintcare/cleaner.py:526
+#: mintcare/cleaner.py:548
 msgid "Data of removed apt apps"
 msgstr "Daten entfernter apt-Programme"
 
-#: mintcare/cleaner.py:527
+#: mintcare/cleaner.py:549
 msgid ""
 "Settings and caches that packages you removed left in ~/.config, ~/.local/"
 "share and ~/.cache. Moved to the Trash."
@@ -1640,11 +1640,11 @@ msgstr ""
 "Einstellungen und Caches, die entfernte Pakete in ~/.config, ~/.local/share "
 "und ~/.cache hinterlassen haben. Sie werden in den Papierkorb verschoben."
 
-#: mintcare/cleaner.py:530
+#: mintcare/cleaner.py:552
 msgid "Empty Trash"
 msgstr "Papierkorb leeren"
 
-#: mintcare/cleaner.py:530
+#: mintcare/cleaner.py:552
 msgid "Permanently deletes everything in your Trash."
 msgstr "Löscht alles im Papierkorb endgültig."
 
@@ -2139,7 +2139,7 @@ msgstr "Nächste Seite"
 msgid "Previous page"
 msgstr "Vorherige Seite"
 
-#: mintcare/gui.py:804 mintcare/gui.py:1338
+#: mintcare/gui.py:804 mintcare/gui.py:1361
 msgid "Export health report"
 msgstr "Zustandsbericht exportieren"
 
@@ -2208,8 +2208,8 @@ msgstr ""
 msgid "Remember my choice"
 msgstr "Auswahl merken"
 
-#: mintcare/gui.py:1037 mintcare/gui.py:1224 mintcare/gui.py:1239
-#: mintcare/gui.py:1341 mintcare/gui.py:1395 mintcare/gui_backup.py:124
+#: mintcare/gui.py:1037 mintcare/gui.py:1247 mintcare/gui.py:1262
+#: mintcare/gui.py:1364 mintcare/gui.py:1418 mintcare/gui_backup.py:124
 #: mintcare/gui_backup.py:405 mintcare/gui_backup.py:418
 #: mintcare/gui_processes.py:164 mintcare/gui_processes.py:200
 #: mintcare/gui_space.py:97 mintcare/gui_space.py:374 mintcare/gui_space.py:425
@@ -2225,228 +2225,240 @@ msgstr "Ohne fortfahren"
 msgid "Snapshot first"
 msgstr "Erst Schnappschuss"
 
-#: mintcare/gui.py:1065
+#: mintcare/gui.py:1074
+msgid "…and {0} more"
+msgstr "…und {0} weitere"
+
+#: mintcare/gui.py:1075
+msgid "Folders from these programs in your home folder:"
+msgstr "Ordner dieser Programme im persönlichen Ordner:"
+
+#: mintcare/gui.py:1076
+msgid "Also move these folders to the Trash"
+msgstr "Diese Ordner auch in den Papierkorb verschieben"
+
+#: mintcare/gui.py:1088
 #, python-brace-format
 msgid "{0} step(s) failed — see Activity log"
 msgstr "{0} Schritt(e) fehlgeschlagen — siehe Aktivitätsprotokoll"
 
-#: mintcare/gui.py:1067
+#: mintcare/gui.py:1090
 #, python-brace-format
 msgid "{0} complete"
 msgstr "{0} abgeschlossen"
 
-#: mintcare/gui.py:1099
+#: mintcare/gui.py:1122
 msgid "Nothing to fix there right now"
 msgstr "Dort gibt es gerade nichts zu beheben"
 
-#: mintcare/gui.py:1112
+#: mintcare/gui.py:1135
 msgid "Applying…"
 msgstr "Wird angewendet…"
 
-#: mintcare/gui.py:1184 mintcare/gui_diagnose.py:272
+#: mintcare/gui.py:1207 mintcare/gui_diagnose.py:272
 #, python-brace-format
 msgid "Could not start {0}: {1}"
 msgstr "{0} konnte nicht gestartet werden: {1}"
 
-#: mintcare/gui.py:1190
+#: mintcare/gui.py:1213
 #, python-brace-format
 msgid "Could not open {0}: {1}"
 msgstr "{0} konnte nicht geöffnet werden: {1}"
 
-#: mintcare/gui.py:1227
+#: mintcare/gui.py:1250
 msgid "Restore selected"
 msgstr "Auswahl wiederherstellen"
 
-#: mintcare/gui.py:1239
+#: mintcare/gui.py:1262
 msgid "Choose"
 msgstr "Wählen"
 
-#: mintcare/gui.py:1255
+#: mintcare/gui.py:1278
 msgid "System tray icon needs the XApp library (gir1.2-xapp-1.0)."
 msgstr ""
 "Das Symbol im Benachrichtigungsfeld braucht die XApp-Bibliothek (gir1.2-"
 "xapp-1.0)."
 
-#: mintcare/gui.py:1256
+#: mintcare/gui.py:1279
 msgid "Tray icon not available on this desktop"
 msgstr ""
 "Symbol im Benachrichtigungsfeld auf dieser Arbeitsfläche nicht verfügbar"
 
-#: mintcare/gui.py:1264
+#: mintcare/gui.py:1287
 msgid "Open MintCare"
 msgstr "MintCare öffnen"
 
-#: mintcare/gui.py:1264 mintcare/gui_maintenance.py:83
+#: mintcare/gui.py:1287 mintcare/gui_maintenance.py:83
 msgid "Run check-up now"
 msgstr "Jetzt Zustandsprüfung starten"
 
-#: mintcare/gui.py:1265 mintcare/gui_dashboard.py:214
+#: mintcare/gui.py:1288 mintcare/gui_dashboard.py:214
 msgid "Quick clean"
 msgstr "Schnellbereinigung"
 
-#: mintcare/gui.py:1286
+#: mintcare/gui.py:1309
 msgid "MintCare — scanning…"
 msgstr "MintCare — prüft…"
 
-#: mintcare/gui.py:1290
+#: mintcare/gui.py:1313
 #, python-brace-format
 msgid "MintCare — health {0}/100"
 msgstr "MintCare — Zustand {0}/100"
 
-#: mintcare/gui.py:1291
+#: mintcare/gui.py:1314
 msgid ", all good"
 msgstr ", alles in Ordnung"
 
-#: mintcare/gui.py:1291
+#: mintcare/gui.py:1314
 #, python-brace-format
 msgid ", {0} issue(s) to look at"
 msgstr ", {0} Problem(e) zum Ansehen"
 
-#: mintcare/gui.py:1331
+#: mintcare/gui.py:1354
 msgid "MintCare will start in the tray when you log in"
 msgstr "MintCare startet bei der Anmeldung im Benachrichtigungsfeld"
 
-#: mintcare/gui.py:1334
+#: mintcare/gui.py:1357
 msgid "MintCare won't start at login"
 msgstr "MintCare startet nicht bei der Anmeldung"
 
-#: mintcare/gui.py:1335
+#: mintcare/gui.py:1358
 msgid "Start in tray at login: off"
 msgstr "Im Benachrichtigungsfeld starten: aus"
 
-#: mintcare/gui.py:1335
+#: mintcare/gui.py:1358
 msgid "Start in tray at login: on"
 msgstr "Im Benachrichtigungsfeld starten: an"
 
-#: mintcare/gui.py:1341 mintcare/gui_backup.py:405 mintcare/gui_startup.py:85
+#: mintcare/gui.py:1364 mintcare/gui_backup.py:405 mintcare/gui_startup.py:85
 msgid "Export"
 msgstr "Exportieren"
 
-#: mintcare/gui.py:1348
+#: mintcare/gui.py:1371
 msgid "Format:"
 msgstr "Format:"
 
-#: mintcare/gui.py:1349 mintcare/gui_maintenance.py:72
+#: mintcare/gui.py:1372 mintcare/gui_maintenance.py:72
 msgid "PDF"
 msgstr "PDF"
 
-#: mintcare/gui.py:1350
+#: mintcare/gui.py:1373
 msgid "Web page (HTML)"
 msgstr "Webseite (HTML)"
 
-#: mintcare/gui.py:1360
+#: mintcare/gui.py:1383
 msgid ""
 "Leave out personal details (computer name, user name, drive serial numbers)"
 msgstr ""
 "Persönliche Angaben weglassen (Rechnername, Benutzername, Seriennummern der "
 "Laufwerke)"
 
-#: mintcare/gui.py:1381
+#: mintcare/gui.py:1404
 msgid "Could not build the report"
 msgstr "Bericht konnte nicht erstellt werden"
 
-#: mintcare/gui.py:1388
+#: mintcare/gui.py:1411
 msgid "Building health report…"
 msgstr "Zustandsbericht wird erstellt…"
 
-#: mintcare/gui.py:1392
+#: mintcare/gui.py:1415
 msgid "Save support bundle"
 msgstr "Support-Paket speichern"
 
-#: mintcare/gui.py:1395
+#: mintcare/gui.py:1418
 msgid "Save"
 msgstr "Speichern"
 
-#: mintcare/gui.py:1412 mintcare/gui.py:1413
+#: mintcare/gui.py:1435 mintcare/gui.py:1436
 #, python-brace-format
 msgid "Support bundle saved to {0}"
 msgstr "Support-Paket gespeichert unter {0}"
 
-#: mintcare/gui.py:1415
+#: mintcare/gui.py:1438
 msgid "Could not write the support bundle"
 msgstr "Support-Paket konnte nicht geschrieben werden"
 
-#: mintcare/gui.py:1416
+#: mintcare/gui.py:1439
 msgid "Building support bundle…"
 msgstr "Support-Paket wird erstellt…"
 
-#: mintcare/gui.py:1425
+#: mintcare/gui.py:1448
 msgid ""
 "WebKit is not available for PDF output; saved the report as HTML instead."
 msgstr ""
 "WebKit ist für PDF nicht verfügbar; der Bericht wurde stattdessen als HTML "
 "gespeichert."
 
-#: mintcare/gui.py:1443
+#: mintcare/gui.py:1466
 #, python-brace-format
 msgid "PDF export failed: {0}"
 msgstr "PDF-Export fehlgeschlagen: {0}"
 
-#: mintcare/gui.py:1444
+#: mintcare/gui.py:1467
 msgid "PDF export failed"
 msgstr "PDF-Export fehlgeschlagen"
 
-#: mintcare/gui.py:1465
+#: mintcare/gui.py:1488
 #, python-brace-format
 msgid "Exported health report ({0})"
 msgstr "Zustandsbericht exportiert ({0})"
 
-#: mintcare/gui.py:1466
+#: mintcare/gui.py:1489
 #, python-brace-format
 msgid "Health report saved: {0}"
 msgstr "Zustandsbericht gespeichert: {0}"
 
-#: mintcare/gui.py:1467 mintcare/maintenance.py:373
+#: mintcare/gui.py:1490 mintcare/maintenance.py:373
 #, python-brace-format
 msgid "Report saved: {0}"
 msgstr "Bericht gespeichert: {0}"
 
-#: mintcare/gui.py:1475
+#: mintcare/gui.py:1498
 msgid "Clean, optimise and repair Linux Mint."
 msgstr "Linux Mint bereinigen, optimieren und reparieren."
 
-#: mintcare/gui.py:1499 mintcare/gui.py:1505
+#: mintcare/gui.py:1522 mintcare/gui.py:1528
 #, python-brace-format
 msgid "MintCare {0} is available"
 msgstr "MintCare {0} ist verfügbar"
 
-#: mintcare/gui.py:1500
+#: mintcare/gui.py:1523
 #, python-brace-format
 msgid "You have {0}. "
 msgstr "Sie haben {0}. "
 
-#: mintcare/gui.py:1501
+#: mintcare/gui.py:1524
 msgid "Update installs the verified package from GitHub."
 msgstr "Die Aktualisierung installiert das geprüfte Paket von GitHub."
 
-#: mintcare/gui.py:1502
+#: mintcare/gui.py:1525
 msgid "You're running from source — update with 'git pull'."
 msgstr "Sie nutzen den Quellcode — aktualisieren Sie mit „git pull“."
 
-#: mintcare/gui.py:1506
+#: mintcare/gui.py:1529
 #, python-brace-format
 msgid "MintCare {0} is up to date"
 msgstr "MintCare {0} ist aktuell"
 
-#: mintcare/gui.py:1507 mintcare/gui.py:1531 mintcare/gui.py:1538
+#: mintcare/gui.py:1530 mintcare/gui.py:1554 mintcare/gui.py:1561
 msgid "Couldn't reach GitHub to check for updates"
 msgstr "GitHub war nicht erreichbar, um nach Aktualisierungen zu suchen"
 
-#: mintcare/gui.py:1516
+#: mintcare/gui.py:1539
 msgid "No newer MintCare version found"
 msgstr "Keine neuere MintCare-Version gefunden"
 
-#: mintcare/gui.py:1519
+#: mintcare/gui.py:1542
 msgid "Running from source: update with 'git pull' in the project folder"
 msgstr ""
 "Ausführung aus dem Quellcode: im Projektordner mit „git pull“ aktualisieren"
 
-#: mintcare/gui.py:1521
+#: mintcare/gui.py:1544
 #, python-brace-format
 msgid "Update MintCare to {0}?"
 msgstr "MintCare auf {0} aktualisieren?"
 
-#: mintcare/gui.py:1522
+#: mintcare/gui.py:1545
 #, python-brace-format
 msgid ""
 "Downloads <tt>{0}</tt> ({1}) from GitHub, checks its SHA-256 checksum, then "
@@ -2455,7 +2467,7 @@ msgstr ""
 "Lädt <tt>{0}</tt> ({1}) von GitHub, prüft die SHA-256-Prüfsumme und "
 "installiert es. Danach startet MintCare neu."
 
-#: mintcare/gui.py:1526
+#: mintcare/gui.py:1549
 #, python-brace-format
 msgid ""
 "\n"
@@ -2464,36 +2476,36 @@ msgstr ""
 "\n"
 "━━━ MintCare wird auf {0} aktualisiert ━━━"
 
-#: mintcare/gui.py:1533
+#: mintcare/gui.py:1556
 msgid "The latest MintCare release has changed. Check for updates again."
 msgstr ""
 "Die neueste MintCare-Version hat sich geändert. Suche erneut nach "
 "Aktualisierungen."
 
-#: mintcare/gui.py:1541
+#: mintcare/gui.py:1564
 #, python-brace-format
 msgid "Downloaded and verified {0} (sha256 {1}…)"
 msgstr "{0} heruntergeladen und geprüft (sha256 {1}…)"
 
-#: mintcare/gui.py:1546
+#: mintcare/gui.py:1569
 msgid "The update didn't install — see Activity log"
 msgstr "Die Aktualisierung wurde nicht installiert — siehe Aktivitätsprotokoll"
 
-#: mintcare/gui.py:1548
+#: mintcare/gui.py:1571
 #, python-brace-format
 msgid "Updated MintCare to {0}"
 msgstr "MintCare auf {0} aktualisiert"
 
-#: mintcare/gui.py:1549
+#: mintcare/gui.py:1572
 #, python-brace-format
 msgid "MintCare {0} is installed"
 msgstr "MintCare {0} ist installiert"
 
-#: mintcare/gui.py:1549
+#: mintcare/gui.py:1572
 msgid "Restart MintCare now to use it?"
 msgstr "MintCare jetzt neu starten, um sie zu nutzen?"
 
-#: mintcare/gui.py:1552
+#: mintcare/gui.py:1575
 msgid "Updating MintCare…"
 msgstr "MintCare wird aktualisiert…"
 
@@ -2746,7 +2758,7 @@ msgstr "Verschlüsselte Kopie fehlgeschlagen: {0}"
 msgid "(not chosen)"
 msgstr "(nicht gewählt)"
 
-#: mintcare/gui_backup.py:271 mintcare/gui_packages.py:188
+#: mintcare/gui_backup.py:271 mintcare/gui_packages.py:192
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -3558,32 +3570,34 @@ msgstr "Flatpak: Berechtigungen von {0} auf App-Standard zurückgesetzt"
 msgid "{0} permissions reset"
 msgstr "Berechtigungen von {0} zurückgesetzt"
 
-#: mintcare/gui_flatpak.py:187
+#: mintcare/gui_flatpak.py:189
 #, python-brace-format
 msgid "Uninstall {0}?"
 msgstr "{0} deinstallieren?"
 
-#: mintcare/gui_flatpak.py:188
-#, python-brace-format
-msgid "<tt>{0}</tt> will be removed. Its data in ~/.var/app is kept."
-msgstr ""
-"<tt>{0}</tt> wird entfernt. Seine Daten in ~/.var/app bleiben erhalten."
+#: mintcare/gui_flatpak.py:190
+msgid "<tt>{0}</tt> will be removed."
+msgstr "<tt>{0}</tt> wird entfernt."
 
-#: mintcare/gui_flatpak.py:193
+#: mintcare/gui_flatpak.py:194
+msgid "Move {0} data to the Trash"
+msgstr "Daten von {0} in den Papierkorb verschieben"
+
+#: mintcare/gui_flatpak.py:199
 #, python-brace-format
 msgid "Uninstall {0}"
 msgstr "{0} deinstallieren"
 
-#: mintcare/gui_flatpak.py:196
+#: mintcare/gui_flatpak.py:202
 #, python-brace-format
 msgid "Uninstalling {0}…"
 msgstr "{0} wird deinstalliert…"
 
-#: mintcare/gui_flatpak.py:205
+#: mintcare/gui_flatpak.py:211
 msgid "Updating Flatpaks…"
 msgstr "Flatpaks werden aktualisiert…"
 
-#: mintcare/gui_flatpak.py:214
+#: mintcare/gui_flatpak.py:220
 msgid "Repairing Flatpak…"
 msgstr "Flatpak wird repariert…"
 
@@ -4104,7 +4118,7 @@ msgstr ""
 msgid "Undo MintCare changes"
 msgstr "MintCare-Änderungen rückgängig machen"
 
-#: mintcare/gui_maintenance.py:136 mintcare/gui_packages.py:175
+#: mintcare/gui_maintenance.py:136 mintcare/gui_packages.py:179
 msgid "Undo…"
 msgstr "Rückgängig…"
 
@@ -4559,38 +4573,42 @@ msgstr "Das entfernt:"
 msgid "{0} other package(s) depend on it and go too."
 msgstr "{0} weitere(s) Paket(e) hängen davon ab und werden mit entfernt."
 
-#: mintcare/gui_packages.py:162
+#: mintcare/gui_packages.py:163
 #, python-brace-format
 msgid "Remove {0} package(s)?"
 msgstr "{0} Paket(e) entfernen?"
 
-#: mintcare/gui_packages.py:164
+#: mintcare/gui_packages.py:166
+msgid "Move leftover folders to the Trash"
+msgstr "Übrig gebliebene Ordner in den Papierkorb verschieben"
+
+#: mintcare/gui_packages.py:167
 msgid "Removing packages…"
 msgstr "Pakete werden entfernt…"
 
-#: mintcare/gui_packages.py:165
+#: mintcare/gui_packages.py:168
 msgid "removing packages"
 msgstr "das Entfernen von Paketen"
 
-#: mintcare/gui_packages.py:184
+#: mintcare/gui_packages.py:188
 msgid "running"
 msgstr "läuft"
 
-#: mintcare/gui_packages.py:186
+#: mintcare/gui_packages.py:190
 msgid "newest"
 msgstr "neueste"
 
-#: mintcare/gui_packages.py:189
+#: mintcare/gui_packages.py:193
 #, python-brace-format
 msgid "Linux {0}"
 msgstr "Linux {0}"
 
-#: mintcare/gui_packages.py:194
+#: mintcare/gui_packages.py:198
 #, python-brace-format
 msgid "Remove kernel {0}?"
 msgstr "Kernel {0} entfernen?"
 
-#: mintcare/gui_packages.py:195
+#: mintcare/gui_packages.py:199
 msgid ""
 "You keep the running and newest kernels to boot from. The boot menu is "
 "updated."
@@ -4598,53 +4616,53 @@ msgstr ""
 "Der laufende und der neueste Kernel bleiben zum Starten erhalten. Das "
 "Startmenü wird aktualisiert."
 
-#: mintcare/gui_packages.py:196
+#: mintcare/gui_packages.py:200
 msgid "Removing kernel…"
 msgstr "Kernel wird entfernt…"
 
-#: mintcare/gui_packages.py:201
+#: mintcare/gui_packages.py:205
 msgid "Testing mirrors…"
 msgstr "Spiegelserver werden getestet…"
 
-#: mintcare/gui_packages.py:214
+#: mintcare/gui_packages.py:218
 #, python-brace-format
 msgid "{0} mirrors"
 msgstr "{0}-Spiegelserver"
 
-#: mintcare/gui_packages.py:216 mintcare/gui_troubleshoot.py:231
+#: mintcare/gui_packages.py:220 mintcare/gui_troubleshoot.py:231
 msgid "no answer"
 msgstr "keine Antwort"
 
-#: mintcare/gui_packages.py:219
+#: mintcare/gui_packages.py:223
 msgid "current"
 msgstr "aktuell"
 
-#: mintcare/gui_packages.py:221
+#: mintcare/gui_packages.py:225
 msgid "out of date"
 msgstr "veraltet"
 
-#: mintcare/gui_packages.py:225
+#: mintcare/gui_packages.py:229
 #, python-brace-format
 msgid "Tested mirrors in {0}. "
 msgstr "Spiegelserver getestet in {0}. "
 
-#: mintcare/gui_packages.py:225
+#: mintcare/gui_packages.py:229
 msgid "your area"
 msgstr "Ihrer Region"
 
-#: mintcare/gui_packages.py:226
+#: mintcare/gui_packages.py:230
 msgid "A faster mirror is available."
 msgstr "Ein schnellerer Spiegelserver ist verfügbar."
 
-#: mintcare/gui_packages.py:226
+#: mintcare/gui_packages.py:230
 msgid "You're already on the fastest."
 msgstr "Sie nutzen bereits den schnellsten."
 
-#: mintcare/gui_packages.py:237
+#: mintcare/gui_packages.py:241
 msgid "Switch to the fastest mirrors?"
 msgstr "Zu den schnellsten Spiegelservern wechseln?"
 
-#: mintcare/gui_packages.py:238
+#: mintcare/gui_packages.py:242
 #, python-brace-format
 msgid ""
 "Linux Mint: <tt>{0}</tt>\n"
@@ -4658,19 +4676,19 @@ msgstr ""
 "Die ursprüngliche Liste wird gesichert und kann hier wiederhergestellt "
 "werden."
 
-#: mintcare/gui_packages.py:240
+#: mintcare/gui_packages.py:244
 msgid "Switching mirrors…"
 msgstr "Spiegelserver werden gewechselt…"
 
-#: mintcare/gui_packages.py:244
+#: mintcare/gui_packages.py:248
 msgid "Restoring mirrors…"
 msgstr "Spiegelserver werden wiederhergestellt…"
 
-#: mintcare/gui_packages.py:248 mintcare/gui_troubleshoot.py:59
+#: mintcare/gui_packages.py:252 mintcare/gui_troubleshoot.py:59
 msgid "Checking…"
 msgstr "Wird geprüft…"
 
-#: mintcare/gui_packages.py:254
+#: mintcare/gui_packages.py:258
 #, python-brace-format
 msgid ""
 "<b>Linux Mint {0} “{1}” is available.</b> Check the list below, then start "
@@ -4679,7 +4697,7 @@ msgstr ""
 "<b>Linux Mint {0} „{1}“ ist verfügbar.</b> Prüfen Sie die Liste unten und "
 "starten Sie dann das Upgrade-Werkzeug."
 
-#: mintcare/gui_packages.py:256
+#: mintcare/gui_packages.py:260
 msgid ""
 "No newer Linux Mint release yet. Point releases also appear in Update "
 "Manager › Edit › Upgrade."
@@ -4687,15 +4705,15 @@ msgstr ""
 "Noch keine neuere Linux-Mint-Version. Unterversionen erscheinen auch unter "
 "Aktualisierungsverwaltung › Bearbeiten › Upgrade."
 
-#: mintcare/gui_packages.py:264
+#: mintcare/gui_packages.py:268
 msgid "Start the upgrade tool"
 msgstr "Upgrade-Werkzeug starten"
 
-#: mintcare/gui_packages.py:273
+#: mintcare/gui_packages.py:277
 msgid "Installing Mint's upgrade tool…"
 msgstr "Das Upgrade-Werkzeug von Mint wird installiert…"
 
-#: mintcare/gui_packages.py:274
+#: mintcare/gui_packages.py:278
 msgid "Install mintupgrade"
 msgstr "mintupgrade installieren"
 
@@ -6144,25 +6162,30 @@ msgstr "Startliste exportieren"
 
 #: mintcare/gui_startup.py:89
 msgid "Leave out personal details (user name, paths in your home folder)"
-msgstr "Persönliche Angaben weglassen (Benutzername, Pfade im persönlichen Ordner)"
+msgstr ""
+"Persönliche Angaben weglassen (Benutzername, Pfade im persönlichen Ordner)"
 
 #: mintcare/gui_startup.py:110
 msgid "Could not build the startup list"
 msgstr "Startliste konnte nicht erstellt werden"
 
 #: mintcare/gui_startup.py:115
+#, python-brace-format
 msgid "Could not save the startup list: {0}"
 msgstr "Startliste konnte nicht gespeichert werden: {0}"
 
 #: mintcare/gui_startup.py:116
+#, python-brace-format
 msgid "Could not save {0}"
 msgstr "{0} konnte nicht gespeichert werden"
 
 #: mintcare/gui_startup.py:118
+#, python-brace-format
 msgid "Exported startup list ({0})"
 msgstr "Startliste exportiert ({0})"
 
 #: mintcare/gui_startup.py:119
+#, python-brace-format
 msgid "Startup list saved: {0}"
 msgstr "Startliste gespeichert: {0}"
 
@@ -8132,10 +8155,12 @@ msgstr ""
 "es nicht wiederhergestellt."
 
 #: mintcare/startup_list.py:11
+#, python-brace-format
 msgid "MintCare startup list, {0}"
 msgstr "MintCare-Startliste, {0}"
 
 #: mintcare/startup_list.py:14
+#, python-brace-format
 msgid "Last boot: {0:.1f} s ({1})"
 msgstr "Letzter Start: {0:.1f} s ({1})"
 
@@ -8144,6 +8169,7 @@ msgid "Slowest to start:"
 msgstr "Langsamste beim Start:"
 
 #: mintcare/startup_list.py:20
+#, python-brace-format
 msgid "{0:6.2f} s  {1}"
 msgstr "{0:6.2f} s  {1}"
 
@@ -8153,6 +8179,7 @@ msgid "Startup applications ({0} of {1} on)"
 msgstr "Startprogramme ({0} von {1} an)"
 
 #: mintcare/startup_list.py:29
+#, python-brace-format
 msgid "starts {0} s after login"
 msgstr "startet {0} s nach der Anmeldung"
 

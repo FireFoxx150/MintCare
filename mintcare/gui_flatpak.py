@@ -3,7 +3,7 @@
 from gi.repository import GLib, Gtk
 
 from .i18n import N_, _
-from . import flatpaks, maintenance
+from . import cleaner, flatpaks, maintenance
 from .util import human
 from .widgets import describe
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
@@ -184,10 +184,16 @@ class FlatpakPage:
         self.load_flatpaks()
 
     def _fp_uninstall(self, a):
-        if not self.confirm(_('Uninstall {0}?').format(a['name']),
-                            _('<tt>{0}</tt> will be removed. Its data in ~/.var/app is kept.').format(GLib.markup_escape_text(a['id']))):
+        data = cleaner.flatpak_data(a["id"])
+        ok, with_data = self.confirm_with_leftovers(
+            _('Uninstall {0}?').format(a['name']),
+            _('<tt>{0}</tt> will be removed.').format(GLib.markup_escape_text(a['id'])), [data] if data else [])
+        if not ok:
             return
         root, user = flatpaks.uninstall_steps(a)
+        trash = cleaner.trash_step("fp-data", _("Move {0} data to the Trash").format(a["name"]),
+                                   [data[0]]) if data and with_data else None
+        user = list(user) + ([trash] if trash else [])
 
         def done(results):
             self.notify_done(results or {}, _('Uninstall {0}').format(a['name']))
