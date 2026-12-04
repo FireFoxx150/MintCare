@@ -4,13 +4,13 @@ Mixed into MintCareWindow. Methods are moved here unchanged from gui.py.
 """
 
 import shutil
-from gi.repository import Gtk
+from gi.repository import GLib, Gtk
 from . import cleaner, maintenance
 from .i18n import _
 from .util import human
 from .widgets import Bar, EMERALD, describe
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
-from .gui import card, hbox, label, list_card, pill, scrolled, vbox
+from .gui import card, hbox, icon, label, list_card, pill, scrolled, vbox
 
 
 class CleanPage:
@@ -19,26 +19,20 @@ class CleanPage:
         page.pack_start(self.page_header(
             "user-trash-symbolic", _("Clean"),
             _("Measures junk first, then removes only what you select."),
-            [self.action_button(_("Rescan"), self.run_clean_scan, icon_name="view-refresh-symbolic"),
-             self.action_button(_("Clean selected"), self.run_clean, primary=True,
-                                icon_name="user-trash-symbolic")]), False, False, 0)
+            [self.action_button(_("Rescan"), self.run_clean_scan, icon_name="view-refresh-symbolic")]),
+            False, False, 0)
 
-        hero = card("ecard")
-        hr = hbox(16)
-        left = vbox(2)
-        left.pack_start(label(_("RECLAIMABLE"), ("kicker",)), False, False, 0)
-        self.clean_big = label("…", ("big",))
-        left.pack_start(self.clean_big, False, False, 0)
-        hr.pack_start(left, False, False, 0)
-        right = vbox(6)
-        right.set_valign(Gtk.Align.CENTER)
-        self.clean_total = label(_("Scanning…"), ("muted",), wrap=True)
-        right.pack_start(self.clean_total, False, False, 0)
-        self.clean_bar = Bar(EMERALD, 8)
-        right.pack_start(self.clean_bar, False, False, 0)
-        hr.pack_start(right, True, True, 0)
-        hero.pack_start(hr, False, False, 0)
-        page.pack_start(hero, False, False, 0)
+        # the three steps: measure, review and select, then confirm and remove
+        steps = hbox(8)
+        self.clean_steps = []
+        for i, text in enumerate((_("1 Measure junk"), _("2 Review & select"), _("3 Confirm & remove"))):
+            if i:
+                steps.pack_start(icon("go-next-symbolic", Gtk.IconSize.MENU, "faint"), False, False, 0)
+            st = label(text, ("mc-step",))
+            self.clean_steps.append(st)
+            steps.pack_start(st, False, False, 0)
+        page.pack_start(steps, False, False, 0)
+        self._set_clean_step(1)
 
         c, lb = list_card()
         self.clean_checks, self.clean_sizes, self.clean_details, self.clean_bytes = {}, {}, {}, {}
@@ -56,8 +50,9 @@ class CleanPage:
             text = vbox(2)
             th = hbox(8)
             th.pack_start(label(item.title, ("h3",)), False, False, 0)
-            if item.root_script:
-                th.pack_start(pill(_("admin"), "dim"), False, False, 0)
+            tier, kind = ((_("Admin needed"), "warn") if item.root_script else
+                          (_("Safe to remove"), "ok") if item.default else (_("Optional"), "dim"))
+            th.pack_start(pill(tier, kind), False, False, 0)
             text.pack_start(th, False, False, 0)
             det = label(item.description, ("muted",), wrap=True)
             self.clean_details[item.id] = det
@@ -71,7 +66,38 @@ class CleanPage:
             self.clean_rows = getattr(self, "clean_rows", {})
             self.clean_rows[item.id] = row
         page.pack_start(c, False, False, 0)
+
+        # summary bar: what is selected, and the one button that starts removal (after a confirmation)
+        hero = card("ecard")
+        hr = hbox(16)
+        left = vbox(2)
+        left.pack_start(label(_("SELECTED TO REMOVE"), ("kicker",)), False, False, 0)
+        self.clean_big = label("…", ("big",))
+        left.pack_start(self.clean_big, False, False, 0)
+        hr.pack_start(left, False, False, 0)
+        right = vbox(6)
+        right.set_valign(Gtk.Align.CENTER)
+        self.clean_total = label(_("Scanning…"), ("muted",), wrap=True)
+        right.pack_start(self.clean_total, False, False, 0)
+        self.clean_bar = Bar(EMERALD, 8)
+        right.pack_start(self.clean_bar, False, False, 0)
+        hr.pack_start(right, True, True, 0)
+        hr.pack_end(self.action_button(_("Review & remove"), self.run_clean, primary=True,
+                                       icon_name="user-trash-symbolic"), False, False, 0)
+        hero.pack_start(hr, False, False, 0)
+        page.pack_start(hero, False, False, 0)
         return scrolled(page)
+
+    def _set_clean_step(self, n):
+        """Highlight step n (1 to 3) of the Clean flow; the steps before it read as done."""
+        for i, st in enumerate(self.clean_steps, start=1):
+            ctx = st.get_style_context()
+            for cls in ("mc-step-active", "mc-step-done"):
+                ctx.remove_class(cls)
+            if i == n:
+                ctx.add_class("mc-step-active")
+            elif i < n:
+                ctx.add_class("mc-step-done")
 
     def run_clean_scan(self):
         def work():
@@ -87,6 +113,7 @@ class CleanPage:
                 self.clean_sizes[iid].set_text(human(size) if size else ("—" if size is None else "0 B"))
                 self.clean_details[iid].set_text(f"{item.description} {detail}.")
             self._update_clean_total()
+            self._set_clean_step(2)
             maintenance.record_cache_size(sum(self.clean_bytes.values()))
             grown = maintenance.cache_growth()
             if grown and grown[0] > 1 << 20:
@@ -107,8 +134,19 @@ class CleanPage:
         sel = [cleaner.BY_ID[i] for i, cb in self.clean_checks.items() if cb.get_active()]
         if not sel:
             return
+        self._set_clean_step(3)
+        lines = "\n".join(f"• {GLib.markup_escape_text(i.title)}  {human(self.clean_bytes.get(i.id, 0))}"
+                          for i in sel)
+        admin = any(i.root_script for i in sel)
+        body = _("Selected items:") + "\n" + lines + "\n\n" + (
+            _("An administrator password will be asked for.") + "\n" if admin else "") + \
+            _("Removed files cannot be restored by MintCare.")
+        if not self.confirm(_("Remove the selected items?"), body):
+            self._set_clean_step(2)
+            return
         if any(i.id == "trash" for i in sel) and not self.confirm(
                 _("Empty the Trash?"), _("Files in the Trash will be permanently deleted.")):
+            self._set_clean_step(2)
             return
         root = [(i.id, i.title, i.root_script) for i in sel if i.root_script]
         scripts = {i.id: self.clean_scripts.get(i.id, i.user_script) for i in sel}
