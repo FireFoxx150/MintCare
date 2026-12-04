@@ -6,7 +6,7 @@ from pathlib import Path
 from gi.repository import GLib, Gtk
 
 from .i18n import _
-from . import packages
+from . import cleaner, packages
 from .util import human
 from .widgets import describe, show_or_hide
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
@@ -159,10 +159,14 @@ class PackagesPage:
                 ("…" if len(removed) > 40 else "") + "</tt>")
         if extra:
             body += "\n\n<b>" + _('{0} other package(s) depend on it and go too.').format(len(extra)) + "</b>"
-        if not self.confirm(_('Remove {0} package(s)?').format(len(removed)), body):
+        left = cleaner.apt_leftovers(names, packages.installed())
+        ok, with_folders = self.confirm_with_leftovers(_('Remove {0} package(s)?').format(len(removed)), body, left)
+        if not ok:
             return
+        trash = cleaner.trash_step("leftovers", _("Move leftover folders to the Trash"), [p for p, _size in left])
         self._root_job(_("Removing packages…"), [packages.remove_step(names)], "Packages",
-                       lambda r: (self.load_packages(), self.run_clean_scan()), snapshot_reason=_("removing packages"))
+                       lambda r: (self.load_packages(), self.run_clean_scan()), snapshot_reason=_("removing packages"),
+                       user_steps=[trash] if with_folders and trash else [])
 
     def _render_pkg_history(self):
         d = self.pkg_data
