@@ -11,14 +11,19 @@ from gi.repository import GLib, Gtk
 from .i18n import _, ngettext
 from . import checks, hardware, maintenance, theme, tweaks
 from .util import human, read, sysctl
-from .widgets import BLUE, describe, EMERALD, LineChart, ORANGE, RingGauge, VIOLET
+from .widgets import describe, LineChart, RingGauge
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
 from .gui import card, fmt_uptime, hbox, icon, label, pill, rate, scrolled, set_pill, STATUS_ICON, TIPS, vbox
 
 
+# The dashboard is drawn in neutrals so the data carries the colour; emerald stays on the primary action.
+GRAPHITE = "#71717a"        # main series, gauges and the health ring
+GRAPHITE_SOFT = "#a1a1aa"   # the second series
+
+
 class DashboardPage:
     def _build_dashboard(self):
-        page = vbox(12, "page")
+        page = vbox(12, "page", "dashboard")
 
         # "new version" banner, revealed when GitHub has a newer release
         self.update_banner = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN)
@@ -114,7 +119,7 @@ class DashboardPage:
 
         # gauge cards
         self.g_cpu, cpu_card, cpu_foot = self._gauge_card(
-            _("Processor Activity"), "speedometer-symbolic", EMERALD, _("CPU load"), _('{0} threads').format(os.cpu_count()), "ok")
+            _("Processor Activity"), "speedometer-symbolic", GRAPHITE, _("CPU load"), _('{0} threads').format(os.cpu_count()), "ok")
         cpu_foot.pack_start(label(cpu_model, ("faint", "mono"), xalign=0.5, ellipsize=True), False, False, 0)
         lr = hbox(0)
         load_name = label(_("Load average"), ("faint", "mono"))
@@ -125,12 +130,12 @@ class DashboardPage:
         cpu_foot.pack_start(lr, False, False, 0)
 
         self.g_mem, mem_card, mem_foot = self._gauge_card(
-            _("System Memory"), "media-flash-symbolic", BLUE, _("RAM used"), human(self.sampler.sample()["mem_total"]),
+            _("System Memory"), "media-flash-symbolic", GRAPHITE_SOFT, _("RAM used"), human(self.sampler.sample()["mem_total"]),
             "blue")
         self.mem_used, self.mem_swap = self._tiles(mem_foot, _("USED"), _("SWAP USED"))
 
         self.g_disk, disk_card, disk_foot = self._gauge_card(
-            _("Root Disk"), "drive-harddisk-symbolic", ORANGE, _("Storage full"), human(shutil.disk_usage("/").total),
+            _("Root Disk"), "drive-harddisk-symbolic", GRAPHITE, _("Storage full"), human(shutil.disk_usage("/").total),
             "orange")
         self.disk_used, self.disk_free = self._tiles(disk_foot, _("OCCUPIED"), _("AVAILABLE"))
 
@@ -141,17 +146,17 @@ class DashboardPage:
         self._gpu_busy = False
         if gpus:
             self.g_gpu, gpu_card, gpu_foot = self._gauge_card(
-                _("Graphics Activity"), "video-display-symbolic", VIOLET, _("GPU load"), gpus[0]["name"], "info")
+                _("Graphics Activity"), "video-display-symbolic", GRAPHITE, _("GPU load"), gpus[0]["name"], "info")
             self.gpu_vram, self.gpu_temp = self._tiles(gpu_foot, _("VRAM USED"), _("TEMPERATURE"))
             legend = hbox(12)
             legend.set_halign(Gtk.Align.CENTER)
-            legend.pack_start(self._legend("GPU", VIOLET), False, False, 0)
-            legend.pack_start(self._legend("VRAM", BLUE), False, False, 0)
-            self.gpu_history = LineChart([("GPU", VIOLET), ("VRAM", BLUE)], points=60, height=44, fixed_max=100,
+            legend.pack_start(self._legend("GPU", GRAPHITE), False, False, 0)
+            legend.pack_start(self._legend("VRAM", GRAPHITE_SOFT), False, False, 0)
+            self.gpu_history = LineChart([("GPU", GRAPHITE), ("VRAM", GRAPHITE_SOFT)], points=60, height=44, fixed_max=100,
                                          axis=False)
             gpu_foot.pack_start(legend, False, False, 2)
             gpu_foot.pack_start(self.gpu_history, False, False, 2)
-            self.gpu_chart = LineChart([(_("Temperature"), ORANGE)], points=60, height=44, fixed_max=100, axis=False,
+            self.gpu_chart = LineChart([(_("Temperature"), GRAPHITE_SOFT)], points=60, height=44, fixed_max=100, axis=False,
                                        fmt=lambda v: f"{v:.0f}°C")
             gpu_foot.pack_start(self.gpu_chart, False, False, 2)
             self._gpu_hot = []                          # recent temperatures, for the sustained-heat warning
@@ -161,12 +166,12 @@ class DashboardPage:
                 self.gpu_chart.push(t)
         if len(gpus) > 1:
             self.g_gpu2, gpu2_card, gpu2_foot = self._gauge_card(
-                _("Graphics Activity"), "video-display-symbolic", VIOLET, _("GPU load"), gpus[1]["name"], "info")
+                _("Graphics Activity"), "video-display-symbolic", GRAPHITE, _("GPU load"), gpus[1]["name"], "info")
             (self.gpu2_temp,) = self._tiles(gpu2_foot, _("TEMPERATURE"))
         self._gpu_more = []                 # (key, gauge, temperature label, card, name) for each card after the second
         for i, g in enumerate(gpus[2:], start=3):
             gauge, more_card, more_foot = self._gauge_card(
-                _("Graphics Activity"), "video-display-symbolic", VIOLET, _("GPU load"), g["name"], "info")
+                _("Graphics Activity"), "video-display-symbolic", GRAPHITE, _("GPU load"), g["name"], "info")
             (temp,) = self._tiles(more_foot, _("TEMPERATURE"))
             self._gpu_more.append((f"gpu{i}", gauge, temp, more_card, g["name"]))
 
@@ -175,10 +180,10 @@ class DashboardPage:
         ph = hbox(8)
         ph.pack_start(icon("org.gnome.SystemMonitor-symbolic", Gtk.IconSize.BUTTON, "ok"), False, False, 0)
         ph.pack_start(label(_("Live Performance"), ("h2",)), False, False, 0)
-        for name, col in (("RAM", BLUE), ("CPU", EMERALD)):
+        for name, col in (("RAM", GRAPHITE_SOFT), ("CPU", GRAPHITE)):
             ph.pack_end(self._legend(name, col), False, False, 4)
         perf.pack_start(ph, False, False, 0)
-        self.perf_chart = LineChart([("CPU", EMERALD), ("RAM", BLUE)], points=90, height=150, fixed_max=100)
+        self.perf_chart = LineChart([("CPU", GRAPHITE), ("RAM", GRAPHITE_SOFT)], points=90, height=150, fixed_max=100)
         perf.pack_start(self.perf_chart, True, True, 10)
 
         # health card
@@ -189,7 +194,7 @@ class DashboardPage:
         self.health_pill = pill(_("scanning"), "dim")
         hh.pack_end(self.health_pill, False, False, 0)
         hc.pack_start(hh, False, False, 0)
-        self.g_health = RingGauge(EMERALD, _("of 100"), size=118)
+        self.g_health = RingGauge(GRAPHITE, _("of 100"), size=118)
         hc.pack_start(self.g_health, False, False, 6)
         counts = hbox(6)
         counts.set_halign(Gtk.Align.CENTER)
@@ -198,7 +203,7 @@ class DashboardPage:
         for p in (self.cnt_fail, self.cnt_warn, self.cnt_info):
             counts.pack_start(p, False, False, 0)
         hc.pack_start(counts, False, False, 4)
-        self.trend_chart = LineChart([(_("Score"), EMERALD)], points=30, height=48, fixed_max=100, axis=False)
+        self.trend_chart = LineChart([(_("Score"), GRAPHITE)], points=30, height=48, fixed_max=100, axis=False)
         hc.pack_start(self.trend_chart, False, False, 2)
         self.trend_lbl = label("", ("faint",), xalign=0.5, wrap=True)
         self.trend_lbl.set_justify(Gtk.Justification.CENTER)
@@ -222,7 +227,7 @@ class DashboardPage:
         self.net_lbl = label("", ("faint", "mono"), xalign=1.0, ellipsize=True)
         nh.pack_end(self.net_lbl, True, True, 0)
         net.pack_start(nh, False, False, 0)
-        self.net_chart = LineChart([(_("Down"), VIOLET), (_("Up"), ORANGE)], points=90, height=100, fmt=rate, log=True)
+        self.net_chart = LineChart([(_("Down"), GRAPHITE), (_("Up"), GRAPHITE_SOFT)], points=90, height=100, fmt=rate, log=True)
         net.pack_start(self.net_chart, True, True, 10)
 
         # system details
@@ -351,7 +356,7 @@ class DashboardPage:
         counts[checks.INFO] = sum(1 for cid, r in res.items() if r.status == checks.INFO and cid not in hidden)
         score = max(0, 100 - counts[checks.FAIL] * 15 - counts[checks.WARN] * 5)  # tips do not count
         st = theme.STATUS[self._theme_eff]
-        color, kind, word = ((st["ok"], "ok", _("healthy")) if score >= 85 else
+        color, kind, word = ((GRAPHITE, "ok", _("healthy")) if score >= 85 else
                              (st["warn"], "warn", _("needs care")) if score >= 60 else (st["fail"], "fail", _("at risk")))
         self.g_health.color = color
         self.g_health.set_value(score, str(score))
