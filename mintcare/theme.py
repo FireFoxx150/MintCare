@@ -6,18 +6,20 @@ PALETTES = {
     "dark": {
         "bg": "#05070a", "panel": "#080c12", "card": "#0c121a", "line": "rgba(255,255,255,0.05)",
         "eline": "rgba(6,78,59,0.35)", "ink": "#ffffff", "emerald": "#10b981", "emerald4": "#34d399",
-        "slate1": "#f1f5f9", "slate2": "#e2e8f0", "slate3": "#cbd5e1", "slate4": "#94a3b8", "slate5": "#64748b",
+        "slate1": "#f1f5f9", "slate2": "#e2e8f0", "slate3": "#cbd5e1", "slate4": "#94a3b8", "slate5": "#8b9bb0",
         "amber": "#fbbf24", "blue": "#60a5fa", "red": "#f87171", "orange": "#fb923c", "chipval": "#d1fae5",
         "switchoff": "#1e293b", "slider": "#e2e8f0", "checkbg": "#0f172a", "checkborder": "#334155",
         "logtext": "#a7f3d0",
+        # chart series: graphite by default, so the data carries the colour (dark_emerald uses the accent)
+        "chart1": "#71717a", "chart2": "#a1a1aa",
     },
     "light": {
         "bg": "#eef2f5", "panel": "#ffffff", "card": "#ffffff", "line": "rgba(15,23,42,0.09)",
         "eline": "rgba(5,150,105,0.28)", "ink": "#0f172a", "emerald": "#10b981", "emerald4": "#047857",
-        "slate1": "#0f172a", "slate2": "#1e293b", "slate3": "#334155", "slate4": "#475569", "slate5": "#64748b",
+        "slate1": "#0f172a", "slate2": "#1e293b", "slate3": "#334155", "slate4": "#475569", "slate5": "#4b5563",
         "amber": "#b45309", "blue": "#1d4ed8", "red": "#b91c1c", "orange": "#c2410c", "chipval": "#065f46",
         "switchoff": "#cbd5e1", "slider": "#ffffff", "checkbg": "#ffffff", "checkborder": "#94a3b8",
-        "logtext": "#065f46",
+        "logtext": "#065f46", "chart1": "#52525b", "chart2": "#94a3b8",
     },
     "contrast": {
         "bg": "#000000", "panel": "#000000", "card": "#000000", "line": "rgba(255,255,255,0.75)",
@@ -25,21 +27,24 @@ PALETTES = {
         "slate1": "#ffffff", "slate2": "#ffffff", "slate3": "#ffffff", "slate4": "#f1f5f9", "slate5": "#e2e8f0",
         "amber": "#fde047", "blue": "#93c5fd", "red": "#fca5a5", "orange": "#fdba74", "chipval": "#ffffff",
         "switchoff": "#3f3f46", "slider": "#ffffff", "checkbg": "#000000", "checkborder": "#ffffff",
-        "logtext": "#ffffff",
+        "logtext": "#ffffff", "chart1": "#ffffff", "chart2": "#93c5fd",
     },
 }
 # colour-blind friendly: the Okabe-Ito set (blue = fine, orange = careful, vermilion = problem); no red/green pairs
 PALETTES["colourblind"] = dict(PALETTES["dark"], emerald="#56b4e9", emerald4="#8ccdf0", amber="#e69f00",
-                               red="#d55e00", orange="#e69f00", chipval="#d4ecfb", logtext="#bfe3f7")
+                               red="#d55e00", orange="#e69f00", chipval="#d4ecfb", logtext="#bfe3f7",
+                               chart1="#56b4e9", chart2="#e69f00")
+PALETTES["dark_emerald"] = dict(PALETTES["dark"], chart1="#10b981", chart2="#60a5fa")
 STATUS = {
     "dark": {"ok": "#10b981", "warn": "#f59e0b", "fail": "#ef4444"},
+    "dark_emerald": {"ok": "#10b981", "warn": "#f59e0b", "fail": "#ef4444"},
     "light": {"ok": "#10b981", "warn": "#b45309", "fail": "#b91c1c"},
     "contrast": {"ok": "#22c55e", "warn": "#fde047", "fail": "#fca5a5"},
     "colourblind": {"ok": "#56b4e9", "warn": "#e69f00", "fail": "#d55e00"},
 }
-DARK_BASE = {"dark": True, "light": False, "contrast": True, "colourblind": True}
-NAMES = [("system", _("Follow system")), ("dark", _("Dark")), ("light", _("Light")), ("contrast", _("High contrast")),
-         ("colourblind", _("Colour-blind friendly"))]
+DARK_BASE = {"dark": True, "dark_emerald": True, "light": False, "contrast": True, "colourblind": True}
+NAMES = [("system", _("Follow system")), ("dark", _("Dark")), ("dark_emerald", _("Dark (emerald charts)")),
+         ("light", _("Light")), ("contrast", _("High contrast")), ("colourblind", _("Colour-blind friendly"))]
 
 CONTRAST_EXTRA = """
 .card, .sidebar, .stat-tile, .sensor-tile, .profile-tile, .pill { border-width: 2px; }
@@ -221,6 +226,20 @@ textview.log, textview.log text { background-color: @panel; color: @logtext;
 /* dashboard: quiet surfaces that work in every theme, so the charts carry the colour */
 .dashboard .card { background-color: alpha(@ink, 0.035); }
 .dashboard .card.ecard { border-color: alpha(@ink, 0.08); }
+/* Clean's three steps, the Activity log's command drawer and thin meters */
+.mc-step { background-color: @card; border: 1px solid @line; border-radius: 8px; padding: 6px 12px;
+  color: @slate5; }
+.mc-step-active { background-color: alpha(@emerald, 0.12); border-color: @eline; color: @emerald4;
+  font-weight: 600; }
+.mc-step-done { color: @emerald4; }
+.mc-cmd-drawer { background-color: @panel; border: 1px solid @line; border-radius: 8px; padding: 10px 12px;
+  font-family: "JetBrains Mono", "Ubuntu Mono", monospace; font-size: 9pt; color: @slate4; }
+.mc-chip { background-color: @card; border: 1px solid @line; border-radius: 999px; padding: 4px 12px;
+  color: @slate5; }
+.mc-chip:checked { background-color: alpha(@emerald, 0.12); border-color: @eline; color: @emerald4; }
+progressbar.mc-bar trough { min-height: 5px; border-radius: 99px; background-color: alpha(@ink, 0.10);
+  border: none; }
+progressbar.mc-bar progress { min-height: 5px; border-radius: 99px; background-color: @chart1; border: none; }
 """
 
 

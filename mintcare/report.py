@@ -285,6 +285,20 @@ def save_scheduled(fmt="pdf", folder=None, keep=10, private=True):
     return str(path)
 
 
+def activity_text(events, private):
+    """Plain-text activity log. With private, trash entries (they name files) are left out and the text is scrubbed."""
+    lines = []
+    for ev in events:
+        if private and ev.get("kind") == "trash":
+            continue
+        when = time.strftime("%Y-%m-%d %H:%M", time.localtime(ev.get("ts", 0)))
+        status = "ok" if ev.get("ok", True) else "failed"
+        lines.append(f"{when}  {status:<6}  {ev.get('kind', '')}  {ev.get('title', '')}")
+        if ev.get("detail"):
+            lines.append(f"    {ev['detail']}")
+    return _scrub("\n".join(lines) + "\n", private)
+
+
 def write_support_bundle(path, progress=lambda _s: None):
     """A zip for asking for help: the health report, hardware list and recent activity, all with personal details removed."""
     import zipfile
