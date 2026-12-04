@@ -443,6 +443,28 @@ def leftover_dirs(removed, installed, bases=None):
     return sorted(found)
 
 
+def apt_leftovers(names, pk, bases=None):
+    """[(path, bytes)] of home folders named after packages the user asked apt to remove. Only the packages
+    the user picked count, not the dependencies apt adds, so a library's folder is never offered. pk is
+    packages.installed()."""
+    still = [p for p in pk if p not in names]
+    return [(p, dir_size(p)) for p in leftover_dirs(names, still, bases)]
+
+
+def flatpak_data(app_id, base=None):
+    """(path, bytes) of a Flatpak app's data folder in ~/.var/app, or None when it has none."""
+    d = (base or VAR_APP) / app_id
+    return (str(d), dir_size(d)) if d.is_dir() else None
+
+
+def trash_step(sid, title, paths):
+    """A user step that moves these folders to the Trash, where they can still be restored. None when there are
+    none."""
+    if not paths:
+        return None
+    return (sid, title, "\n".join(f"gio trash {q(str(p))}" for p in paths))
+
+
 def s_leftovers():
     from . import packages
     gone = {p["pkg"] for e in packages.history() for p in e["remove"] + e["purge"]}
