@@ -51,23 +51,42 @@ class DiagnosePage:
         for ch in self.diag_box.get_children():
             ch.destroy()
         order = {checks.FAIL: 0, checks.WARN: 1, checks.INFO: 2, checks.OK: 3}
-        cats = list(dict.fromkeys(c.category for c in checks.CHECKS))
         hidden = set(maintenance.hidden_tips())
-        for cat in cats:
-            items = [c for c in checks.CHECKS if c.category == cat and c.id in self.check_results]
-            if not getattr(self, "_show_hidden", False):
-                items = [c for c in items if c.id not in hidden or self.check_results[c.id].status != checks.INFO]
-            items.sort(key=lambda c: order[self.check_results[c.id].status])
-            ok = sum(1 for c in items if self.check_results[c.id].status == checks.OK)
-            head = hbox(8)
-            head.pack_start(label(cat.upper(), ("kicker",)), False, False, 0)
-            head.pack_start(label(_('{0}/{1} passing').format(ok, len(items)), ("faint", "mono")), False, False, 0)
-            self.diag_box.pack_start(head, False, False, 2)
+        show_hidden = getattr(self, "_show_hidden", False)
+        # severity groups: what needs a fix now, what is worth a look, and what passed (collapsed)
+        groups = {"now": [], "check": [], "passed": []}
+        for chk in checks.CHECKS:
+            res = self.check_results.get(chk.id)
+            if res is None or (chk.id in hidden and res.status == checks.INFO and not show_hidden):
+                continue
+            if res.status == checks.OK:
+                groups["passed"].append(chk)
+            elif res.status in (checks.WARN, checks.FAIL) and res.fix:
+                groups["now"].append(chk)
+            else:
+                groups["check"].append(chk)
+        for key in groups:
+            groups[key].sort(key=lambda c: order[self.check_results[c.id].status])
+        titles = {"now": _("Needs fixing now"), "check": _("Worth checking"), "passed": _("Passed")}
+        for key in ("now", "check", "passed"):
+            items = groups[key]
+            if not items:
+                continue
             c, lb = list_card()
             lb.connect("row-activated", lambda _lb, row: getattr(row, "toggle_details", lambda: None)())
             for chk in items:
                 lb.add(self._check_row(chk, self.check_results[chk.id]))
-            self.diag_box.pack_start(c, False, False, 0)
+            if key == "passed":                       # passing checks are listed, but folded away by default
+                ex = Gtk.Expander(label=_("{0} ({1})").format(titles[key], len(items)))
+                ex.set_expanded(False)
+                ex.add(c)
+                self.diag_box.pack_start(ex, False, False, 4)
+            else:
+                head = hbox(8)
+                head.pack_start(label(_("{0} ({1})").format(titles[key], len(items)).upper(), ("kicker",)),
+                                False, False, 2)
+                self.diag_box.pack_start(head, False, False, 2)
+                self.diag_box.pack_start(c, False, False, 0)
         n_hidden = sum(1 for cid in hidden if cid in self.check_results and self.check_results[cid].status == checks.INFO)
         if n_hidden:
             text = _("Hide hidden tips") if getattr(self, "_show_hidden", False) else \
@@ -106,7 +125,10 @@ class DiagnosePage:
         icon_name, cls = STATUS_ICON[res.status]
         box.pack_start(icon(icon_name, Gtk.IconSize.LARGE_TOOLBAR, cls), False, False, 0)
         text = vbox(2)
-        text.pack_start(label(check.title, ("h3",)), False, False, 0)
+        title = hbox(8)
+        title.pack_start(label(check.title, ("h3",)), False, False, 0)
+        title.pack_start(label(check.category, ("faint",)), False, False, 0)
+        text.pack_start(title, False, False, 0)
         text.pack_start(label(res.summary, ("muted",), wrap=True), False, False, 0)
         box.pack_start(text, True, True, 0)
         if res.fix and res.status != checks.OK:
@@ -133,6 +155,11 @@ class DiagnosePage:
             box.pack_end(pill(_("Dismissed"), "dim"), False, False, 0)
         else:
             box.pack_end(pill(STATUS_WORD[res.status], cls), False, False, 0)
+        if res.fix and res.fix.kind == "root":          # say beforehand that a password prompt will come
+            lock = hbox(4)
+            lock.pack_start(icon("changes-prevent-symbolic", Gtk.IconSize.MENU, "faint"), False, False, 0)
+            lock.pack_start(pill(_("Admin"), "dim"), False, False, 0)
+            box.pack_end(lock, False, False, 0)
         outer.pack_start(box, False, False, 0)
         if has_details:
             chev = icon("pan-end-symbolic", Gtk.IconSize.MENU, "faint")
