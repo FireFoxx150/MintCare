@@ -78,12 +78,12 @@ KIND_FOR_HEADING = {
 }
 
 
-def record(kind, title, ok=True, detail=""):
+def record(kind, title, ok=True, detail="", admin=False):
     try:
         STATE.mkdir(parents=True, exist_ok=True)
         with HISTORY_FILE.open("a") as f:
             f.write(json.dumps({"ts": time.time(), "kind": kind, "title": title, "ok": ok,
-                                "detail": detail}) + "\n")
+                                "detail": detail, "admin": admin}) + "\n")
         _trim()
     except OSError:
         pass
@@ -113,6 +113,17 @@ def history(limit=400):
         if len(events) >= limit:
             break
     return events
+
+
+def filter_history(events, mode):
+    """Keep the events for one Activity log filter: 'changes' (succeeded), 'admin' (run as root), 'errors'."""
+    if mode == "changes":
+        return [e for e in events if e.get("ok", True)]
+    if mode == "admin":
+        return [e for e in events if e.get("admin")]
+    if mode == "errors":
+        return [e for e in events if not e.get("ok", True)]
+    return list(events)
 
 
 def clear_history():
@@ -236,13 +247,19 @@ def undo_user_item(kind, key):
 
 # ------------------------------------------------------------------ safety snapshots
 
+BY_UUID = Path("/dev/disk/by-uuid")      # a drive that is plugged in has its UUID link here
+
+
 def timeshift_ready():
     from . import space
     if not shutil.which("timeshift"):
         return False, _("Timeshift is not installed.")
     cfg = space._ts_config()
-    if not cfg.get("backup_device_uuid"):
+    uuid = cfg.get("backup_device_uuid")
+    if not uuid:
         return False, _("Timeshift has no backup drive set up yet.")
+    if not (BY_UUID / uuid).exists():
+        return False, _("The Timeshift backup drive isn't connected.")
     return True, ""
 
 
