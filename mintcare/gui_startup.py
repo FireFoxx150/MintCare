@@ -65,7 +65,7 @@ class StartupPage:
         self.auto_head = label(_("STARTUP APPLICATIONS"), ("kicker",))
         page.pack_start(self.auto_head, False, False, 0)
         page.pack_start(label(_("Switching an app off only affects your account and takes effect at next login. "
-                              "This is the same setting as Cinnamon's Startup Applications."), ("faint",), wrap=True),
+                              "This is the same setting as your desktop's Startup Applications tool."), ("faint",), wrap=True),
                         False, False, 0)
         self.auto_card, self.auto_list = list_card()
         page.pack_start(self.auto_card, False, False, 0)
