@@ -35,6 +35,14 @@ KNOWN = {
     "kdeconnectd": _("KDE Connect phone integration."),
     "csd-media-keys": _("Cinnamon settings daemon: media keys."),
     "csd-power": _("Cinnamon settings daemon: power management."),
+    "xfce4-panel": _("The Xfce panel (taskbar and menu)."),
+    "xfwm4": _("The Xfce window manager."),
+    "xfdesktop": _("Draws the Xfce desktop icons and wallpaper."),
+    "xfce4-session": _("Starts and supervises the Xfce desktop session."),
+    "mate-session": _("Starts and supervises the MATE desktop session."),
+    "mate-panel": _("The MATE panel (taskbar and menu)."),
+    "marco": _("The MATE window manager."),
+    "caja-desktop": _("Draws the MATE desktop icons."),
     "mintupdate": "Linux Mint Update Manager.",
     "mintreport": "Linux Mint System Reports.",
     "timeshift": _("Timeshift system snapshots."),
@@ -188,7 +196,9 @@ SESSION = frozenset({
     "nemo-desktop", "gnome-keyring-d", "polkit-gnome-au", "polkit-mate-aut", "pulseaudio", "ibus-daemon",
     "xapp-sn-watcher", "blueman-applet", "nm-applet", "mintreport-tray", "mintUpdate", "mintcare",
 })
-SESSION_PREFIXES = ("cinnamon", "csd-", "xdg-", "gvfs", "at-spi", "ibus-", "evolution-", "gsd-", "dconf")
+SESSION_PREFIXES = ("cinnamon", "csd-", "xdg-", "gvfs", "at-spi", "ibus-", "evolution-", "gsd-", "dconf",
+                    "xfce", "xfwm4", "xfdesktop", "xfsettingsd", "xfconfd", "mate-session", "mate-settings",
+                    "mate-panel", "marco", "caja-desktop")
 
 WASTE_MIN = 200 * 2 ** 20               # memory (resident + swap) an idle program must hold to be listed
 DUP_MIN = 50 * 2 ** 20                  # memory an idle extra copy of a program must hold to be listed
