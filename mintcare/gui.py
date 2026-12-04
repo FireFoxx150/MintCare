@@ -109,8 +109,12 @@ LEVELS = [
     ("intermediate", _("Intermediate"), _("Everything except the most technical tweaks.")),
     ("advanced", _("Advanced"), _("Every page and every tweak.")),
 ]
-BEGINNER_PAGES = {"dashboard", "diagnose", "optimise", "clean", "space", "security", "troubleshoot", "backup",
-                  "maintenance", "log"}
+# Pages shown at each experience level (advanced shows every page). Beginner gets the six essentials.
+LEVEL_PAGES = {
+    "beginner": {"dashboard", "diagnose", "clean", "software", "troubleshoot", "backup"},
+    "intermediate": {"dashboard", "diagnose", "optimise", "clean", "space", "software", "flatpak", "processes",
+                     "security", "troubleshoot", "backup"},
+}
 ADVANCED_TWEAKS = {"dns", "swappiness", "dirty", "waitonline", "iosched", "aspm"}
 
 
@@ -220,16 +224,17 @@ from .gui_diagnose import DiagnosePage  # noqa: E402
 from .gui_optimise import OptimisePage  # noqa: E402
 from .gui_software import SoftwarePage  # noqa: E402
 from .gui_flatpak import FlatpakPage  # noqa: E402
+from .gui_welcome import WelcomePage  # noqa: E402
 
 
 class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, HardwarePage, SecurityPage,
                      TroubleshootPage, StartupPage, PackagesPage, ProcessesPage, FlatpakPage, SoftwarePage,
-                     OptimisePage, DiagnosePage, DashboardPage, LogPage, Gtk.ApplicationWindow):
+                     OptimisePage, DiagnosePage, DashboardPage, LogPage, WelcomePage, Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="MintCare")
         css(self, "mintcare")
         self.set_default_size(1240, 820)
-        self.set_size_request(720, 560)
+        self.set_size_request(760, 560)
         self._layout_mode = None
         self._theme_eff = "dark"                    # set by apply_theme; read by the status colours
         self._responsive = []          # (grid, {mode: [(widget, left, top, width, height)]})
@@ -258,6 +263,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
                                transition_duration=160)
         for key, _title, _icon in NAV:                 # one _build_<key> method per page, in sidebar order
             self.stack.add_named(getattr(self, f"_build_{key}")(), key)
+        self.stack.add_named(self._build_welcome(), "welcome")     # not in the sidebar: shown on first launch
 
         body = hbox(0)
         body.pack_start(self._build_sidebar(), False, False, 0)
@@ -275,7 +281,12 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         self._install_shortcuts()
         self._apply_layout("wide")
         self.apply_level(self.prefs.get("level", "intermediate"))
-        self.goto(os.environ.get("MINTCARE_PAGE", "dashboard"))
+        if os.environ.get("MINTCARE_PAGE"):
+            self.goto(os.environ["MINTCARE_PAGE"])
+        elif not self.prefs.get("first_run_completed") and not maintenance.SETTINGS_FILE.exists():
+            self.stack.set_visible_child_name("welcome")
+        else:
+            self.goto("dashboard")
         self._tick()
         GLib.timeout_add(1000, self._tick)
         GLib.timeout_add(2000, self._poll_sensors)
@@ -569,7 +580,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         if full_chips != getattr(self, "_full_chips", None):
             self._full_chips = full_chips
             GLib.idle_add(self._apply_chips)
-        mode = "wide" if alloc.width >= 1180 else "medium" if alloc.width >= 900 else "narrow"
+        mode = "wide" if alloc.width >= 1180 else "medium" if alloc.width >= 860 else "narrow"
         if mode != self._layout_mode:
             self._layout_mode = mode
             GLib.idle_add(self._apply_layout, mode)
@@ -659,7 +670,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             lbl.set_visible(not compact)
         self.nav_kicker.set_visible(not compact)
         self.side_foot.set_visible(not compact)
-        self.sidebar.set_size_request(64 if compact else 220, -1)
+        self.sidebar.set_size_request(60 if compact else 224, -1)
         self._apply_chips()
         self.header_chips.set_visible(mode != "narrow")
         self.search.set_width_chars(14 if compact else 24)
@@ -682,6 +693,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         pal = theme.PALETTES[eff]
         widgets.set_theme(pal["ink"], pal["slate1"], pal["slate5"])
         self._theme_name = name
+        self._recolour_dashboard()
         self.queue_draw()
 
     def _on_system_theme(self, settings, _pspec):
@@ -698,8 +710,10 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
 
     def apply_level(self, level):
         self.level = level
+        shown_pages = LEVEL_PAGES.get(level)
         for key, row in self.nav_rows.items():
-            row.set_visible(level != "beginner" or key in BEGINNER_PAGES)
+            row.set_visible(shown_pages is None or key in shown_pages)
+        self._dash_level(level)
         if getattr(self, "start_card", None) is not None:
             on = level == "beginner" and not maintenance.load_settings().get("start_dismissed")
             if on:                                  # show_all() skips a widget marked no_show_all, so show its contents
@@ -726,12 +740,12 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         if hasattr(self, "level_pill"):
             set_pill(self.level_pill, _('{0} mode').format(next((t for k, t, _d in LEVELS if k == level), level)), "dim")
         cur = self.stack.get_visible_child_name()
-        if not self.nav_rows[cur].get_visible():
+        if cur in self.nav_rows and not self.nav_rows[cur].get_visible():
             self.goto("dashboard")
 
     def _build_sidebar(self):
         side = vbox(4, "sidebar")
-        side.set_size_request(220, -1)
+        side.set_size_request(224, -1)
         self.sidebar = side
         self.nav_kicker = label(_("NAVIGATION"), ("kicker",))
         side.pack_start(self.nav_kicker, False, False, 6)
@@ -796,6 +810,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         row = self.nav_rows.get(page)
         if row:
             self.nav.select_row(row)
+            self.stack.set_visible_child_name(page)     # no row-selected signal when the row was already selected
 
     # ------------------------------------------------------------ keyboard
 
@@ -951,6 +966,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         if name == "optimise":
             self._refresh_power_profile()          # the profile can be changed outside MintCare
         if name == "log":
+            self.render_activity()
             self.load_journal()
         if name == "backup":
             self._restic_refresh()
@@ -1004,9 +1020,11 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         self.log(_('Finished: {0}/{1} succeeded.').format(ok, len(results)))
         if heading != "SMART report":
             kind = maintenance.KIND_FOR_HEADING.get(heading, "other")
+            admin_ids = {step[0] for step in root_steps}
             for sid, title, _body in list(user_steps) + root_steps:
                 if sid in results:
-                    maintenance.record("snapshot" if sid == "snapshot" else kind, title, results[sid] == 0)
+                    maintenance.record("snapshot" if sid == "snapshot" else kind, title, results[sid] == 0,
+                                       admin=sid in admin_ids)
         GLib.idle_add(self._maint_if_visible)
         return results
 
@@ -1229,10 +1247,11 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         dot = Gtk.DrawingArea()
         dot.set_size_request(8, 8)
         dot.set_valign(Gtk.Align.CENTER)
+        dot.dot_color = color                       # the dashboard recolours it when the theme changes
 
-        def draw(_w, cr, col=color):
+        def draw(w, cr):
             from .widgets import rgb
-            cr.set_source_rgba(*rgb(col))
+            cr.set_source_rgba(*rgb(w.dot_color))
             cr.arc(4, 4, 4, 0, 6.3)
             cr.fill()
         dot.connect("draw", draw)

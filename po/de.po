@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 00:46+0000\n"
+"POT-Creation-Date: 2026-12-04 10:42+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: German\n"
@@ -379,7 +379,7 @@ msgstr "Keine defekten Paketabhängigkeiten"
 msgid "Broken package dependencies detected"
 msgstr "Defekte Paketabhängigkeiten gefunden"
 
-#: mintcare/checks.py:163 mintcare/gui.py:37 mintcare/gui_diagnose.py:285
+#: mintcare/checks.py:163 mintcare/gui.py:37 mintcare/gui_diagnose.py:312
 #: mintcare/gui_flatpak.py:23
 msgid "Repair"
 msgstr "Reparieren"
@@ -1026,7 +1026,7 @@ msgstr "Automatische Sicherung ist aus"
 
 #: mintcare/checks.py:662 mintcare/checks.py:664 mintcare/checks.py:669
 #: mintcare/gui_backup.py:132 mintcare/gui_backup.py:134
-#: mintcare/gui_dashboard.py:54
+#: mintcare/gui_dashboard.py:86 mintcare/gui_dashboard.py:131
 msgid "Back up now"
 msgstr "Jetzt sichern"
 
@@ -1073,7 +1073,7 @@ msgid "Internet connection"
 msgstr "Internetverbindung"
 
 #: mintcare/checks.py:691 mintcare/checks.py:692 mintcare/checks.py:693
-#: mintcare/checks.py:694 mintcare/checks.py:695 mintcare/gui.py:579
+#: mintcare/checks.py:694 mintcare/checks.py:695 mintcare/gui.py:590
 #: mintcare/gui_troubleshoot.py:25 mintcare/tweaks.py:315
 #: mintcare/tweaks.py:325 mintcare/tweaks.py:336
 msgid "Network"
@@ -1169,7 +1169,7 @@ msgstr "System-Schnappschüsse"
 msgid "Personal file backup"
 msgstr "Sicherung persönlicher Dateien"
 
-#: mintcare/checks.py:711 mintcare/checks.py:712 mintcare/gui.py:578
+#: mintcare/checks.py:711 mintcare/checks.py:712 mintcare/gui.py:589
 #: mintcare/report.py:56 mintcare/tweaks.py:354 mintcare/tweaks.py:372
 #: mintcare/tweaks.py:378
 msgid "Memory"
@@ -1217,7 +1217,7 @@ msgstr "Firmware-Aktualisierungen"
 msgid "Battery health"
 msgstr "Akkuzustand"
 
-#: mintcare/checks.py:720 mintcare/gui.py:81 mintcare/gui_dashboard.py:293
+#: mintcare/checks.py:720 mintcare/gui.py:81 mintcare/gui_dashboard.py:381
 #: mintcare/gui_security.py:433
 msgid "Firewall"
 msgstr "Firewall"
@@ -1519,7 +1519,7 @@ msgstr "Ungenutzte Flatpak-Laufzeiten"
 msgid "Cached file previews."
 msgstr "Zwischengespeicherte Dateivorschauen."
 
-#: mintcare/cleaner.py:511 mintcare/gui_maintenance.py:58
+#: mintcare/cleaner.py:511 mintcare/gui_maintenance.py:65
 msgid "Thumbnail cache"
 msgstr "Vorschaubild-Cache"
 
@@ -1806,7 +1806,7 @@ msgid "Optimise"
 msgstr "Optimieren"
 
 #: mintcare/gui.py:36 mintcare/gui.py:96 mintcare/gui_processes.py:20
-#: mintcare/gui_processes.py:183
+#: mintcare/gui_processes.py:209
 msgid "Processes"
 msgstr "Prozesse"
 
@@ -1814,7 +1814,7 @@ msgstr "Prozesse"
 msgid "SMART report"
 msgstr "SMART-Bericht"
 
-#: mintcare/gui.py:37 mintcare/gui_maintenance.py:323
+#: mintcare/gui.py:37 mintcare/gui_maintenance.py:326
 msgid "Snapshot"
 msgstr "Schnappschuss"
 
@@ -1855,7 +1855,7 @@ msgid "How the computer paces network traffic. BBR is a good, modern choice."
 msgstr ""
 "Wie der Computer den Netzwerkverkehr taktet. BBR ist eine gute, moderne Wahl."
 
-#: mintcare/gui.py:79 mintcare/gui_dashboard.py:291
+#: mintcare/gui.py:79 mintcare/gui_dashboard.py:379
 msgid "TCP congestion"
 msgstr "TCP-Überlastkontrolle"
 
@@ -1866,7 +1866,7 @@ msgstr ""
 "Speicherplatz auf der Festplatte, der als zusätzlicher Arbeitsspeicher "
 "dient, wenn der RAM voll ist. Etwas Swap ist normal."
 
-#: mintcare/gui.py:80 mintcare/gui_dashboard.py:292
+#: mintcare/gui.py:80 mintcare/gui_dashboard.py:380
 msgid "Swap"
 msgstr "Swap"
 
@@ -1884,8 +1884,8 @@ msgstr ""
 "Wie stark der Prozessor in den letzten 1, 5 und 15 Minuten ausgelastet war. "
 "Liegt der Wert über der Zahl der Threads, ist er überlastet."
 
-#: mintcare/gui.py:82 mintcare/gui_dashboard.py:120
-#: mintcare/gui_dashboard.py:121
+#: mintcare/gui.py:82 mintcare/gui_dashboard.py:214
+#: mintcare/gui_dashboard.py:215
 msgid "Load average"
 msgstr "Durchschnittslast"
 
@@ -1909,12 +1909,12 @@ msgstr "Flatpak-Apps"
 msgid "Boot & Startup"
 msgstr "Start & Autostart"
 
-#: mintcare/gui.py:102 mintcare/gui_maintenance.py:21
+#: mintcare/gui.py:102 mintcare/gui_maintenance.py:28
 #: mintcare/gui_troubleshoot.py:26
 msgid "Maintenance"
 msgstr "Wartung"
 
-#: mintcare/gui.py:103 mintcare/gui_log.py:14
+#: mintcare/gui.py:103 mintcare/gui_log.py:24
 msgid "Activity log"
 msgstr "Aktivitätsprotokoll"
 
@@ -1943,215 +1943,215 @@ msgstr "Experte"
 msgid "Every page and every tweak."
 msgstr "Alle Seiten und alle Optimierungen."
 
-#: mintcare/gui.py:300 mintcare/gui_log.py:28
+#: mintcare/gui.py:311
 msgid "MintCare"
 msgstr "MintCare"
 
-#: mintcare/gui.py:301
+#: mintcare/gui.py:312
 msgid "LINUX MINT CLEAN · OPTIMISE · REPAIR"
 msgstr "LINUX MINT BEREINIGEN · OPTIMIEREN · REPARIEREN"
 
-#: mintcare/gui.py:304
+#: mintcare/gui.py:315
 msgid "Search  (Ctrl+F)"
 msgstr "Suchen  (Strg+F)"
 
-#: mintcare/gui.py:326
+#: mintcare/gui.py:337
 msgid "HOSTNAME"
 msgstr "RECHNERNAME"
 
-#: mintcare/gui.py:327
+#: mintcare/gui.py:338
 msgid "SYSTEM"
 msgstr "SYSTEM"
 
-#: mintcare/gui.py:328
+#: mintcare/gui.py:339
 msgid "KERNEL"
 msgstr "KERNEL"
 
-#: mintcare/gui.py:330
+#: mintcare/gui.py:341
 msgid "CPU TEMP"
 msgstr "CPU-TEMP."
 
-#: mintcare/gui.py:353
+#: mintcare/gui.py:364
 msgid "Appearance, experience level, tray and report"
 msgstr "Darstellung, Erfahrungsstufe, Benachrichtigungsfeld und Bericht"
 
-#: mintcare/gui.py:354
+#: mintcare/gui.py:365
 msgid "Main menu"
 msgstr "Hauptmenü"
 
-#: mintcare/gui.py:365
+#: mintcare/gui.py:376
 msgid "APPEARANCE"
 msgstr "DARSTELLUNG"
 
-#: mintcare/gui.py:374
+#: mintcare/gui.py:385
 msgid "EXPERIENCE LEVEL"
 msgstr "ERFAHRUNGSSTUFE"
 
-#: mintcare/gui.py:387
+#: mintcare/gui.py:398
 msgid "SYSTEM TRAY"
 msgstr "BENACHRICHTIGUNGSFELD"
 
-#: mintcare/gui.py:388
+#: mintcare/gui.py:399
 msgid "Show MintCare in the system tray"
 msgstr "MintCare im Benachrichtigungsfeld anzeigen"
 
-#: mintcare/gui.py:391
+#: mintcare/gui.py:402
 msgid "Start in the tray when I log in"
 msgstr "Bei der Anmeldung im Benachrichtigungsfeld starten"
 
-#: mintcare/gui.py:394 mintcare/gui_flatpak.py:30
+#: mintcare/gui.py:405 mintcare/gui_flatpak.py:30
 msgid "UPDATES"
 msgstr "AKTUALISIERUNGEN"
 
-#: mintcare/gui.py:395
+#: mintcare/gui.py:406
 msgid "Check GitHub for new MintCare versions"
 msgstr "Auf GitHub nach neuen MintCare-Versionen suchen"
 
-#: mintcare/gui.py:398
+#: mintcare/gui.py:409
 msgid "Check for MintCare updates now"
 msgstr "Jetzt nach MintCare-Aktualisierungen suchen"
 
-#: mintcare/gui.py:402
+#: mintcare/gui.py:413
 msgid "Export health report…"
 msgstr "Zustandsbericht exportieren…"
 
-#: mintcare/gui.py:405 mintcare/gui.py:805 mintcare/gui.py:857
+#: mintcare/gui.py:416 mintcare/gui.py:820 mintcare/gui.py:872
 msgid "Keyboard shortcuts"
 msgstr "Tastenkürzel"
 
-#: mintcare/gui.py:408
+#: mintcare/gui.py:419
 msgid "About MintCare"
 msgstr "Über MintCare"
 
-#: mintcare/gui.py:435 mintcare/gui.py:469 mintcare/gui.py:727
+#: mintcare/gui.py:446 mintcare/gui.py:480 mintcare/gui.py:741
 #, python-brace-format
 msgid "{0} mode"
 msgstr "Modus {0}"
 
-#: mintcare/gui.py:449
+#: mintcare/gui.py:460
 msgid "Go to page"
 msgstr "Zur Seite"
 
-#: mintcare/gui.py:459
+#: mintcare/gui.py:470
 #, python-brace-format
 msgid "{0} profile"
 msgstr "Profil {0}"
 
-#: mintcare/gui.py:466
+#: mintcare/gui.py:477
 msgid "Change the appearance"
 msgstr "Darstellung ändern"
 
-#: mintcare/gui.py:466
+#: mintcare/gui.py:477
 #, python-brace-format
 msgid "{0} theme"
 msgstr "Design {0}"
 
-#: mintcare/gui.py:492
+#: mintcare/gui.py:503
 #, python-brace-format
 msgid "Nothing matches “{0}”."
 msgstr "Nichts passt zu „{0}“."
 
-#: mintcare/gui.py:578
+#: mintcare/gui.py:589
 msgid "Disk"
 msgstr "Datenträger"
 
-#: mintcare/gui.py:578
+#: mintcare/gui.py:589
 msgid "Graphics"
 msgstr "Grafik"
 
-#: mintcare/gui.py:578 mintcare/report.py:55
+#: mintcare/gui.py:589 mintcare/report.py:55
 msgid "Processor"
 msgstr "Prozessor"
 
-#: mintcare/gui.py:579
+#: mintcare/gui.py:590
 msgid "Health"
 msgstr "Zustand"
 
-#: mintcare/gui.py:579 mintcare/gui_optimise.py:18
+#: mintcare/gui.py:590 mintcare/gui_optimise.py:18
 msgid "Performance"
 msgstr "Leistung"
 
-#: mintcare/gui.py:580
+#: mintcare/gui.py:591
 msgid "Details"
 msgstr "Details"
 
-#: mintcare/gui.py:580
+#: mintcare/gui.py:591
 msgid "Second graphics card"
 msgstr "Zweite Grafikkarte"
 
-#: mintcare/gui.py:593
+#: mintcare/gui.py:604
 msgid "Show on the dashboard:"
 msgstr "Im Dashboard anzeigen:"
 
-#: mintcare/gui.py:602
+#: mintcare/gui.py:613
 #, python-brace-format
 msgid "Move {0} earlier"
 msgstr "{0} nach vorne verschieben"
 
-#: mintcare/gui.py:603
+#: mintcare/gui.py:614
 #, python-brace-format
 msgid "Move {0} later"
 msgstr "{0} nach hinten verschieben"
 
-#: mintcare/gui.py:736
+#: mintcare/gui.py:750
 msgid "NAVIGATION"
 msgstr "NAVIGATION"
 
-#: mintcare/gui.py:765
+#: mintcare/gui.py:779
 msgid "SYSTEM HEALTH"
 msgstr "SYSTEMZUSTAND"
 
-#: mintcare/gui.py:769 mintcare/gui_dashboard.py:189
+#: mintcare/gui.py:783 mintcare/gui_dashboard.py:284
 msgid "scanning"
 msgstr "prüft"
 
-#: mintcare/gui.py:776
+#: mintcare/gui.py:790
 msgid "Live monitoring"
 msgstr "Live-Überwachung"
 
-#: mintcare/gui.py:778
+#: mintcare/gui.py:792
 msgid "intermediate mode"
 msgstr "Modus Fortgeschritten"
 
-#: mintcare/gui.py:788
+#: mintcare/gui.py:802
 #, python-brace-format
 msgid "MintCare v{0}  •  {1} checks  •  {2} tweaks  •  {3} cleaners"
 msgstr ""
 "MintCare v{0}  •  {1} Prüfungen  •  {2} Optimierungen  •  {3} Bereiniger"
 
-#: mintcare/gui.py:790 mintcare/gui.py:899
+#: mintcare/gui.py:804 mintcare/gui.py:914
 msgid "Ready"
 msgstr "Bereit"
 
-#: mintcare/gui.py:802
+#: mintcare/gui.py:817
 msgid "Go to the 1st … 9th page in the sidebar"
 msgstr "Zur 1. … 9. Seite der Seitenleiste"
 
-#: mintcare/gui.py:802
+#: mintcare/gui.py:817
 msgid "Search"
 msgstr "Suchen"
 
-#: mintcare/gui.py:803
+#: mintcare/gui.py:818
 msgid "Next page"
 msgstr "Nächste Seite"
 
-#: mintcare/gui.py:803
+#: mintcare/gui.py:818
 msgid "Previous page"
 msgstr "Vorherige Seite"
 
-#: mintcare/gui.py:804 mintcare/gui.py:1361
+#: mintcare/gui.py:819 mintcare/gui.py:1380
 msgid "Export health report"
 msgstr "Zustandsbericht exportieren"
 
-#: mintcare/gui.py:804
+#: mintcare/gui.py:819
 msgid "Refresh this page"
 msgstr "Diese Seite aktualisieren"
 
-#: mintcare/gui.py:858 mintcare/gui_security.py:299
+#: mintcare/gui.py:873 mintcare/gui_security.py:299
 msgid "Close"
 msgstr "Schließen"
 
-#: mintcare/gui.py:867
+#: mintcare/gui.py:882
 msgid ""
 "Tab / Shift+Tab — move between controls; Space or Enter — press a button or "
 "switch"
@@ -2159,42 +2159,42 @@ msgstr ""
 "Tab / Umschalt+Tab — zwischen Bedienelementen wechseln; Leertaste oder "
 "Eingabe — Schaltfläche oder Schalter betätigen"
 
-#: mintcare/gui.py:868
+#: mintcare/gui.py:883
 msgid "Disk space map — arrow keys move between folders, Enter opens one"
 msgstr ""
 "Speicherplatzkarte — Pfeiltasten wechseln zwischen Ordnern, Eingabe öffnet "
 "einen"
 
-#: mintcare/gui.py:899 mintcare/gui_troubleshoot.py:135
+#: mintcare/gui.py:914 mintcare/gui_troubleshoot.py:135
 msgid "Working…"
 msgstr "Wird ausgeführt…"
 
-#: mintcare/gui.py:915 mintcare/gui.py:935
+#: mintcare/gui.py:930 mintcare/gui.py:950
 #, python-brace-format
 msgid "Error: {0}"
 msgstr "Fehler: {0}"
 
-#: mintcare/gui.py:1001
+#: mintcare/gui.py:1017
 msgid "Requesting administrator access…"
 msgstr "Administratorzugriff wird angefordert…"
 
-#: mintcare/gui.py:1004
+#: mintcare/gui.py:1020
 #, python-brace-format
 msgid "Finished: {0}/{1} succeeded."
 msgstr "Fertig: {0}/{1} erfolgreich."
 
-#: mintcare/gui.py:1025
+#: mintcare/gui.py:1043
 msgid ""
 "A Timeshift snapshot was taken in the last 30 minutes; not taking another."
 msgstr ""
 "In den letzten 30 Minuten wurde ein Timeshift-Schnappschuss erstellt; es "
 "wird kein weiterer erstellt."
 
-#: mintcare/gui.py:1030
+#: mintcare/gui.py:1048
 msgid "Take a Timeshift snapshot first?"
 msgstr "Zuerst einen Timeshift-Schnappschuss erstellen?"
 
-#: mintcare/gui.py:1032
+#: mintcare/gui.py:1050
 #, python-brace-format
 msgid ""
 "You're about to apply {0}. A snapshot lets you roll the whole system back if "
@@ -2204,262 +2204,265 @@ msgstr ""
 "System zurücksetzen, falls etwas schiefgeht. Das dauert meist ein bis zwei "
 "Minuten."
 
-#: mintcare/gui.py:1033
+#: mintcare/gui.py:1051
 msgid "Remember my choice"
 msgstr "Auswahl merken"
 
-#: mintcare/gui.py:1037 mintcare/gui.py:1247 mintcare/gui.py:1262
-#: mintcare/gui.py:1364 mintcare/gui.py:1418 mintcare/gui_backup.py:124
+#: mintcare/gui.py:1055 mintcare/gui.py:1266 mintcare/gui.py:1281
+#: mintcare/gui.py:1383 mintcare/gui.py:1437 mintcare/gui_backup.py:124
 #: mintcare/gui_backup.py:405 mintcare/gui_backup.py:418
-#: mintcare/gui_processes.py:191 mintcare/gui_processes.py:227
-#: mintcare/gui_space.py:97 mintcare/gui_space.py:374 mintcare/gui_space.py:425
+#: mintcare/gui_log.py:148 mintcare/gui_processes.py:217
+#: mintcare/gui_processes.py:253 mintcare/gui_space.py:97
+#: mintcare/gui_space.py:374 mintcare/gui_space.py:425
 #: mintcare/gui_startup.py:85 mintcare/gui_startup.py:302
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: mintcare/gui.py:1037
+#: mintcare/gui.py:1055
 msgid "Continue without"
 msgstr "Ohne fortfahren"
 
-#: mintcare/gui.py:1038
+#: mintcare/gui.py:1056
 msgid "Snapshot first"
 msgstr "Erst Schnappschuss"
 
-#: mintcare/gui.py:1074
+#: mintcare/gui.py:1092
 #, python-brace-format
 msgid "…and {0} more"
 msgstr "…und {0} weitere"
 
-#: mintcare/gui.py:1075
+#: mintcare/gui.py:1093
 msgid "Folders from these programs in your home folder:"
 msgstr "Ordner dieser Programme im persönlichen Ordner:"
 
-#: mintcare/gui.py:1076
+#: mintcare/gui.py:1094
 msgid "Also move these folders to the Trash"
 msgstr "Diese Ordner auch in den Papierkorb verschieben"
 
-#: mintcare/gui.py:1088
+#: mintcare/gui.py:1106
 #, python-brace-format
 msgid "{0} step(s) failed — see Activity log"
 msgstr "{0} Schritt(e) fehlgeschlagen — siehe Aktivitätsprotokoll"
 
-#: mintcare/gui.py:1090
+#: mintcare/gui.py:1108
 #, python-brace-format
 msgid "{0} complete"
 msgstr "{0} abgeschlossen"
 
-#: mintcare/gui.py:1122
+#: mintcare/gui.py:1140
 msgid "Nothing to fix there right now"
 msgstr "Dort gibt es gerade nichts zu beheben"
 
-#: mintcare/gui.py:1135
+#: mintcare/gui.py:1153
 msgid "Applying…"
 msgstr "Wird angewendet…"
 
-#: mintcare/gui.py:1207 mintcare/gui_diagnose.py:272
+#: mintcare/gui.py:1225 mintcare/gui_diagnose.py:299
 #, python-brace-format
 msgid "Could not start {0}: {1}"
 msgstr "{0} konnte nicht gestartet werden: {1}"
 
-#: mintcare/gui.py:1213
+#: mintcare/gui.py:1231
 #, python-brace-format
 msgid "Could not open {0}: {1}"
 msgstr "{0} konnte nicht geöffnet werden: {1}"
 
-#: mintcare/gui.py:1250
+#: mintcare/gui.py:1269
 msgid "Restore selected"
 msgstr "Auswahl wiederherstellen"
 
-#: mintcare/gui.py:1262
+#: mintcare/gui.py:1281
 msgid "Choose"
 msgstr "Wählen"
 
-#: mintcare/gui.py:1278
+#: mintcare/gui.py:1297
 msgid "System tray icon needs the XApp library (gir1.2-xapp-1.0)."
 msgstr ""
 "Das Symbol im Benachrichtigungsfeld braucht die XApp-Bibliothek (gir1.2-"
 "xapp-1.0)."
 
-#: mintcare/gui.py:1279
+#: mintcare/gui.py:1298
 msgid "Tray icon not available on this desktop"
 msgstr ""
 "Symbol im Benachrichtigungsfeld auf dieser Arbeitsfläche nicht verfügbar"
 
-#: mintcare/gui.py:1287
+#: mintcare/gui.py:1306
 msgid "Open MintCare"
 msgstr "MintCare öffnen"
 
-#: mintcare/gui.py:1287 mintcare/gui_maintenance.py:83
+#: mintcare/gui.py:1306 mintcare/gui_maintenance.py:90
 msgid "Run check-up now"
 msgstr "Jetzt Zustandsprüfung starten"
 
-#: mintcare/gui.py:1288 mintcare/gui_dashboard.py:214
+#: mintcare/gui.py:1307 mintcare/gui_dashboard.py:89
+#: mintcare/gui_dashboard.py:187
 msgid "Quick clean"
 msgstr "Schnellbereinigung"
 
-#: mintcare/gui.py:1309
+#: mintcare/gui.py:1328
 msgid "MintCare — scanning…"
 msgstr "MintCare — prüft…"
 
-#: mintcare/gui.py:1313
+#: mintcare/gui.py:1332
 #, python-brace-format
 msgid "MintCare — health {0}/100"
 msgstr "MintCare — Zustand {0}/100"
 
-#: mintcare/gui.py:1314
+#: mintcare/gui.py:1333
 msgid ", all good"
 msgstr ", alles in Ordnung"
 
-#: mintcare/gui.py:1314
+#: mintcare/gui.py:1333
 #, python-brace-format
 msgid ", {0} issue(s) to look at"
 msgstr ", {0} Problem(e) zum Ansehen"
 
-#: mintcare/gui.py:1354
+#: mintcare/gui.py:1373
 msgid "MintCare will start in the tray when you log in"
 msgstr "MintCare startet bei der Anmeldung im Benachrichtigungsfeld"
 
-#: mintcare/gui.py:1357
+#: mintcare/gui.py:1376
 msgid "MintCare won't start at login"
 msgstr "MintCare startet nicht bei der Anmeldung"
 
-#: mintcare/gui.py:1358
+#: mintcare/gui.py:1377
 msgid "Start in tray at login: off"
 msgstr "Im Benachrichtigungsfeld starten: aus"
 
-#: mintcare/gui.py:1358
+#: mintcare/gui.py:1377
 msgid "Start in tray at login: on"
 msgstr "Im Benachrichtigungsfeld starten: an"
 
-#: mintcare/gui.py:1364 mintcare/gui_backup.py:405 mintcare/gui_startup.py:85
+#: mintcare/gui.py:1383 mintcare/gui_backup.py:405 mintcare/gui_log.py:148
+#: mintcare/gui_startup.py:85
 msgid "Export"
 msgstr "Exportieren"
 
-#: mintcare/gui.py:1371
+#: mintcare/gui.py:1390
 msgid "Format:"
 msgstr "Format:"
 
-#: mintcare/gui.py:1372 mintcare/gui_maintenance.py:72
+#: mintcare/gui.py:1391 mintcare/gui_maintenance.py:79
 msgid "PDF"
 msgstr "PDF"
 
-#: mintcare/gui.py:1373
+#: mintcare/gui.py:1392
 msgid "Web page (HTML)"
 msgstr "Webseite (HTML)"
 
-#: mintcare/gui.py:1383
+#: mintcare/gui.py:1402
 msgid ""
 "Leave out personal details (computer name, user name, drive serial numbers)"
 msgstr ""
 "Persönliche Angaben weglassen (Rechnername, Benutzername, Seriennummern der "
 "Laufwerke)"
 
-#: mintcare/gui.py:1404
+#: mintcare/gui.py:1423
 msgid "Could not build the report"
 msgstr "Bericht konnte nicht erstellt werden"
 
-#: mintcare/gui.py:1411
+#: mintcare/gui.py:1430
 msgid "Building health report…"
 msgstr "Zustandsbericht wird erstellt…"
 
-#: mintcare/gui.py:1415
+#: mintcare/gui.py:1434
 msgid "Save support bundle"
 msgstr "Support-Paket speichern"
 
-#: mintcare/gui.py:1418
+#: mintcare/gui.py:1437
 msgid "Save"
 msgstr "Speichern"
 
-#: mintcare/gui.py:1435 mintcare/gui.py:1436
+#: mintcare/gui.py:1454 mintcare/gui.py:1455
 #, python-brace-format
 msgid "Support bundle saved to {0}"
 msgstr "Support-Paket gespeichert unter {0}"
 
-#: mintcare/gui.py:1438
+#: mintcare/gui.py:1457
 msgid "Could not write the support bundle"
 msgstr "Support-Paket konnte nicht geschrieben werden"
 
-#: mintcare/gui.py:1439
+#: mintcare/gui.py:1458
 msgid "Building support bundle…"
 msgstr "Support-Paket wird erstellt…"
 
-#: mintcare/gui.py:1448
+#: mintcare/gui.py:1467
 msgid ""
 "WebKit is not available for PDF output; saved the report as HTML instead."
 msgstr ""
 "WebKit ist für PDF nicht verfügbar; der Bericht wurde stattdessen als HTML "
 "gespeichert."
 
-#: mintcare/gui.py:1466
+#: mintcare/gui.py:1485
 #, python-brace-format
 msgid "PDF export failed: {0}"
 msgstr "PDF-Export fehlgeschlagen: {0}"
 
-#: mintcare/gui.py:1467
+#: mintcare/gui.py:1486
 msgid "PDF export failed"
 msgstr "PDF-Export fehlgeschlagen"
 
-#: mintcare/gui.py:1488
+#: mintcare/gui.py:1507
 #, python-brace-format
 msgid "Exported health report ({0})"
 msgstr "Zustandsbericht exportiert ({0})"
 
-#: mintcare/gui.py:1489
+#: mintcare/gui.py:1508
 #, python-brace-format
 msgid "Health report saved: {0}"
 msgstr "Zustandsbericht gespeichert: {0}"
 
-#: mintcare/gui.py:1490 mintcare/maintenance.py:373
+#: mintcare/gui.py:1509 mintcare/maintenance.py:390
 #, python-brace-format
 msgid "Report saved: {0}"
 msgstr "Bericht gespeichert: {0}"
 
-#: mintcare/gui.py:1498
+#: mintcare/gui.py:1517
 msgid "Clean, optimise and repair Linux Mint."
 msgstr "Linux Mint bereinigen, optimieren und reparieren."
 
-#: mintcare/gui.py:1522 mintcare/gui.py:1528
+#: mintcare/gui.py:1541 mintcare/gui.py:1547
 #, python-brace-format
 msgid "MintCare {0} is available"
 msgstr "MintCare {0} ist verfügbar"
 
-#: mintcare/gui.py:1523
+#: mintcare/gui.py:1542
 #, python-brace-format
 msgid "You have {0}. "
 msgstr "Sie haben {0}. "
 
-#: mintcare/gui.py:1524
+#: mintcare/gui.py:1543
 msgid "Update installs the verified package from GitHub."
 msgstr "Die Aktualisierung installiert das geprüfte Paket von GitHub."
 
-#: mintcare/gui.py:1525
+#: mintcare/gui.py:1544
 msgid "You're running from source — update with 'git pull'."
 msgstr "Sie nutzen den Quellcode — aktualisieren Sie mit „git pull“."
 
-#: mintcare/gui.py:1529
+#: mintcare/gui.py:1548
 #, python-brace-format
 msgid "MintCare {0} is up to date"
 msgstr "MintCare {0} ist aktuell"
 
-#: mintcare/gui.py:1530 mintcare/gui.py:1554 mintcare/gui.py:1561
+#: mintcare/gui.py:1549 mintcare/gui.py:1573 mintcare/gui.py:1580
 msgid "Couldn't reach GitHub to check for updates"
 msgstr "GitHub war nicht erreichbar, um nach Aktualisierungen zu suchen"
 
-#: mintcare/gui.py:1539
+#: mintcare/gui.py:1558
 msgid "No newer MintCare version found"
 msgstr "Keine neuere MintCare-Version gefunden"
 
-#: mintcare/gui.py:1542
+#: mintcare/gui.py:1561
 msgid "Running from source: update with 'git pull' in the project folder"
 msgstr ""
 "Ausführung aus dem Quellcode: im Projektordner mit „git pull“ aktualisieren"
 
-#: mintcare/gui.py:1544
+#: mintcare/gui.py:1563
 #, python-brace-format
 msgid "Update MintCare to {0}?"
 msgstr "MintCare auf {0} aktualisieren?"
 
-#: mintcare/gui.py:1545
+#: mintcare/gui.py:1564
 #, python-brace-format
 msgid ""
 "Downloads <tt>{0}</tt> ({1}) from GitHub, checks its SHA-256 checksum, then "
@@ -2468,7 +2471,7 @@ msgstr ""
 "Lädt <tt>{0}</tt> ({1}) von GitHub, prüft die SHA-256-Prüfsumme und "
 "installiert es. Danach startet MintCare neu."
 
-#: mintcare/gui.py:1549
+#: mintcare/gui.py:1568
 #, python-brace-format
 msgid ""
 "\n"
@@ -2477,36 +2480,36 @@ msgstr ""
 "\n"
 "━━━ MintCare wird auf {0} aktualisiert ━━━"
 
-#: mintcare/gui.py:1556
+#: mintcare/gui.py:1575
 msgid "The latest MintCare release has changed. Check for updates again."
 msgstr ""
 "Die neueste MintCare-Version hat sich geändert. Suche erneut nach "
 "Aktualisierungen."
 
-#: mintcare/gui.py:1564
+#: mintcare/gui.py:1583
 #, python-brace-format
 msgid "Downloaded and verified {0} (sha256 {1}…)"
 msgstr "{0} heruntergeladen und geprüft (sha256 {1}…)"
 
-#: mintcare/gui.py:1569
+#: mintcare/gui.py:1588
 msgid "The update didn't install — see Activity log"
 msgstr "Die Aktualisierung wurde nicht installiert — siehe Aktivitätsprotokoll"
 
-#: mintcare/gui.py:1571
+#: mintcare/gui.py:1590
 #, python-brace-format
 msgid "Updated MintCare to {0}"
 msgstr "MintCare auf {0} aktualisiert"
 
-#: mintcare/gui.py:1572
+#: mintcare/gui.py:1591
 #, python-brace-format
 msgid "MintCare {0} is installed"
 msgstr "MintCare {0} ist installiert"
 
-#: mintcare/gui.py:1572
+#: mintcare/gui.py:1591
 msgid "Restart MintCare now to use it?"
 msgstr "MintCare jetzt neu starten, um sie zu nutzen?"
 
-#: mintcare/gui.py:1575
+#: mintcare/gui.py:1594
 msgid "Updating MintCare…"
 msgstr "MintCare wird aktualisiert…"
 
@@ -2595,7 +2598,7 @@ msgstr "Wie oft gesichert wird"
 msgid "Every Sunday"
 msgstr "Jeden Sonntag"
 
-#: mintcare/gui_backup.py:101 mintcare/gui_maintenance.py:44
+#: mintcare/gui_backup.py:101 mintcare/gui_maintenance.py:51
 msgid "Every day"
 msgstr "Täglich"
 
@@ -2946,33 +2949,53 @@ msgstr "Misst zuerst den Ballast und entfernt dann nur, was Sie auswählen."
 msgid "Rescan"
 msgstr "Erneut prüfen"
 
-#: mintcare/gui_clean.py:23
-msgid "Clean selected"
-msgstr "Auswahl bereinigen"
+#: mintcare/gui_clean.py:28
+msgid "1 Measure junk"
+msgstr "1 Ballast messen"
 
-#: mintcare/gui_clean.py:29
-msgid "RECLAIMABLE"
-msgstr "FREIZUGEBEN"
+#: mintcare/gui_clean.py:28
+msgid "2 Review & select"
+msgstr "2 Prüfen und auswählen"
 
-#: mintcare/gui_clean.py:35 mintcare/gui_dashboard.py:206
+#: mintcare/gui_clean.py:28
+msgid "3 Confirm & remove"
+msgstr "3 Bestätigen und entfernen"
+
+#: mintcare/gui_clean.py:53
+msgid "Admin needed"
+msgstr "Admin nötig"
+
+#: mintcare/gui_clean.py:54
+msgid "Optional"
+msgstr "Optional"
+
+#: mintcare/gui_clean.py:54
+msgid "Safe to remove"
+msgstr "Ohne Risiko entfernbar"
+
+#: mintcare/gui_clean.py:74
+msgid "SELECTED TO REMOVE"
+msgstr "ZUM ENTFERNEN AUSGEWÄHLT"
+
+#: mintcare/gui_clean.py:80 mintcare/gui_dashboard.py:301
 #: mintcare/gui_space.py:262
 msgid "Scanning…"
 msgstr "Prüft…"
 
-#: mintcare/gui_clean.py:60
-msgid "admin"
-msgstr "Admin"
+#: mintcare/gui_clean.py:85
+msgid "Review & remove"
+msgstr "Prüfen und entfernen"
 
-#: mintcare/gui_clean.py:94
+#: mintcare/gui_clean.py:121
 #, python-brace-format
 msgid "Junk has grown by {0} in the last {1:.0f} days."
 msgstr "Datenmüll ist in den letzten {1:.0f} Tagen um {0} gewachsen."
 
-#: mintcare/gui_clean.py:95
+#: mintcare/gui_clean.py:122
 msgid "Measuring junk…"
 msgstr "Ballast wird gemessen…"
 
-#: mintcare/gui_clean.py:103
+#: mintcare/gui_clean.py:130
 #, python-brace-format
 msgid ""
 "{0} of {1} items selected. Items shown as “—” can't be measured in advance "
@@ -2981,215 +3004,251 @@ msgstr ""
 "{0} von {1} Elementen ausgewählt. Mit „—“ markierte Elemente lassen sich "
 "nicht vorab messen und können mehr freigeben."
 
-#: mintcare/gui_clean.py:111
+#: mintcare/gui_clean.py:141
+msgid "Selected items:"
+msgstr "Ausgewählte Elemente:"
+
+#: mintcare/gui_clean.py:142
+msgid "An administrator password will be asked for."
+msgstr "Es wird nach dem Administratorpasswort gefragt."
+
+#: mintcare/gui_clean.py:143
+msgid "Removed files cannot be restored by MintCare."
+msgstr "MintCare kann entfernte Dateien nicht wiederherstellen."
+
+#: mintcare/gui_clean.py:144
+msgid "Remove the selected items?"
+msgstr "Die ausgewählten Elemente entfernen?"
+
+#: mintcare/gui_clean.py:148
 msgid "Empty the Trash?"
 msgstr "Papierkorb leeren?"
 
-#: mintcare/gui_clean.py:111
+#: mintcare/gui_clean.py:148
 msgid "Files in the Trash will be permanently deleted."
 msgstr "Dateien im Papierkorb werden endgültig gelöscht."
 
-#: mintcare/gui_clean.py:120
+#: mintcare/gui_clean.py:158
 msgid "Clean-up"
 msgstr "Bereinigung"
 
-#: mintcare/gui_clean.py:122
+#: mintcare/gui_clean.py:160
 #, python-brace-format
 msgid "Freed {0}"
 msgstr "{0} freigegeben"
 
-#: mintcare/gui_clean.py:123 mintcare/gui_space.py:828
+#: mintcare/gui_clean.py:161 mintcare/gui_space.py:828
 #, python-brace-format
 msgid "Freed {0} on /"
 msgstr "{0} auf / freigegeben"
 
-#: mintcare/gui_clean.py:126
+#: mintcare/gui_clean.py:164
 msgid "Cleaning…"
 msgstr "Wird bereinigt…"
 
-#: mintcare/gui_dashboard.py:36 mintcare/gui_software.py:30
+#: mintcare/gui_dashboard.py:80
+msgid "Scan your PC to see where things stand"
+msgstr "Scannen Sie Ihren PC, um den Stand zu sehen"
+
+#: mintcare/gui_dashboard.py:81
+msgid "A scan takes about a minute. Nothing is changed."
+msgstr "Ein Scan dauert etwa eine Minute. Es wird nichts verändert."
+
+#: mintcare/gui_dashboard.py:81 mintcare/gui_dashboard.py:163
+msgid "Scan your PC"
+msgstr "PC prüfen"
+
+#: mintcare/gui_dashboard.py:83
+#, python-brace-format
+msgid "Fix {0} issue"
+msgid_plural "Fix {0} issues"
+msgstr[0] "{0} Problem beheben"
+msgstr[1] "{0} Probleme beheben"
+
+#: mintcare/gui_dashboard.py:84
+msgid "Fix all issues"
+msgstr "Alle Probleme beheben"
+
+#: mintcare/gui_dashboard.py:84
+msgid "MintCare explains each change before it makes it."
+msgstr "MintCare erklärt jede Änderung, bevor sie vorgenommen wird."
+
+#: mintcare/gui_dashboard.py:86
+msgid "Back up your personal files"
+msgstr "Persönliche Dateien sichern"
+
+#: mintcare/gui_dashboard.py:88
+msgid "Nothing needs attention right now"
+msgstr "Im Moment ist nichts zu tun"
+
+#: mintcare/gui_dashboard.py:89
+msgid "Free up space by removing the junk you choose."
+msgstr "Speicher freigeben, indem Sie den Ballast entfernen, den Sie wählen."
+
+#: mintcare/gui_dashboard.py:113 mintcare/gui_software.py:30
 msgid "Update now"
 msgstr "Jetzt aktualisieren"
 
-#: mintcare/gui_dashboard.py:38
+#: mintcare/gui_dashboard.py:115
 msgid "What's new"
 msgstr "Neuerungen"
 
-#: mintcare/gui_dashboard.py:50
+#: mintcare/gui_dashboard.py:127
 msgid "Your personal files need a backup"
 msgstr "Deine persönlichen Dateien brauchen ein Backup"
 
-#: mintcare/gui_dashboard.py:65
+#: mintcare/gui_dashboard.py:142
 msgid "Start here"
 msgstr "Erste Schritte"
 
-#: mintcare/gui_dashboard.py:66
+#: mintcare/gui_dashboard.py:143
 msgid "Three steps to a healthy PC. You can do them in any order."
 msgstr ""
 "Drei Schritte für einen gesunden PC. Sie können sie in beliebiger "
 "Reihenfolge machen."
 
-#: mintcare/gui_dashboard.py:69
+#: mintcare/gui_dashboard.py:146
 msgid "Got it"
 msgstr "Verstanden"
 
-#: mintcare/gui_dashboard.py:70
-msgid "Free up space"
-msgstr "Speicher freigeben"
-
-#: mintcare/gui_dashboard.py:71
-msgid "Fix what it finds"
-msgstr "Gefundenes beheben"
-
-#: mintcare/gui_dashboard.py:72
-msgid "Scan your PC"
-msgstr "PC prüfen"
-
-#: mintcare/gui_dashboard.py:84
+#: mintcare/gui_dashboard.py:158
 #, python-brace-format
 msgid "● {0} ({1}) • {2} • Kernel {3}"
 msgstr "● {0} ({1}) • {2} • Kernel {3}"
 
-#: mintcare/gui_dashboard.py:87 mintcare/gui_diagnose.py:217
+#: mintcare/gui_dashboard.py:161 mintcare/gui_diagnose.py:244
 #: mintcare/gui_flatpak.py:21 mintcare/gui_hardware.py:24
-#: mintcare/gui_log.py:52 mintcare/gui_security.py:61
+#: mintcare/gui_log.py:88 mintcare/gui_security.py:61
 #: mintcare/gui_startup.py:23
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-#: mintcare/gui_dashboard.py:89
-msgid "Health scan"
-msgstr "Zustandsprüfung"
-
-#: mintcare/gui_dashboard.py:93
+#: mintcare/gui_dashboard.py:167
 msgid "SYSTEM UPTIME"
 msgstr "LAUFZEIT"
 
-#: mintcare/gui_dashboard.py:103
+#: mintcare/gui_dashboard.py:179
+msgid "Recommended next step"
+msgstr "Empfohlener nächster Schritt"
+
+#: mintcare/gui_dashboard.py:197
 msgid "This week"
 msgstr "Diese Woche"
 
-#: mintcare/gui_dashboard.py:117
+#: mintcare/gui_dashboard.py:211
 msgid "CPU load"
 msgstr "CPU-Last"
 
-#: mintcare/gui_dashboard.py:117
+#: mintcare/gui_dashboard.py:211
 msgid "Processor Activity"
 msgstr "Prozessoraktivität"
 
-#: mintcare/gui_dashboard.py:117 mintcare/hardware.py:597
+#: mintcare/gui_dashboard.py:211 mintcare/hardware.py:597
 #, python-brace-format
 msgid "{0} threads"
 msgstr "{0} Threads"
 
-#: mintcare/gui_dashboard.py:128
+#: mintcare/gui_dashboard.py:223
 msgid "RAM used"
 msgstr "RAM belegt"
 
-#: mintcare/gui_dashboard.py:128
+#: mintcare/gui_dashboard.py:223
 msgid "System Memory"
 msgstr "Arbeitsspeicher"
 
-#: mintcare/gui_dashboard.py:130
+#: mintcare/gui_dashboard.py:225
 msgid "SWAP USED"
 msgstr "SWAP BELEGT"
 
-#: mintcare/gui_dashboard.py:130
+#: mintcare/gui_dashboard.py:225
 msgid "USED"
 msgstr "BELEGT"
 
-#: mintcare/gui_dashboard.py:133
+#: mintcare/gui_dashboard.py:228
 msgid "Root Disk"
 msgstr "Wurzellaufwerk"
 
-#: mintcare/gui_dashboard.py:133
+#: mintcare/gui_dashboard.py:228
 msgid "Storage full"
 msgstr "Belegt"
 
-#: mintcare/gui_dashboard.py:135
+#: mintcare/gui_dashboard.py:230
 msgid "AVAILABLE"
 msgstr "VERFÜGBAR"
 
-#: mintcare/gui_dashboard.py:135
+#: mintcare/gui_dashboard.py:230
 msgid "OCCUPIED"
 msgstr "BELEGT"
 
-#: mintcare/gui_dashboard.py:144 mintcare/gui_dashboard.py:164
-#: mintcare/gui_dashboard.py:169
+#: mintcare/gui_dashboard.py:239 mintcare/gui_dashboard.py:259
+#: mintcare/gui_dashboard.py:264
 msgid "GPU load"
 msgstr "GPU-Auslastung"
 
-#: mintcare/gui_dashboard.py:144 mintcare/gui_dashboard.py:164
-#: mintcare/gui_dashboard.py:169
+#: mintcare/gui_dashboard.py:239 mintcare/gui_dashboard.py:259
+#: mintcare/gui_dashboard.py:264
 msgid "Graphics Activity"
 msgstr "Grafikaktivität"
 
-#: mintcare/gui_dashboard.py:145 mintcare/gui_dashboard.py:165
-#: mintcare/gui_dashboard.py:170
+#: mintcare/gui_dashboard.py:240 mintcare/gui_dashboard.py:260
+#: mintcare/gui_dashboard.py:265
 msgid "TEMPERATURE"
 msgstr "TEMPERATUR"
 
-#: mintcare/gui_dashboard.py:145
+#: mintcare/gui_dashboard.py:240
 msgid "VRAM USED"
 msgstr "VRAM BELEGT"
 
-#: mintcare/gui_dashboard.py:154
+#: mintcare/gui_dashboard.py:249
 msgid "Temperature"
 msgstr "Temperatur"
 
-#: mintcare/gui_dashboard.py:177
+#: mintcare/gui_dashboard.py:272
 msgid "Live Performance"
 msgstr "Live-Leistung"
 
-#: mintcare/gui_dashboard.py:188
+#: mintcare/gui_dashboard.py:283
 msgid "Health Score"
 msgstr "Zustandswert"
 
-#: mintcare/gui_dashboard.py:192
+#: mintcare/gui_dashboard.py:287
 msgid "of 100"
 msgstr "von 100"
 
-#: mintcare/gui_dashboard.py:196
+#: mintcare/gui_dashboard.py:291
 msgid "0 problems"
 msgstr "0 Probleme"
 
-#: mintcare/gui_dashboard.py:196
+#: mintcare/gui_dashboard.py:291
 msgid "0 warnings"
 msgstr "0 Warnungen"
 
-#: mintcare/gui_dashboard.py:197
+#: mintcare/gui_dashboard.py:292
 msgid "0 tips"
 msgstr "0 Tipps"
 
-#: mintcare/gui_dashboard.py:201
+#: mintcare/gui_dashboard.py:296
 msgid "Score"
 msgstr "Wert"
 
-#: mintcare/gui_dashboard.py:210
-msgid "Fix all issues"
-msgstr "Alle Probleme beheben"
-
-#: mintcare/gui_dashboard.py:213
-msgid "Recommended tweaks"
-msgstr "Empfohlene Optimierungen"
-
-#: mintcare/gui_dashboard.py:221
+#: mintcare/gui_dashboard.py:309
 msgid "Network Throughput"
 msgstr "Netzwerkdurchsatz"
 
-#: mintcare/gui_dashboard.py:225
+#: mintcare/gui_dashboard.py:313 mintcare/gui_processes.py:51
 msgid "Down"
 msgstr "Empfang"
 
-#: mintcare/gui_dashboard.py:225 mintcare/gui_space.py:61
+#: mintcare/gui_dashboard.py:313 mintcare/gui_processes.py:51
+#: mintcare/gui_space.py:61
 msgid "Up"
 msgstr "Senden"
 
-#: mintcare/gui_dashboard.py:232
+#: mintcare/gui_dashboard.py:320
 msgid "System Details"
 msgstr "Systemdetails"
 
-#: mintcare/gui_dashboard.py:248
+#: mintcare/gui_dashboard.py:336
 msgid ""
 "MintCare only writes its own drop-in files (named <tt>*mintcare*</tt>) and "
 "records what it changed in <tt>/var/lib/mintcare</tt>, so every optimisation "
@@ -3199,119 +3258,119 @@ msgstr ""
 "protokolliert seine Änderungen in <tt>/var/lib/mintcare</tt>, sodass jede "
 "Optimierung auf der Seite Optimieren wieder abgeschaltet werden kann."
 
-#: mintcare/gui_dashboard.py:290 mintcare/report.py:53 mintcare/tweaks.py:641
+#: mintcare/gui_dashboard.py:378 mintcare/report.py:53 mintcare/tweaks.py:641
 #: mintcare/tweaks.py:647
 msgid "Desktop"
 msgstr "Arbeitsfläche"
 
-#: mintcare/gui_dashboard.py:290
+#: mintcare/gui_dashboard.py:378
 msgid "unknown"
 msgstr "unbekannt"
 
-#: mintcare/gui_dashboard.py:293 mintcare/gui_startup.py:176
+#: mintcare/gui_dashboard.py:381 mintcare/gui_startup.py:176
 #: mintcare/startup_list.py:19
 msgid "disabled"
 msgstr "deaktiviert"
 
-#: mintcare/gui_dashboard.py:293
+#: mintcare/gui_dashboard.py:381
 msgid "enabled"
 msgstr "aktiviert"
 
-#: mintcare/gui_dashboard.py:294
+#: mintcare/gui_dashboard.py:382
 msgid "Tweaks active"
 msgstr "Aktive Optimierungen"
 
-#: mintcare/gui_dashboard.py:315
+#: mintcare/gui_dashboard.py:403
 msgid "no swap"
 msgstr "kein Swap"
 
-#: mintcare/gui_dashboard.py:335
+#: mintcare/gui_dashboard.py:423
 #, python-brace-format
 msgid "{0} cleaning step(s)"
 msgstr "{0} Bereinigungsschritt(e)"
 
-#: mintcare/gui_dashboard.py:335
+#: mintcare/gui_dashboard.py:423
 #, python-brace-format
 msgid "{0} repair(s)"
 msgstr "{0} Reparatur(en)"
 
-#: mintcare/gui_dashboard.py:336
+#: mintcare/gui_dashboard.py:424
 #, python-brace-format
 msgid "{0} scheduled check-up(s)"
 msgstr "{0} geplante Prüfung(en)"
 
-#: mintcare/gui_dashboard.py:339
+#: mintcare/gui_dashboard.py:427
 #, python-brace-format
 msgid " Health score {0}, was {1}."
 msgstr " Gesundheitswert {0}, vorher {1}."
 
-#: mintcare/gui_dashboard.py:341
+#: mintcare/gui_dashboard.py:429
 msgid "Month: "
 msgstr "Monat: "
 
-#: mintcare/gui_dashboard.py:341
+#: mintcare/gui_dashboard.py:429
 msgid "Week: "
 msgstr "Woche: "
 
-#: mintcare/gui_dashboard.py:354 mintcare/report.py:156
+#: mintcare/gui_dashboard.py:442 mintcare/report.py:156
 msgid "healthy"
 msgstr "gesund"
 
-#: mintcare/gui_dashboard.py:355
+#: mintcare/gui_dashboard.py:443
 msgid "at risk"
 msgstr "gefährdet"
 
-#: mintcare/gui_dashboard.py:355
+#: mintcare/gui_dashboard.py:443
 msgid "needs care"
 msgstr "braucht Pflege"
 
-#: mintcare/gui_dashboard.py:358
+#: mintcare/gui_dashboard.py:446
 #, python-brace-format
 msgid "Health score: {0} of 100, {1}"
 msgstr "Zustandswert: {0} von 100, {1}"
 
-#: mintcare/gui_dashboard.py:364
+#: mintcare/gui_dashboard.py:452
 #, python-brace-format
 msgid "{0} problem"
 msgid_plural "{0} problems"
 msgstr[0] "{0} Problem"
 msgstr[1] "{0} Probleme"
 
-#: mintcare/gui_dashboard.py:365
+#: mintcare/gui_dashboard.py:453
 #, python-brace-format
 msgid "{0} warning"
 msgid_plural "{0} warnings"
 msgstr[0] "{0} Warnung"
 msgstr[1] "{0} Warnungen"
 
-#: mintcare/gui_dashboard.py:366
+#: mintcare/gui_dashboard.py:454
 #, python-brace-format
 msgid "{0} tip"
 msgid_plural "{0} tips"
 msgstr[0] "{0} Tipp"
 msgstr[1] "{0} Tipps"
 
-#: mintcare/gui_dashboard.py:370
+#: mintcare/gui_dashboard.py:460
 #, python-brace-format
 msgid "{0} checks run. "
 msgstr "{0} Prüfungen ausgeführt. "
 
-#: mintcare/gui_dashboard.py:371
+#: mintcare/gui_dashboard.py:461
 #, python-brace-format
 msgid "{0} issue(s) can be fixed automatically."
 msgstr "{0} Problem(e) können automatisch behoben werden."
 
-#: mintcare/gui_dashboard.py:372
+#: mintcare/gui_dashboard.py:462
 msgid "Nothing needs fixing — tips have their own buttons on Diagnose & Fix."
 msgstr ""
 "Nichts zu beheben — Tipps haben eigene Schaltflächen unter Diagnose & "
 "Reparatur."
 
-#: mintcare/gui_dashboard.py:387
+#: mintcare/gui_dashboard.py:477
 msgid "The health trend appears after a few scans."
 msgstr "Der Zustandsverlauf erscheint nach einigen Prüfungen."
 
-#: mintcare/gui_dashboard.py:394
+#: mintcare/gui_dashboard.py:484
 #, python-brace-format
 msgid "Health over time: {0} {1} since {2} ({3} scans)"
 msgstr "Zustand im Verlauf: {0} {1} seit {2} ({3} Prüfungen)"
@@ -3341,118 +3400,134 @@ msgstr "Prüfung abgeschlossen: {0} Problem(e)"
 msgid "Scanning system…"
 msgstr "System wird geprüft…"
 
-#: mintcare/gui_diagnose.py:64
-#, python-brace-format
-msgid "{0}/{1} passing"
-msgstr "{0}/{1} bestanden"
+#: mintcare/gui_diagnose.py:70
+msgid "Needs fixing now"
+msgstr "Muss jetzt behoben werden"
 
-#: mintcare/gui_diagnose.py:73
+#: mintcare/gui_diagnose.py:70
+msgid "Passed"
+msgstr "Bestanden"
+
+#: mintcare/gui_diagnose.py:70
+msgid "Worth checking"
+msgstr "Lohnt einen Blick"
+
+#: mintcare/gui_diagnose.py:80 mintcare/gui_diagnose.py:86
+#, python-brace-format
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: mintcare/gui_diagnose.py:92
 msgid "Hide hidden tips"
 msgstr "Ausgeblendete Tipps verbergen"
 
-#: mintcare/gui_diagnose.py:74
+#: mintcare/gui_diagnose.py:93
 #, python-brace-format
 msgid "Show {0} hidden tip"
 msgid_plural "Show {0} hidden tips"
 msgstr[0] "{0} ausgeblendeter Tipp anzeigen"
 msgstr[1] "{0} ausgeblendete Tipps anzeigen"
 
-#: mintcare/gui_diagnose.py:119
+#: mintcare/gui_diagnose.py:141
 msgid "Dismiss"
 msgstr "Ausblenden"
 
-#: mintcare/gui_diagnose.py:119
+#: mintcare/gui_diagnose.py:141
 msgid "Restore"
 msgstr "Wieder anzeigen"
 
-#: mintcare/gui_diagnose.py:121
+#: mintcare/gui_diagnose.py:143
 msgid "Show this warning again"
 msgstr "Diese Warnung wieder anzeigen"
 
-#: mintcare/gui_diagnose.py:122
+#: mintcare/gui_diagnose.py:144
 msgid "Hide this warning until it says something different"
 msgstr "Diese Warnung ausblenden, bis sie etwas anderes meldet"
 
-#: mintcare/gui_diagnose.py:127
+#: mintcare/gui_diagnose.py:149
 msgid "Hide this tip"
 msgstr "Diesen Tipp ausblenden"
 
-#: mintcare/gui_diagnose.py:127
+#: mintcare/gui_diagnose.py:149
 msgid "Show again"
 msgstr "Wieder anzeigen"
 
-#: mintcare/gui_diagnose.py:133
+#: mintcare/gui_diagnose.py:155
 msgid "Dismissed"
 msgstr "Ausgeblendet"
 
-#: mintcare/gui_diagnose.py:140
+#: mintcare/gui_diagnose.py:161 mintcare/gui_log.py:132
+msgid "Admin"
+msgstr "Admin"
+
+#: mintcare/gui_diagnose.py:167
 msgid "Click to see what MintCare checked, and the command behind it"
 msgstr ""
 "Klicken, um zu sehen, was MintCare geprüft hat und welcher Befehl "
 "dahintersteht"
 
-#: mintcare/gui_diagnose.py:186 mintcare/gui_diagnose.py:187
+#: mintcare/gui_diagnose.py:213 mintcare/gui_diagnose.py:214
 msgid "Running…"
 msgstr "Wird ausgeführt…"
 
-#: mintcare/gui_diagnose.py:191
+#: mintcare/gui_diagnose.py:218
 msgid "(could not run the command)"
 msgstr "(Befehl konnte nicht ausgeführt werden)"
 
-#: mintcare/gui_diagnose.py:218
+#: mintcare/gui_diagnose.py:245
 msgid "Open in terminal"
 msgstr "Im Terminal öffnen"
 
-#: mintcare/gui_diagnose.py:220
+#: mintcare/gui_diagnose.py:247
 msgid "Copy"
 msgstr "Kopieren"
 
-#: mintcare/gui_diagnose.py:233
+#: mintcare/gui_diagnose.py:260
 msgid "Command copied to the clipboard"
 msgstr "Befehl in die Zwischenablage kopiert"
 
-#: mintcare/gui_diagnose.py:245
+#: mintcare/gui_diagnose.py:272
 msgid "No terminal app found"
 msgstr "Kein Terminal gefunden"
 
-#: mintcare/gui_diagnose.py:268
+#: mintcare/gui_diagnose.py:295
 #, python-brace-format
 msgid "Opening {0} for: {1}"
 msgstr "{0} wird geöffnet für: {1}"
 
-#: mintcare/gui_diagnose.py:278
+#: mintcare/gui_diagnose.py:305
 msgid "system repairs"
 msgstr "Systemreparaturen"
 
-#: mintcare/gui_diagnose.py:288
+#: mintcare/gui_diagnose.py:315
 msgid "Fixing…"
 msgstr "Wird behoben…"
 
-#: mintcare/gui_diagnose.py:294
+#: mintcare/gui_diagnose.py:321
 #, python-brace-format
 msgid "Before and after: {0} fixed, {1} still open, {2} new"
 msgstr "Vorher und nachher: {0} behoben, {1} noch offen, {2} neu"
 
-#: mintcare/gui_diagnose.py:297
+#: mintcare/gui_diagnose.py:324
 #, python-brace-format
 msgid "  Fixed: {0}"
 msgstr "  Behoben: {0}"
 
-#: mintcare/gui_diagnose.py:299
+#: mintcare/gui_diagnose.py:326
 #, python-brace-format
 msgid "  Still open: {0}"
 msgstr "  Noch offen: {0}"
 
-#: mintcare/gui_diagnose.py:301
+#: mintcare/gui_diagnose.py:328
 #, python-brace-format
 msgid "  New: {0}"
 msgstr "  Neu: {0}"
 
-#: mintcare/gui_diagnose.py:312
+#: mintcare/gui_diagnose.py:339
 msgid "Nothing to fix automatically"
 msgstr "Nichts automatisch zu beheben"
 
-#: mintcare/gui_diagnose.py:316
+#: mintcare/gui_diagnose.py:343
 #, python-brace-format
 msgid "Apply {0} fix(es)?"
 msgstr "{0} Korrektur(en) anwenden?"
@@ -3931,48 +4006,121 @@ msgstr "SMART-Selbsttest"
 msgid "Starting SMART self-tests…"
 msgstr "SMART-Selbsttests werden gestartet…"
 
-#: mintcare/gui_log.py:15
-msgid "Full output of every command MintCare runs."
-msgstr "Vollständige Ausgabe aller Befehle, die MintCare ausführt."
+#: mintcare/gui_log.py:25
+msgid "What MintCare changed, with the full output of every command."
+msgstr ""
+"Was MintCare geändert hat, mit der vollständigen Ausgabe jedes Befehls."
 
-#: mintcare/gui_log.py:21
+#: mintcare/gui_log.py:26
+msgid "Export report"
+msgstr "Bericht exportieren"
+
+#: mintcare/gui_log.py:31
+msgid "Summary"
+msgstr "Zusammenfassung"
+
+#: mintcare/gui_log.py:32
+msgid "Raw output"
+msgstr "Rohausgabe"
+
+#: mintcare/gui_log.py:33
+msgid "System journal"
+msgstr "Systemjournal"
+
+#: mintcare/gui_log.py:42
+msgid "Admin actions"
+msgstr "Admin-Aktionen"
+
+#: mintcare/gui_log.py:42
+msgid "All"
+msgstr "Alle"
+
+#: mintcare/gui_log.py:42
+msgid "Changes"
+msgstr "Änderungen"
+
+#: mintcare/gui_log.py:43 mintcare/gui_log.py:78
+msgid "Errors"
+msgstr "Fehler"
+
+#: mintcare/gui_log.py:64
 #, python-brace-format
 msgid "MintCare {0}\n"
 msgstr "MintCare {0}\n"
 
-#: mintcare/gui_log.py:29
-msgid "System journal"
-msgstr "Systemjournal"
-
-#: mintcare/gui_log.py:38
+#: mintcare/gui_log.py:74
 msgid "Last 24 hours"
 msgstr "Letzte 24 Stunden"
 
-#: mintcare/gui_log.py:38
+#: mintcare/gui_log.py:74
 msgid "Last 7 days"
 msgstr "Letzte 7 Tage"
 
-#: mintcare/gui_log.py:38
+#: mintcare/gui_log.py:74
 msgid "This boot"
 msgstr "Dieser Start"
 
-#: mintcare/gui_log.py:42
-msgid "Errors"
-msgstr "Fehler"
-
-#: mintcare/gui_log.py:42
+#: mintcare/gui_log.py:78
 msgid "Everything"
 msgstr "Alles"
 
-#: mintcare/gui_log.py:42
+#: mintcare/gui_log.py:78
 msgid "Warnings and errors"
 msgstr "Warnungen und Fehler"
 
-#: mintcare/gui_log.py:45
+#: mintcare/gui_log.py:81
 msgid "Filter by program or text…"
 msgstr "Nach Programm oder Text filtern…"
 
-#: mintcare/gui_log.py:72
+#: mintcare/gui_log.py:110
+#, python-brace-format
+msgid "{0} entry"
+msgid_plural "{0} entries"
+msgstr[0] "{0} Eintrag"
+msgstr[1] "{0} Einträge"
+
+#: mintcare/gui_log.py:113
+msgid "Nothing matches this filter yet."
+msgstr "Für diesen Filter gibt es noch nichts."
+
+#: mintcare/gui_log.py:134 mintcare/gui_maintenance.py:250
+msgid "failed"
+msgstr "fehlgeschlagen"
+
+#: mintcare/gui_log.py:138
+msgid "No extra details were recorded for this step."
+msgstr "Für diesen Schritt wurden keine weiteren Details gespeichert."
+
+#: mintcare/gui_log.py:145
+msgid "Export activity report"
+msgstr "Aktivitätsbericht exportieren"
+
+#: mintcare/gui_log.py:152 mintcare/gui_startup.py:89
+msgid "Leave out personal details (user name, paths in your home folder)"
+msgstr ""
+"Persönliche Angaben weglassen (Benutzername, Pfade im persönlichen Ordner)"
+
+#: mintcare/gui_log.py:168
+#, python-brace-format
+msgid "Could not save the activity report: {0}"
+msgstr "Der Aktivitätsbericht konnte nicht gespeichert werden: {0}"
+
+#: mintcare/gui_log.py:169 mintcare/gui_startup.py:116
+#, python-brace-format
+msgid "Could not save {0}"
+msgstr "{0} konnte nicht gespeichert werden"
+
+#: mintcare/gui_log.py:171
+#, python-brace-format
+msgid "Exported activity report ({0})"
+msgstr "Aktivitätsbericht exportiert ({0})"
+
+#: mintcare/gui_log.py:172
+#, python-brace-format
+msgid "Activity report saved: {0}"
+msgstr "Aktivitätsbericht gespeichert: {0}"
+
+#: mintcare/gui_log.py:181
 msgid ""
 "Couldn't read the system journal. Your account may need to be in the adm "
 "group."
@@ -3980,11 +4128,11 @@ msgstr ""
 "Das Systemjournal konnte nicht gelesen werden. Ihr Benutzerkonto muss "
 "möglicherweise in der Gruppe adm sein."
 
-#: mintcare/gui_log.py:74
+#: mintcare/gui_log.py:183
 msgid "Nothing matches these filters."
 msgstr "Nichts entspricht diesen Filtern."
 
-#: mintcare/gui_maintenance.py:22
+#: mintcare/gui_maintenance.py:29
 msgid ""
 "Automatic check-ups, safety snapshots, one-click undo and a record of every "
 "change MintCare makes."
@@ -3992,11 +4140,11 @@ msgstr ""
 "Automatische Zustandsprüfungen, Sicherheits-Schnappschüsse, Rückgängig mit "
 "einem Klick und ein Protokoll aller Änderungen von MintCare."
 
-#: mintcare/gui_maintenance.py:32 mintcare/gui_maintenance.py:33
+#: mintcare/gui_maintenance.py:39 mintcare/gui_maintenance.py:40
 msgid "Scheduled check-up"
 msgstr "Geplante Zustandsprüfung"
 
-#: mintcare/gui_maintenance.py:37
+#: mintcare/gui_maintenance.py:44
 msgid ""
 "Runs every check in the background and tells you only when something needs "
 "attention. Uses a systemd user timer — no password needed."
@@ -4004,71 +4152,71 @@ msgstr ""
 "Führt alle Prüfungen im Hintergrund aus und meldet sich nur, wenn etwas "
 "Aufmerksamkeit braucht. Nutzt einen systemd-Benutzer-Timer — ohne Passwort."
 
-#: mintcare/gui_maintenance.py:41
+#: mintcare/gui_maintenance.py:48
 msgid "How often"
 msgstr "Wie oft"
 
-#: mintcare/gui_maintenance.py:43
+#: mintcare/gui_maintenance.py:50
 msgid "How often to check up"
 msgstr "Wie oft geprüft wird"
 
-#: mintcare/gui_maintenance.py:44
+#: mintcare/gui_maintenance.py:51
 msgid "1st of each month"
 msgstr "Am 1. jedes Monats"
 
-#: mintcare/gui_maintenance.py:44
+#: mintcare/gui_maintenance.py:51
 msgid "Every Monday"
 msgstr "Jeden Montag"
 
-#: mintcare/gui_maintenance.py:48
+#: mintcare/gui_maintenance.py:55
 msgid "Notify me"
 msgstr "Benachrichtigen"
 
-#: mintcare/gui_maintenance.py:50
+#: mintcare/gui_maintenance.py:57
 msgid "When to notify you"
 msgstr "Wann Sie benachrichtigt werden"
 
-#: mintcare/gui_maintenance.py:51
+#: mintcare/gui_maintenance.py:58
 msgid "Only when something needs attention"
 msgstr "Nur wenn etwas Aufmerksamkeit braucht"
 
-#: mintcare/gui_maintenance.py:52
+#: mintcare/gui_maintenance.py:59
 msgid "After every check-up"
 msgstr "Nach jeder Zustandsprüfung"
 
-#: mintcare/gui_maintenance.py:55
+#: mintcare/gui_maintenance.py:62
 msgid "Also clean"
 msgstr "Auch bereinigen"
 
-#: mintcare/gui_maintenance.py:58
+#: mintcare/gui_maintenance.py:65
 msgid "Stale application cache (30+ days)"
 msgstr "Veralteter Anwendungs-Cache (über 30 Tage)"
 
-#: mintcare/gui_maintenance.py:59
+#: mintcare/gui_maintenance.py:66
 msgid "Browser caches (skipped while a browser is open)"
 msgstr "Browser-Caches (übersprungen, solange ein Browser offen ist)"
 
-#: mintcare/gui_maintenance.py:67
+#: mintcare/gui_maintenance.py:74
 msgid "Save a health report after each check-up"
 msgstr "Nach jeder Zustandsprüfung einen Zustandsbericht speichern"
 
-#: mintcare/gui_maintenance.py:71
+#: mintcare/gui_maintenance.py:78
 msgid "Report format"
 msgstr "Berichtsformat"
 
-#: mintcare/gui_maintenance.py:73
+#: mintcare/gui_maintenance.py:80
 msgid "HTML"
 msgstr "HTML"
 
-#: mintcare/gui_maintenance.py:76
+#: mintcare/gui_maintenance.py:83
 msgid "Open reports folder"
 msgstr "Berichtsordner öffnen"
 
-#: mintcare/gui_maintenance.py:91
+#: mintcare/gui_maintenance.py:98
 msgid "Safety snapshots"
 msgstr "Sicherheits-Schnappschüsse"
 
-#: mintcare/gui_maintenance.py:93
+#: mintcare/gui_maintenance.py:100
 msgid ""
 "Before fixes, optimisations, boot-service changes and Undo, MintCare can "
 "take a Timeshift snapshot so the whole system can be rolled back."
@@ -4077,35 +4225,35 @@ msgstr ""
 "kann MintCare einen Timeshift-Schnappschuss erstellen, damit sich das ganze "
 "System zurücksetzen lässt."
 
-#: mintcare/gui_maintenance.py:97
+#: mintcare/gui_maintenance.py:104
 msgid "Before big changes"
 msgstr "Vor großen Änderungen"
 
-#: mintcare/gui_maintenance.py:99
+#: mintcare/gui_maintenance.py:106
 msgid "Snapshot before repairs"
 msgstr "Snapshot vor Reparaturen"
 
-#: mintcare/gui_maintenance.py:100
+#: mintcare/gui_maintenance.py:107
 msgid "Always take a snapshot"
 msgstr "Immer einen Schnappschuss erstellen"
 
-#: mintcare/gui_maintenance.py:100
+#: mintcare/gui_maintenance.py:107
 msgid "Ask me"
 msgstr "Nachfragen"
 
-#: mintcare/gui_maintenance.py:100
+#: mintcare/gui_maintenance.py:107
 msgid "Never"
 msgstr "Nie"
 
-#: mintcare/gui_maintenance.py:108
+#: mintcare/gui_maintenance.py:115
 msgid "Take snapshot now"
 msgstr "Jetzt Schnappschuss erstellen"
 
-#: mintcare/gui_maintenance.py:116 mintcare/gui_maintenance.py:117
+#: mintcare/gui_maintenance.py:123 mintcare/gui_maintenance.py:124
 msgid "Threshold alerts"
 msgstr "Schwellenwert-Warnungen"
 
-#: mintcare/gui_maintenance.py:122
+#: mintcare/gui_maintenance.py:129
 #, no-python-format, python-brace-format
 msgid ""
 "Checks every 15 minutes, even when MintCare is closed. Tells you once when a "
@@ -4117,191 +4265,187 @@ msgstr ""
 "darunter ist und nicht lädt, oder ein Prozessor oder ein Laufwerk zu heiß "
 "wird."
 
-#: mintcare/gui_maintenance.py:132 mintcare/gui_startup.py:299
+#: mintcare/gui_maintenance.py:139 mintcare/gui_startup.py:299
 msgid "Undo MintCare changes"
 msgstr "MintCare-Änderungen rückgängig machen"
 
-#: mintcare/gui_maintenance.py:136 mintcare/gui_packages.py:179
+#: mintcare/gui_maintenance.py:143 mintcare/gui_packages.py:179
 msgid "Undo…"
 msgstr "Rückgängig…"
 
-#: mintcare/gui_maintenance.py:144
+#: mintcare/gui_maintenance.py:151
 msgid "HISTORY"
 msgstr "VERLAUF"
 
-#: mintcare/gui_maintenance.py:146
+#: mintcare/gui_maintenance.py:153
 msgid "Clear history"
 msgstr "Verlauf löschen"
 
-#: mintcare/gui_maintenance.py:187
+#: mintcare/gui_maintenance.py:194
 #, python-brace-format
 msgid "<b>On.</b> Next check-up: {0}"
 msgstr "<b>An.</b> Nächste Zustandsprüfung: {0}"
 
-#: mintcare/gui_maintenance.py:188
+#: mintcare/gui_maintenance.py:195
 msgid "Off. Turn it on to get a notification when your system needs attention."
 msgstr ""
 "Aus. Schalten Sie sie ein, um benachrichtigt zu werden, wenn Ihr System "
 "Aufmerksamkeit braucht."
 
-#: mintcare/gui_maintenance.py:192
+#: mintcare/gui_maintenance.py:199
 #, python-brace-format
 msgid "Last check-up {0}: "
 msgstr "Letzte Zustandsprüfung {0}: "
 
-#: mintcare/gui_maintenance.py:193
+#: mintcare/gui_maintenance.py:200
 #, python-brace-format
 msgid "{0} issue(s) — "
 msgstr "{0} Problem(e) — "
 
-#: mintcare/gui_maintenance.py:194
+#: mintcare/gui_maintenance.py:201
 msgid "no issues"
 msgstr "keine Probleme"
 
-#: mintcare/gui_maintenance.py:195
+#: mintcare/gui_maintenance.py:202
 #, python-brace-format
 msgid "; freed {0}"
 msgstr "; {0} freigegeben"
 
-#: mintcare/gui_maintenance.py:197
+#: mintcare/gui_maintenance.py:204
 msgid "No check-up has run yet."
 msgstr "Es wurde noch keine Zustandsprüfung ausgeführt."
 
-#: mintcare/gui_maintenance.py:198
+#: mintcare/gui_maintenance.py:205
 msgid " Snapshots will be skipped."
 msgstr " Schnappschüsse werden übersprungen."
 
-#: mintcare/gui_maintenance.py:198
+#: mintcare/gui_maintenance.py:205
 msgid "Timeshift is ready."
 msgstr "Timeshift ist bereit."
 
-#: mintcare/gui_maintenance.py:204
+#: mintcare/gui_maintenance.py:211
 #, python-brace-format
 msgid "{0} optimisation"
 msgid_plural "{0} optimisations"
 msgstr[0] "{0} Optimierung"
 msgstr[1] "{0} Optimierungen"
 
-#: mintcare/gui_maintenance.py:205
+#: mintcare/gui_maintenance.py:212
 #, python-brace-format
 msgid "{0} boot service"
 msgid_plural "{0} boot services"
 msgstr[0] "{0} Startdienst"
 msgstr[1] "{0} Startdienste"
 
-#: mintcare/gui_maintenance.py:206
+#: mintcare/gui_maintenance.py:213
 #, python-brace-format
 msgid "{0} startup app"
 msgid_plural "{0} startup apps"
 msgstr[0] "{0} Autostart-App"
 msgstr[1] "{0} Autostart-Apps"
 
-#: mintcare/gui_maintenance.py:207
+#: mintcare/gui_maintenance.py:214
 #, python-brace-format
 msgid "{0} Flatpak app"
 msgid_plural "{0} Flatpak apps"
 msgstr[0] "{0} Flatpak-App"
 msgstr[1] "{0} Flatpak-Apps"
 
-#: mintcare/gui_maintenance.py:209
+#: mintcare/gui_maintenance.py:216
 msgid "MintCare has changed "
 msgstr "MintCare hat geändert: "
 
-#: mintcare/gui_maintenance.py:210
+#: mintcare/gui_maintenance.py:217
 msgid ". Choose what to put back the way it was."
 msgstr ". Wählen Sie, was in den alten Zustand zurück soll."
 
-#: mintcare/gui_maintenance.py:211
+#: mintcare/gui_maintenance.py:218
 msgid "Nothing to undo — MintCare hasn't changed anything that's still active."
 msgstr ""
 "Nichts rückgängig zu machen — MintCare hat nichts geändert, das noch aktiv "
 "ist."
 
-#: mintcare/gui_maintenance.py:215
+#: mintcare/gui_maintenance.py:222
 #, python-brace-format
 msgid "HISTORY ({0})"
 msgstr "VERLAUF ({0})"
 
-#: mintcare/gui_maintenance.py:218
+#: mintcare/gui_maintenance.py:225
 msgid ""
 "Nothing recorded yet. Every fix, tweak, clean-up and undo will appear here."
 msgstr ""
 "Noch nichts aufgezeichnet. Jede Korrektur, Optimierung, Bereinigung und "
 "jedes Rückgängigmachen erscheint hier."
 
-#: mintcare/gui_maintenance.py:247
-msgid "failed"
-msgstr "fehlgeschlagen"
-
-#: mintcare/gui_maintenance.py:268
+#: mintcare/gui_maintenance.py:271
 #, python-brace-format
 msgid "Could not update the check-up timer: {0}"
 msgstr "Der Timer der Zustandsprüfung konnte nicht aktualisiert werden: {0}"
 
-#: mintcare/gui_maintenance.py:269
+#: mintcare/gui_maintenance.py:272
 msgid "Maintenance settings saved"
 msgstr "Wartungseinstellungen gespeichert"
 
-#: mintcare/gui_maintenance.py:277
+#: mintcare/gui_maintenance.py:280
 msgid "Threshold alerts turned on"
 msgstr "Schwellenwert-Warnungen eingeschaltet"
 
-#: mintcare/gui_maintenance.py:280
+#: mintcare/gui_maintenance.py:283
 msgid "Threshold alerts turned off"
 msgstr "Schwellenwert-Warnungen ausgeschaltet"
 
-#: mintcare/gui_maintenance.py:282
+#: mintcare/gui_maintenance.py:285
 #, python-brace-format
 msgid "Threshold alerts: {0}"
 msgstr "Schwellenwert-Warnungen: {0}"
 
-#: mintcare/gui_maintenance.py:283
+#: mintcare/gui_maintenance.py:286
 msgid "Could not change threshold alerts"
 msgstr "Schwellenwert-Warnungen konnten nicht geändert werden"
 
-#: mintcare/gui_maintenance.py:293 mintcare/gui_maintenance.py:294
+#: mintcare/gui_maintenance.py:296 mintcare/gui_maintenance.py:297
 msgid "Scheduled check-up turned on"
 msgstr "Geplante Zustandsprüfung eingeschaltet"
 
-#: mintcare/gui_maintenance.py:297 mintcare/gui_maintenance.py:298
+#: mintcare/gui_maintenance.py:300 mintcare/gui_maintenance.py:301
 msgid "Scheduled check-up turned off"
 msgstr "Geplante Zustandsprüfung ausgeschaltet"
 
-#: mintcare/gui_maintenance.py:300 mintcare/maintenance.py:376
+#: mintcare/gui_maintenance.py:303 mintcare/maintenance.py:393
 #, python-brace-format
 msgid "Scheduled check-up: {0}"
 msgstr "Geplante Zustandsprüfung: {0}"
 
-#: mintcare/gui_maintenance.py:301
+#: mintcare/gui_maintenance.py:304
 msgid "Could not change the schedule"
 msgstr "Der Zeitplan konnte nicht geändert werden"
 
-#: mintcare/gui_maintenance.py:308
+#: mintcare/gui_maintenance.py:311
 msgid "Check-up done: all good"
 msgstr "Zustandsprüfung fertig: alles in Ordnung"
 
-#: mintcare/gui_maintenance.py:308
+#: mintcare/gui_maintenance.py:311
 #, python-brace-format
 msgid "Check-up done: {0} issue(s)"
 msgstr "Zustandsprüfung fertig: {0} Problem(e)"
 
-#: mintcare/gui_maintenance.py:312
+#: mintcare/gui_maintenance.py:315
 msgid "Running check-up…"
 msgstr "Zustandsprüfung läuft…"
 
-#: mintcare/gui_maintenance.py:320
+#: mintcare/gui_maintenance.py:323
 msgid "a manual MintCare snapshot"
 msgstr "einen manuellen MintCare-Schnappschuss"
 
-#: mintcare/gui_maintenance.py:325
+#: mintcare/gui_maintenance.py:328
 msgid "Taking a Timeshift snapshot…"
 msgstr "Timeshift-Schnappschuss wird erstellt…"
 
-#: mintcare/gui_maintenance.py:328
+#: mintcare/gui_maintenance.py:331
 msgid "Clear the change history?"
 msgstr "Änderungsverlauf löschen?"
 
-#: mintcare/gui_maintenance.py:328
+#: mintcare/gui_maintenance.py:331
 msgid "This only clears the list; it doesn't undo anything."
 msgstr "Das leert nur die Liste; es wird nichts rückgängig gemacht."
 
@@ -4756,96 +4900,100 @@ msgstr "Pause"
 msgid "Find memory wasters"
 msgstr "Speicherfresser finden"
 
-#: mintcare/gui_processes.py:108
+#: mintcare/gui_processes.py:46
+msgid "Network use"
+msgstr "Netzwerknutzung"
+
+#: mintcare/gui_processes.py:122
 #, no-python-format, python-brace-format
 msgid "{0} processes · {1:.0f}% of all CPU · showing {2}"
 msgstr "{0} Prozesse · {1:.0f} % der gesamten CPU · {2} angezeigt"
 
-#: mintcare/gui_processes.py:111
+#: mintcare/gui_processes.py:125
 msgid "What is this?"
 msgstr "Was ist das?"
 
-#: mintcare/gui_processes.py:112
+#: mintcare/gui_processes.py:126
 msgid "Threads"
 msgstr "Threads"
 
-#: mintcare/gui_processes.py:113 mintcare/gui_processes.py:191
+#: mintcare/gui_processes.py:127 mintcare/gui_processes.py:217
 msgid "End"
 msgstr "Beenden"
 
-#: mintcare/gui_processes.py:115
+#: mintcare/gui_processes.py:129
 msgid "Lower priority"
 msgstr "Priorität senken"
 
-#: mintcare/gui_processes.py:117
+#: mintcare/gui_processes.py:131
 msgid "Restore priority"
 msgstr "Priorität wiederherstellen"
 
-#: mintcare/gui_processes.py:122
+#: mintcare/gui_processes.py:136
 msgid "No description for this one."
 msgstr "Keine Beschreibung vorhanden."
 
-#: mintcare/gui_processes.py:127
+#: mintcare/gui_processes.py:141
 msgid "Threads, busiest first"
 msgstr "Threads, die meiste Rechenzeit zuerst"
 
-#: mintcare/gui_processes.py:129
+#: mintcare/gui_processes.py:143
 #, no-python-format, python-brace-format
 msgid "{0} (thread {1}) · {2:.0f}% CPU"
 msgstr "{0} (Thread {1}) · {2:.0f} % CPU"
 
-#: mintcare/gui_processes.py:139
+#: mintcare/gui_processes.py:165
 #, python-brace-format
 msgid "Graphics memory: {0}"
 msgstr "Grafikspeicher: {0}"
 
-#: mintcare/gui_processes.py:144
+#: mintcare/gui_processes.py:170
 msgid "Measuring network use…"
 msgstr "Netzwerknutzung wird gemessen…"
 
-#: mintcare/gui_processes.py:148
+#: mintcare/gui_processes.py:174
 msgid "No TCP connections to other computers right now."
 msgstr "Im Moment gibt es keine TCP-Verbindungen zu anderen Computern."
 
-#: mintcare/gui_processes.py:150
+#: mintcare/gui_processes.py:176
 msgid "Network use, TCP to other computers, per second"
 msgstr "Netzwerknutzung, TCP zu anderen Computern, pro Sekunde"
 
-#: mintcare/gui_processes.py:152
+#: mintcare/gui_processes.py:178
 #, python-brace-format
 msgid "{0}: {1}/s down, {2}/s up, {3}"
 msgstr "{0}: {1}/s herunter, {2}/s hinauf, {3}"
 
-#: mintcare/gui_processes.py:153 mintcare/gui_security.py:158
+#: mintcare/gui_processes.py:179 mintcare/gui_security.py:158
 msgid "Another user's program"
 msgstr "Programm eines anderen Benutzers"
 
-#: mintcare/gui_processes.py:154 mintcare/gui_security.py:160
+#: mintcare/gui_processes.py:180 mintcare/gui_security.py:160
 #, python-brace-format
 msgid "{0} connection"
 msgid_plural "{0} connections"
 msgstr[0] "{0} Verbindung"
 msgstr[1] "{0} Verbindungen"
 
-#: mintcare/gui_processes.py:170
+#: mintcare/gui_processes.py:196
 #, python-brace-format
 msgid "{0} now runs at lower priority"
 msgstr "{0} läuft jetzt mit niedrigerer Priorität"
 
-#: mintcare/gui_processes.py:172 mintcare/processes.py:330
+#: mintcare/gui_processes.py:198 mintcare/processes.py:343
 msgid "Could not change the priority"
 msgstr "Priorität konnte nicht geändert werden"
 
-#: mintcare/gui_processes.py:183
+#: mintcare/gui_processes.py:209
 msgid "Restoring priority…"
 msgstr "Priorität wird wiederhergestellt…"
 
-#: mintcare/gui_processes.py:187
+#: mintcare/gui_processes.py:213
 #, python-brace-format
 msgid "End {0} ({1})?"
 msgstr "{0} ({1}) beenden?"
 
-#: mintcare/gui_processes.py:189
+#: mintcare/gui_processes.py:215
 msgid ""
 "Unsaved work in that program will be lost. 'Force' stops a program that "
 "doesn't respond."
@@ -4853,45 +5001,45 @@ msgstr ""
 "Nicht gespeicherte Arbeit in diesem Programm geht verloren. „Erzwingen“ "
 "stoppt ein Programm, das nicht reagiert."
 
-#: mintcare/gui_processes.py:191
+#: mintcare/gui_processes.py:217
 msgid "Force"
 msgstr "Erzwingen"
 
-#: mintcare/gui_processes.py:201
+#: mintcare/gui_processes.py:227
 #, python-brace-format
 msgid "Ended {0}"
 msgstr "{0} beendet"
 
-#: mintcare/gui_processes.py:203
+#: mintcare/gui_processes.py:229
 msgid "It had already closed"
 msgstr "Es war bereits geschlossen"
 
-#: mintcare/gui_processes.py:205
+#: mintcare/gui_processes.py:231
 msgid "Not allowed to end that process"
 msgstr "Dieser Prozess darf nicht beendet werden"
 
-#: mintcare/gui_processes.py:208
+#: mintcare/gui_processes.py:234
 #, python-brace-format
 msgid "Ending {0}…"
 msgstr "{0} wird beendet…"
 
-#: mintcare/gui_processes.py:217
+#: mintcare/gui_processes.py:243
 msgid "Looking for idle programs holding memory…"
 msgstr "Suche nach untätigen Programmen, die Speicher belegen…"
 
-#: mintcare/gui_processes.py:222
+#: mintcare/gui_processes.py:248
 msgid "No idle programs holding a lot of memory"
 msgstr "Keine untätigen Programme mit viel Speicher"
 
-#: mintcare/gui_processes.py:224
+#: mintcare/gui_processes.py:250
 msgid "Programs wasting memory"
 msgstr "Programme, die Speicher verschwenden"
 
-#: mintcare/gui_processes.py:227
+#: mintcare/gui_processes.py:253
 msgid "End selected"
 msgstr "Auswahl beenden"
 
-#: mintcare/gui_processes.py:232
+#: mintcare/gui_processes.py:258
 msgid ""
 "These programs of yours have used almost no processor time for a while but "
 "still hold memory. Ending one closes it, and unsaved work in it will be "
@@ -4901,26 +5049,26 @@ msgstr ""
 "aber weiterhin Speicher. Beenden schließt das Programm, ungespeicherte "
 "Arbeit geht verloren. Entferne den Haken bei allem, was du behalten willst."
 
-#: mintcare/gui_processes.py:240
+#: mintcare/gui_processes.py:266
 #, python-brace-format
 msgid "{0} ({1}) · {2}"
 msgstr "{0} ({1}) · {2}"
 
-#: mintcare/gui_processes.py:262
+#: mintcare/gui_processes.py:288
 #, python-brace-format
 msgid "Ended {0} program"
 msgid_plural "Ended {0} programs"
 msgstr[0] "{0} Programm beendet"
 msgstr[1] "{0} Programme beendet"
 
-#: mintcare/gui_processes.py:277
+#: mintcare/gui_processes.py:303
 #, python-brace-format
 msgid "{0} program is still running"
 msgid_plural "{0} programs are still running"
 msgstr[0] "{0} Programm läuft noch"
 msgstr[1] "{0} Programme laufen noch"
 
-#: mintcare/gui_processes.py:280
+#: mintcare/gui_processes.py:306
 #, python-brace-format
 msgid ""
 "They didn't close when asked: {0}. 'Force end' stops them straight away; "
@@ -4929,11 +5077,11 @@ msgstr ""
 "Sie haben sich auf Anfrage nicht geschlossen: {0}. „Beenden erzwingen“ "
 "stoppt sie sofort; ungespeicherte Arbeit geht verloren."
 
-#: mintcare/gui_processes.py:283
+#: mintcare/gui_processes.py:309
 msgid "Force end"
 msgstr "Beenden erzwingen"
 
-#: mintcare/gui_processes.py:283
+#: mintcare/gui_processes.py:309
 msgid "Leave them"
 msgstr "Laufen lassen"
 
@@ -6180,11 +6328,6 @@ msgstr "Desktop-Komponenten (gesperrt)"
 msgid "Export startup list"
 msgstr "Startliste exportieren"
 
-#: mintcare/gui_startup.py:89
-msgid "Leave out personal details (user name, paths in your home folder)"
-msgstr ""
-"Persönliche Angaben weglassen (Benutzername, Pfade im persönlichen Ordner)"
-
 #: mintcare/gui_startup.py:110
 msgid "Could not build the startup list"
 msgstr "Startliste konnte nicht erstellt werden"
@@ -6193,11 +6336,6 @@ msgstr "Startliste konnte nicht erstellt werden"
 #, python-brace-format
 msgid "Could not save the startup list: {0}"
 msgstr "Startliste konnte nicht gespeichert werden: {0}"
-
-#: mintcare/gui_startup.py:116
-#, python-brace-format
-msgid "Could not save {0}"
-msgstr "{0} konnte nicht gespeichert werden"
 
 #: mintcare/gui_startup.py:118
 #, python-brace-format
@@ -6840,6 +6978,66 @@ msgstr "Absturzabbilder löschen"
 msgid "Deleting…"
 msgstr "Wird gelöscht…"
 
+#: mintcare/gui_welcome.py:18
+msgid "Welcome to MintCare"
+msgstr "Willkommen bei MintCare"
+
+#: mintcare/gui_welcome.py:19
+msgid "Keep Linux Mint fast, tidy, and backed up without using a terminal."
+msgstr "Linux Mint ohne Terminal schnell, aufgeräumt und gesichert halten."
+
+#: mintcare/gui_welcome.py:20
+msgid "Preview Dashboard"
+msgstr "Übersicht ansehen"
+
+#: mintcare/gui_welcome.py:23
+msgid "Three simple jobs"
+msgstr "Drei einfache Aufgaben"
+
+#: mintcare/gui_welcome.py:26
+msgid "1. Check"
+msgstr "1. Prüfen"
+
+#: mintcare/gui_welcome.py:26
+msgid "Health score, free disk space and backup status."
+msgstr "Zustandswert, freier Speicherplatz und Stand der Sicherung."
+
+#: mintcare/gui_welcome.py:27
+msgid "2. Fix"
+msgstr "2. Beheben"
+
+#: mintcare/gui_welcome.py:27
+msgid "Plain-word explanations before anything changes."
+msgstr "Verständliche Erklärungen, bevor sich etwas ändert."
+
+#: mintcare/gui_welcome.py:28
+msgid "3. Clean"
+msgstr "3. Bereinigen"
+
+#: mintcare/gui_welcome.py:28
+msgid "Measures junk first, so you pick what goes."
+msgstr "Misst zuerst den Ballast, damit Sie auswählen, was entfernt wird."
+
+#: mintcare/gui_welcome.py:37
+msgid "Choose how much detail to show"
+msgstr "Wählen Sie, wie viele Details angezeigt werden"
+
+#: mintcare/gui_welcome.py:44
+#, python-brace-format
+msgid "{0} (recommended)"
+msgstr "{0} (empfohlen)"
+
+#: mintcare/gui_welcome.py:47
+#, python-brace-format
+msgid "{0} page."
+msgid_plural "{0} pages."
+msgstr[0] "{0} Seite."
+msgstr[1] "{0} Seiten."
+
+#: mintcare/gui_welcome.py:53
+msgid "Start first check-up"
+msgstr "Erste Prüfung starten"
+
 #: mintcare/hardware.py:19
 msgid "spare capacity below threshold"
 msgstr "Reservekapazität unter dem Schwellenwert"
@@ -7282,62 +7480,66 @@ msgstr "Seit diesem Start wurden keine Fehler protokolliert."
 msgid "Dismiss “{0}”"
 msgstr "“{0}” ausblenden"
 
-#: mintcare/maintenance.py:208
+#: mintcare/maintenance.py:219
 #, python-brace-format
 msgid "Re-enable boot service {0}"
 msgstr "Startdienst {0} wieder aktivieren"
 
-#: mintcare/maintenance.py:212
+#: mintcare/maintenance.py:223
 #, python-brace-format
 msgid "Re-enable startup app {0}"
 msgstr "Autostart-App {0} wieder aktivieren"
 
-#: mintcare/maintenance.py:213
+#: mintcare/maintenance.py:224
 #, python-brace-format
 msgid "Disable startup app {0} again"
 msgstr "Autostart-App {0} wieder deaktivieren"
 
-#: mintcare/maintenance.py:215
+#: mintcare/maintenance.py:226
 #, python-brace-format
 msgid "Reset Flatpak permissions of {0}"
 msgstr "Flatpak-Berechtigungen von {0} zurücksetzen"
 
-#: mintcare/maintenance.py:242
+#: mintcare/maintenance.py:256
 msgid "Timeshift is not installed."
 msgstr "Timeshift ist nicht installiert."
 
-#: mintcare/maintenance.py:245
+#: mintcare/maintenance.py:260
 msgid "Timeshift has no backup drive set up yet."
 msgstr "Timeshift hat noch kein Sicherungslaufwerk eingerichtet."
 
-#: mintcare/maintenance.py:258
+#: mintcare/maintenance.py:262
+msgid "The Timeshift backup drive isn't connected."
+msgstr "Die Timeshift-Sicherungsfestplatte ist nicht angeschlossen."
+
+#: mintcare/maintenance.py:275
 #, python-brace-format
 msgid "Timeshift snapshot ({0})"
 msgstr "Timeshift-Schnappschuss ({0})"
 
-#: mintcare/maintenance.py:340 mintcare/report.py:30
+#: mintcare/maintenance.py:357 mintcare/report.py:30
 msgid "Running checks…"
 msgstr "Prüfungen laufen…"
 
-#: mintcare/maintenance.py:368
+#: mintcare/maintenance.py:385
 msgid "Saving a health report…"
 msgstr "Zustandsbericht wird gespeichert…"
 
-#: mintcare/maintenance.py:375
+#: mintcare/maintenance.py:392
 #, python-brace-format
 msgid "Couldn't save the report: {0}"
 msgstr "Der Bericht konnte nicht gespeichert werden: {0}"
 
-#: mintcare/maintenance.py:382
+#: mintcare/maintenance.py:399
 msgid "all good"
 msgstr "alles in Ordnung"
 
-#: mintcare/maintenance.py:382
+#: mintcare/maintenance.py:399
 #, python-brace-format
 msgid "{0} thing(s) need attention"
 msgstr "{0} Punkt(e) brauchen Aufmerksamkeit"
 
-#: mintcare/maintenance.py:383
+#: mintcare/maintenance.py:400
 msgid "Your system passed every check."
 msgstr "Ihr System hat alle Prüfungen bestanden."
 
@@ -7810,36 +8012,36 @@ msgstr "Ein Java-Programm — die Befehlszeile zeigt, welches."
 msgid "A Node.js program — the command line shows which one."
 msgstr "Ein Node.js-Programm — die Befehlszeile zeigt, welches."
 
-#: mintcare/processes.py:167
+#: mintcare/processes.py:180
 msgid "no path found"
 msgstr "kein Pfad gefunden"
 
-#: mintcare/processes.py:183
+#: mintcare/processes.py:196
 msgid "A kernel thread — part of Linux itself."
 msgstr "Ein Kernel-Thread — Teil von Linux selbst."
 
-#: mintcare/processes.py:259
+#: mintcare/processes.py:272
 msgid "Another copy of this program is running; this older copy has been idle"
 msgstr ""
 "Eine weitere Kopie dieses Programms läuft; diese ältere Kopie war untätig"
 
-#: mintcare/processes.py:261
+#: mintcare/processes.py:274
 #, python-brace-format
 msgid "Idle for most of the {0} hour it has been running"
 msgid_plural "Idle for most of the {0} hours it has been running"
 msgstr[0] "Fast die ganze {0} Stunde seit dem Start untätig"
 msgstr[1] "Fast die ganzen {0} Stunden seit dem Start untätig"
 
-#: mintcare/processes.py:264
+#: mintcare/processes.py:277
 msgid "Idle since it started"
 msgstr "Seit dem Start untätig"
 
-#: mintcare/processes.py:327
+#: mintcare/processes.py:340
 #, python-brace-format
 msgid "{0} has already closed"
 msgstr "{0} wurde bereits beendet"
 
-#: mintcare/processes.py:339
+#: mintcare/processes.py:352
 #, python-brace-format
 msgid "Restore normal priority: {0} ({1})"
 msgstr "Normale Priorität wiederherstellen: {0} ({1})"
@@ -8235,25 +8437,29 @@ msgstr "Startprogramme ({0} von {1} an)"
 msgid "starts {0} s after login"
 msgstr "startet {0} s nach der Anmeldung"
 
-#: mintcare/theme.py:41
+#: mintcare/theme.py:46
 msgid "Dark"
 msgstr "Dunkel"
 
-#: mintcare/theme.py:41
+#: mintcare/theme.py:46
+msgid "Dark (emerald charts)"
+msgstr "Dunkel (Smaragd-Diagramme)"
+
+#: mintcare/theme.py:46
 msgid "Follow system"
 msgstr "System folgen"
 
-#: mintcare/theme.py:41
+#: mintcare/theme.py:47
+msgid "Colour-blind friendly"
+msgstr "Farbenblindfreundlich"
+
+#: mintcare/theme.py:47
 msgid "High contrast"
 msgstr "Hoher Kontrast"
 
-#: mintcare/theme.py:41
+#: mintcare/theme.py:47
 msgid "Light"
 msgstr "Hell"
-
-#: mintcare/theme.py:42
-msgid "Colour-blind friendly"
-msgstr "Farbenblindfreundlich"
 
 #: mintcare/tidy.py:19
 msgid "PNG picture"
@@ -8869,6 +9075,28 @@ msgid "Everyday tweaks plus large file-watcher limits, Nala and build tools."
 msgstr ""
 "Alltags-Optimierungen plus hohe Dateiüberwachungs-Limits, Nala und Build-"
 "Werkzeuge."
+
+#~ msgid "Clean selected"
+#~ msgstr "Auswahl bereinigen"
+
+#~ msgid "RECLAIMABLE"
+#~ msgstr "FREIZUGEBEN"
+
+#~ msgid "Free up space"
+#~ msgstr "Speicher freigeben"
+
+#~ msgid "Fix what it finds"
+#~ msgstr "Gefundenes beheben"
+
+#~ msgid "Health scan"
+#~ msgstr "Zustandsprüfung"
+
+#, python-brace-format
+#~ msgid "{0}/{1} passing"
+#~ msgstr "{0}/{1} bestanden"
+
+#~ msgid "Full output of every command MintCare runs."
+#~ msgstr "Vollständige Ausgabe aller Befehle, die MintCare ausführt."
 
 #~ msgid "Choose a model for the local assistant first."
 #~ msgstr "Wählen Sie zuerst ein Modell für den lokalen Assistenten."
