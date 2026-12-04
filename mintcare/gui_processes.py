@@ -6,7 +6,7 @@ import time
 from gi.repository import GLib, Gtk
 
 from .i18n import _, ngettext
-from . import maintenance, processes
+from . import maintenance, ports, processes
 from .util import human
 from .widgets import describe, LineChart
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
@@ -52,9 +52,12 @@ class ProcessesPage:
         net.pack_start(self.proc_net_chart, False, False, 6)
         page.pack_start(net, False, False, 0)
         self._sys_net_prev = None             # ((received, sent) bytes, monotonic time) from the last poll
+        self.proc_net = label("", ("faint", "mono"), wrap=True)
+        page.pack_start(self.proc_net, False, False, 0)
         self.proc_card, self.proc_list = list_card()
         page.pack_start(self.proc_card, False, False, 0)
         self._proc_prev = None
+        self._net_prev = None                 # (ports.counters() of the last poll, its monotonic time)
         self._proc_open = set()
         self._proc_infos = {}                 # pid -> processes.describe() for the rows that are open
         self._lowered = {}                    # pid -> (name, nice before MintCare lowered it)
@@ -76,6 +79,7 @@ class ProcessesPage:
         open_pids = set(self._proc_open)
         thread_pids = set(self._proc_threads)
         old_samples = dict(self._thread_prev)
+        old_net = self._net_prev
 
         def work():
             sys_net = (processes.net_bytes(), time.monotonic())
@@ -83,15 +87,23 @@ class ProcessesPage:
             infos = {r["pid"]: processes.describe(r) for r in rows if r["pid"] in open_pids}
             samples = {pid: processes.thread_sample(pid) for pid in thread_pids}
             threads = {pid: processes.thread_rows(s, old_samples.get(pid)) for pid, s in samples.items()}
-            return (rows, prev), processes.gpu_processes(), infos, threads, samples, sys_net
+            conns = ports.connections()
+            when = time.monotonic()
+            moved = ports.traffic(conns, old_net[0] if old_net else None)
+            seconds = max(when - old_net[1], 1e-3) if old_net else 0.0
+            net = (moved, seconds, ports.counters(conns), when)
+            return (rows, prev), processes.gpu_processes(), infos, threads, samples, sys_net, net
 
         def done(res):
             self._proc_busy = False
             if res:
-                (rows, self._proc_prev), gpu, self._proc_infos, self._thread_rows, self._thread_prev, sys_net = res
+                (rows, self._proc_prev), gpu, self._proc_infos, self._thread_rows, self._thread_prev, sys_net, net = res
                 self._render_procs(rows)
                 self._render_gpu_procs(gpu)
                 self._render_sys_net(sys_net)
+                moved, seconds, counted, when = net
+                self._net_prev = (counted, when)
+                self._render_net(moved, seconds)
         self.bg(work, done)
         return True
 
@@ -152,6 +164,21 @@ class ProcessesPage:
             return
         self.proc_gpu.set_text(_("Graphics memory: {0}").format(" · ".join(
             f"{name} ({pid}) {human(mb * 2 ** 20)}" for pid, name, mb in procs[:8])))
+
+    def _render_net(self, moved, seconds):
+        if moved is None:
+            self.proc_net.set_text(_("Measuring network use…"))
+            return
+        rows = sorted((r for r in moved.items() if r[1][2]), key=lambda r: -(r[1][0] + r[1][1]))
+        if not rows:
+            self.proc_net.set_text(_("No TCP connections to other computers right now."))
+            return
+        lines = [_("Network use, TCP to other computers, per second")]
+        for (name, _pid), (down, up, count) in rows[:8]:
+            lines.append(_("{0}: {1}/s down, {2}/s up, {3}").format(
+                name or _("Another user's program"), human(down / seconds), human(up / seconds),
+                ngettext("{0} connection", "{0} connections", count).format(count)))
+        self.proc_net.set_text("\n".join(lines))
 
     def _proc_info(self, r):
         (self._proc_open.discard if r["pid"] in self._proc_open else self._proc_open.add)(r["pid"])

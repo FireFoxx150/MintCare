@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.12.20\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 09:15+0000\n"
+"POT-Creation-Date: 2026-12-04 10:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1708,7 +1708,7 @@ msgid "Optimise"
 msgstr ""
 
 #: mintcare/gui.py:36 mintcare/gui.py:96 mintcare/gui_processes.py:20
-#: mintcare/gui_processes.py:182
+#: mintcare/gui_processes.py:209
 msgid "Processes"
 msgstr ""
 
@@ -2095,8 +2095,8 @@ msgstr ""
 #: mintcare/gui.py:1055 mintcare/gui.py:1266 mintcare/gui.py:1281
 #: mintcare/gui.py:1383 mintcare/gui.py:1437 mintcare/gui_backup.py:124
 #: mintcare/gui_backup.py:405 mintcare/gui_backup.py:418
-#: mintcare/gui_log.py:148 mintcare/gui_processes.py:190
-#: mintcare/gui_processes.py:226 mintcare/gui_space.py:97
+#: mintcare/gui_log.py:148 mintcare/gui_processes.py:217
+#: mintcare/gui_processes.py:253 mintcare/gui_space.py:97
 #: mintcare/gui_space.py:374 mintcare/gui_space.py:425
 #: mintcare/gui_startup.py:85 mintcare/gui_startup.py:302
 msgid "Cancel"
@@ -4660,149 +4660,177 @@ msgstr ""
 msgid "Network use"
 msgstr ""
 
-#: mintcare/gui_processes.py:110
+#: mintcare/gui_processes.py:122
 #, no-python-format, python-brace-format
 msgid "{0} processes · {1:.0f}% of all CPU · showing {2}"
 msgstr ""
 
-#: mintcare/gui_processes.py:113
+#: mintcare/gui_processes.py:125
 msgid "What is this?"
 msgstr ""
 
-#: mintcare/gui_processes.py:114
+#: mintcare/gui_processes.py:126
 msgid "Threads"
 msgstr ""
 
-#: mintcare/gui_processes.py:115 mintcare/gui_processes.py:190
+#: mintcare/gui_processes.py:127 mintcare/gui_processes.py:217
 msgid "End"
 msgstr ""
 
-#: mintcare/gui_processes.py:117
+#: mintcare/gui_processes.py:129
 msgid "Lower priority"
 msgstr ""
 
-#: mintcare/gui_processes.py:119
+#: mintcare/gui_processes.py:131
 msgid "Restore priority"
 msgstr ""
 
-#: mintcare/gui_processes.py:124
+#: mintcare/gui_processes.py:136
 msgid "No description for this one."
 msgstr ""
 
-#: mintcare/gui_processes.py:129
+#: mintcare/gui_processes.py:141
 msgid "Threads, busiest first"
 msgstr ""
 
-#: mintcare/gui_processes.py:131
+#: mintcare/gui_processes.py:143
 #, no-python-format, python-brace-format
 msgid "{0} (thread {1}) · {2:.0f}% CPU"
 msgstr ""
 
-#: mintcare/gui_processes.py:153
+#: mintcare/gui_processes.py:165
 #, python-brace-format
 msgid "Graphics memory: {0}"
 msgstr ""
 
-#: mintcare/gui_processes.py:169
+#: mintcare/gui_processes.py:170
+msgid "Measuring network use…"
+msgstr ""
+
+#: mintcare/gui_processes.py:174
+msgid "No TCP connections to other computers right now."
+msgstr ""
+
+#: mintcare/gui_processes.py:176
+msgid "Network use, TCP to other computers, per second"
+msgstr ""
+
+#: mintcare/gui_processes.py:178
+#, python-brace-format
+msgid "{0}: {1}/s down, {2}/s up, {3}"
+msgstr ""
+
+#: mintcare/gui_processes.py:179 mintcare/gui_security.py:158
+msgid "Another user's program"
+msgstr ""
+
+#: mintcare/gui_processes.py:180 mintcare/gui_security.py:160
+#, python-brace-format
+msgid "{0} connection"
+msgid_plural "{0} connections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: mintcare/gui_processes.py:196
 #, python-brace-format
 msgid "{0} now runs at lower priority"
 msgstr ""
 
-#: mintcare/gui_processes.py:171 mintcare/processes.py:343
+#: mintcare/gui_processes.py:198 mintcare/processes.py:343
 msgid "Could not change the priority"
 msgstr ""
 
-#: mintcare/gui_processes.py:182
+#: mintcare/gui_processes.py:209
 msgid "Restoring priority…"
 msgstr ""
 
-#: mintcare/gui_processes.py:186
+#: mintcare/gui_processes.py:213
 #, python-brace-format
 msgid "End {0} ({1})?"
 msgstr ""
 
-#: mintcare/gui_processes.py:188
+#: mintcare/gui_processes.py:215
 msgid ""
 "Unsaved work in that program will be lost. 'Force' stops a program that "
 "doesn't respond."
 msgstr ""
 
-#: mintcare/gui_processes.py:190
+#: mintcare/gui_processes.py:217
 msgid "Force"
 msgstr ""
 
-#: mintcare/gui_processes.py:200
+#: mintcare/gui_processes.py:227
 #, python-brace-format
 msgid "Ended {0}"
 msgstr ""
 
-#: mintcare/gui_processes.py:202
+#: mintcare/gui_processes.py:229
 msgid "It had already closed"
 msgstr ""
 
-#: mintcare/gui_processes.py:204
+#: mintcare/gui_processes.py:231
 msgid "Not allowed to end that process"
 msgstr ""
 
-#: mintcare/gui_processes.py:207
+#: mintcare/gui_processes.py:234
 #, python-brace-format
 msgid "Ending {0}…"
 msgstr ""
 
-#: mintcare/gui_processes.py:216
+#: mintcare/gui_processes.py:243
 msgid "Looking for idle programs holding memory…"
 msgstr ""
 
-#: mintcare/gui_processes.py:221
+#: mintcare/gui_processes.py:248
 msgid "No idle programs holding a lot of memory"
 msgstr ""
 
-#: mintcare/gui_processes.py:223
+#: mintcare/gui_processes.py:250
 msgid "Programs wasting memory"
 msgstr ""
 
-#: mintcare/gui_processes.py:226
+#: mintcare/gui_processes.py:253
 msgid "End selected"
 msgstr ""
 
-#: mintcare/gui_processes.py:231
+#: mintcare/gui_processes.py:258
 msgid ""
 "These programs of yours have used almost no processor time for a while but "
 "still hold memory. Ending one closes it, and unsaved work in it will be "
 "lost. Untick anything you want to keep."
 msgstr ""
 
-#: mintcare/gui_processes.py:239
+#: mintcare/gui_processes.py:266
 #, python-brace-format
 msgid "{0} ({1}) · {2}"
 msgstr ""
 
-#: mintcare/gui_processes.py:261
+#: mintcare/gui_processes.py:288
 #, python-brace-format
 msgid "Ended {0} program"
 msgid_plural "Ended {0} programs"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mintcare/gui_processes.py:276
+#: mintcare/gui_processes.py:303
 #, python-brace-format
 msgid "{0} program is still running"
 msgid_plural "{0} programs are still running"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mintcare/gui_processes.py:279
+#: mintcare/gui_processes.py:306
 #, python-brace-format
 msgid ""
 "They didn't close when asked: {0}. 'Force end' stops them straight away; "
 "unsaved work in them will be lost."
 msgstr ""
 
-#: mintcare/gui_processes.py:282
+#: mintcare/gui_processes.py:309
 msgid "Force end"
 msgstr ""
 
-#: mintcare/gui_processes.py:282
+#: mintcare/gui_processes.py:309
 msgid "Leave them"
 msgstr ""
 
@@ -4889,17 +4917,6 @@ msgstr ""
 #, python-brace-format
 msgid " and {0} more"
 msgstr ""
-
-#: mintcare/gui_security.py:158
-msgid "Another user's program"
-msgstr ""
-
-#: mintcare/gui_security.py:160
-#, python-brace-format
-msgid "{0} connection"
-msgid_plural "{0} connections"
-msgstr[0] ""
-msgstr[1] ""
 
 #: mintcare/gui_security.py:169
 msgid "No other devices have talked to this PC recently."
@@ -7188,172 +7205,172 @@ msgstr ""
 msgid "Held at {0}; {1} is available. Releasing the hold lets it update."
 msgstr ""
 
-#: mintcare/ports.py:16
+#: mintcare/ports.py:17
 msgid "SSH remote login"
 msgstr ""
 
-#: mintcare/ports.py:17
+#: mintcare/ports.py:18
 msgid "FTP server"
 msgstr ""
 
-#: mintcare/ports.py:18
+#: mintcare/ports.py:19
 msgid "Telnet (unencrypted remote login)"
 msgstr ""
 
-#: mintcare/ports.py:19
+#: mintcare/ports.py:20
 msgid "DNS resolver"
 msgstr ""
 
-#: mintcare/ports.py:20
+#: mintcare/ports.py:21
 msgid "DHCP server"
 msgstr ""
 
-#: mintcare/ports.py:21
+#: mintcare/ports.py:22
 msgid "DHCP client (gets your IP address)"
 msgstr ""
 
-#: mintcare/ports.py:22
+#: mintcare/ports.py:23
 msgid "Web server"
 msgstr ""
 
-#: mintcare/ports.py:23
+#: mintcare/ports.py:24
 msgid "RPC portmapper (NFS)"
 msgstr ""
 
-#: mintcare/ports.py:24 mintcare/ports.py:26
+#: mintcare/ports.py:25 mintcare/ports.py:27
 msgid "Windows file sharing (Samba)"
 msgstr ""
 
-#: mintcare/ports.py:25
+#: mintcare/ports.py:26
 msgid "Web server (HTTPS)"
 msgstr ""
 
-#: mintcare/ports.py:29
+#: mintcare/ports.py:30
 msgid "KDE Connect (phone integration)"
 msgstr ""
 
-#: mintcare/ports.py:30
+#: mintcare/ports.py:31
 msgid "UPnP / SSDP device discovery"
 msgstr ""
 
-#: mintcare/ports.py:31
+#: mintcare/ports.py:32
 msgid "NFS file sharing"
 msgstr ""
 
-#: mintcare/ports.py:32
+#: mintcare/ports.py:33
 msgid "MySQL / MariaDB database"
 msgstr ""
 
-#: mintcare/ports.py:33
+#: mintcare/ports.py:34
 msgid "Remote desktop (RDP)"
 msgstr ""
 
-#: mintcare/ports.py:34
+#: mintcare/ports.py:35
 msgid "mDNS / Avahi (finds printers and devices)"
 msgstr ""
 
-#: mintcare/ports.py:35
+#: mintcare/ports.py:36
 msgid "LLMNR name resolution"
 msgstr ""
 
-#: mintcare/ports.py:36
+#: mintcare/ports.py:37
 msgid "PostgreSQL database"
 msgstr ""
 
-#: mintcare/ports.py:37
+#: mintcare/ports.py:38
 msgid "VNC remote desktop"
 msgstr ""
 
-#: mintcare/ports.py:38
+#: mintcare/ports.py:39
 msgid "Redis database"
 msgstr ""
 
-#: mintcare/ports.py:39
+#: mintcare/ports.py:40
 msgid "Web server / proxy"
 msgstr ""
 
-#: mintcare/ports.py:40
+#: mintcare/ports.py:41
 msgid "Ollama AI model server"
 msgstr ""
 
-#: mintcare/ports.py:41
+#: mintcare/ports.py:42
 msgid "MongoDB database"
 msgstr ""
 
-#: mintcare/ports.py:42 mintcare/ports.py:43
+#: mintcare/ports.py:43 mintcare/ports.py:44
 msgid "Warpinator file transfer"
 msgstr ""
 
-#: mintcare/ports.py:166
+#: mintcare/ports.py:217
 #, python-brace-format
 msgid " Started by {0}."
 msgstr ""
 
-#: mintcare/ports.py:168
+#: mintcare/ports.py:219
 #, python-brace-format
 msgid "{0} isn't from any installed package."
 msgstr ""
 
-#: mintcare/ports.py:169
+#: mintcare/ports.py:220
 msgid ""
 " If you don't recognise it, find out what installed it before keeping it."
 msgstr ""
 
-#: mintcare/ports.py:170
+#: mintcare/ports.py:221
 #, python-brace-format
 msgid "From the {0} package ({1})."
 msgstr ""
 
-#: mintcare/ports.py:170
+#: mintcare/ports.py:221
 #, python-brace-format
 msgid "From the {0} package."
 msgstr ""
 
-#: mintcare/ports.py:171
+#: mintcare/ports.py:222
 msgid " The firewall blocks it from other computers, so it's fine to keep."
 msgstr ""
 
-#: mintcare/ports.py:172
+#: mintcare/ports.py:223
 msgid ""
 " Other computers can reach it: turn on the firewall, or turn the service off "
 "if you don't use it."
 msgstr ""
 
-#: mintcare/ports.py:195
+#: mintcare/ports.py:246
 msgid "Unknown service"
 msgstr ""
 
-#: mintcare/ports.py:197
+#: mintcare/ports.py:248
 msgid "Only reachable from this computer."
 msgstr ""
 
-#: mintcare/ports.py:198
+#: mintcare/ports.py:249
 msgid "Only reachable on your local network segment."
 msgstr ""
 
-#: mintcare/ports.py:200
+#: mintcare/ports.py:251
 msgid "Temporary port used for outgoing traffic (calls, browsing, games)."
 msgstr ""
 
-#: mintcare/ports.py:203
+#: mintcare/ports.py:254
 msgid ""
 "Open to the network, but the firewall blocks it unless you added an allow "
 "rule."
 msgstr ""
 
-#: mintcare/ports.py:204
+#: mintcare/ports.py:255
 msgid " Turn it off if you don't use it."
 msgstr ""
 
-#: mintcare/ports.py:205
+#: mintcare/ports.py:256
 msgid " Use Identify to see which program it is."
 msgstr ""
 
-#: mintcare/ports.py:208
+#: mintcare/ports.py:259
 msgid "Reachable by other computers and the firewall is off."
 msgstr ""
 
-#: mintcare/ports.py:223
+#: mintcare/ports.py:274
 msgid "Read listening services and firewall rules"
 msgstr ""
 
