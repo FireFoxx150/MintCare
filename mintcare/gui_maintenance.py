@@ -13,6 +13,13 @@ from .widgets import describe
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
 from .gui import card, css, hbox, icon, label, list_card, pill, scrolled, vbox
 
+# history kind -> (pill word, pill colour); shared with the Activity log page
+HISTORY_PILLS = {"fix": ("repair", "ok"), "tweak": ("tweak", "info"), "clean": ("clean", "ok"),
+                 "service": ("service", "warn"), "flatpak": ("flatpak", "blue"), "snapshot": ("snapshot", "info"),
+                 "undo": ("undo", "warn"), "startup": ("startup", "dim"), "trash": ("trash", "orange"),
+                 "scheduled": ("check-up", "ok"), "update": ("update", "ok"), "firmware": ("firmware", "info"),
+                 "sources": ("sources", "warn"), "other": ("other", "dim")}
+
 
 class MaintenancePage:
     def _build_maintenance(self):
@@ -217,11 +224,7 @@ class MaintenancePage:
             r = Gtk.ListBoxRow(activatable=False)
             r.add(label(_("Nothing recorded yet. Every fix, tweak, clean-up and undo will appear here."), ("muted",)))
             self.hist_list.add(r)
-        kinds = {"fix": ("repair", "ok"), "tweak": ("tweak", "info"), "clean": ("clean", "ok"),
-                 "service": ("service", "warn"), "flatpak": ("flatpak", "blue"), "snapshot": ("snapshot", "info"),
-                 "undo": ("undo", "warn"), "startup": ("startup", "dim"), "trash": ("trash", "orange"),
-                 "scheduled": ("check-up", "ok"), "update": ("update", "ok"), "firmware": ("firmware", "info"),
-                 "sources": ("sources", "warn"), "other": ("other", "dim")}
+        kinds = HISTORY_PILLS
         last_day = None
         for e in events:
             day = time.strftime("%A %d %B %Y", time.localtime(e["ts"]))

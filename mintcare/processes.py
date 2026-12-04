@@ -122,6 +122,19 @@ def processes(prev=None):
     return rows, (cur, now)
 
 
+def net_bytes():
+    """(received, sent) bytes over every network interface except loopback, from /proc/net/dev."""
+    rx = tx = 0
+    for line in read("/proc/net/dev").splitlines()[2:]:
+        name, _x, rest = line.partition(":")
+        fields = rest.split()
+        if name.strip() == "lo" or len(fields) < 9:
+            continue
+        rx += int(fields[0])
+        tx += int(fields[8])
+    return rx, tx
+
+
 def thread_sample(pid):
     """({tid: (utime+stime ticks, thread name)}, monotonic time) for every thread of one process. An empty
     dict when the process has gone."""

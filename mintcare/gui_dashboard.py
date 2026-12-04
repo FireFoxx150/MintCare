@@ -11,14 +11,91 @@ from gi.repository import GLib, Gtk
 from .i18n import _, ngettext
 from . import checks, hardware, maintenance, theme, tweaks
 from .util import human, read, sysctl
-from .widgets import BLUE, describe, EMERALD, LineChart, ORANGE, RingGauge, VIOLET
+from .widgets import describe, LineChart, RingGauge
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
 from .gui import card, fmt_uptime, hbox, icon, label, pill, rate, scrolled, set_pill, STATUS_ICON, TIPS, vbox
 
 
+def next_step(fails, warns, backup_due, scanned):
+    """The single most useful thing for the dashboard to suggest: scan, fix, back up, or clean."""
+    if not scanned:
+        return "scan"
+    if fails or warns:
+        return "fix"
+    if backup_due:
+        return "backup"
+    return "clean"
+
+
 class DashboardPage:
+    def _dash_colours(self):
+        """Chart series colours of the current theme: graphite by default, so the data carries the colour."""
+        pal = theme.PALETTES[self._theme_eff]
+        return pal["chart1"], pal["chart2"]
+
+    def _recolour_dashboard(self):
+        """Repaint the dashboard's charts, gauges and legend dots after the colour theme changes."""
+        if not hasattr(self, "_dash_applied"):
+            return
+        new = self._dash_colours()
+        mapping = dict(zip(self._dash_applied, new))
+        self._dash_applied = new
+
+        def walk(w):
+            if isinstance(w, LineChart):
+                w.series = [(name, mapping.get(c, c), buf) for name, c, buf in w.series]
+                w.queue_draw()
+            elif isinstance(w, RingGauge):
+                w.color = mapping.get(w.color, w.color)
+                w.queue_draw()
+            elif getattr(w, "dot_color", None):
+                w.dot_color = mapping.get(w.dot_color, w.dot_color)
+                w.queue_draw()
+            if isinstance(w, Gtk.Container):
+                for ch in w.get_children():
+                    walk(ch)
+        for name in ("dashboard", "processes"):           # the Processes page has a network chart too
+            walk(self.stack.get_child_by_name(name))
+
+    def _dash_level(self, level):
+        if hasattr(self, "load_row"):                 # Load average is an advanced detail
+            self.load_row.set_visible(level != "beginner")
+
+    def _do_next_step(self):
+        kind = self._next_kind
+        if kind == "scan":
+            self._health_scan()
+        elif kind == "fix":
+            self.fix_all()
+        elif kind == "backup":
+            self.goto("backup")
+        else:
+            self.quick_clean()
+
+    def _update_next_step(self, fails, warns, backup_due, scanned, backup_text):
+        kind = next_step(fails, warns, backup_due, scanned)
+        self._next_kind = kind
+        n = fails + warns
+        if kind == "scan":
+            title, sub, button = _("Scan your PC to see where things stand"), \
+                _("A scan takes about a minute. Nothing is changed."), _("Scan your PC")
+        elif kind == "fix":
+            title = ngettext("Fix {0} issue", "Fix {0} issues", n).format(n)
+            sub, button = _("MintCare explains each change before it makes it."), _("Fix all issues")
+        elif kind == "backup":
+            title, sub, button = _("Back up your personal files"), backup_text, _("Back up now")
+        else:
+            title, sub, button = _("Nothing needs attention right now"), \
+                _("Free up space by removing the junk you choose."), _("Quick clean")
+        self.next_title.set_text(title)
+        self.next_sub.set_text(sub)
+        self.next_btn.set_label(button)
+        self.next_secondary.set_visible(kind != "clean")
+
     def _build_dashboard(self):
-        page = vbox(12, "page")
+        page = vbox(12, "page", "dashboard")
+        c1, c2 = self._dash_colours()
+        self._dash_applied = (c1, c2)
 
         # "new version" banner, revealed when GitHub has a newer release
         self.update_banner = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN)
@@ -67,9 +144,6 @@ class DashboardPage:
                                  wrap=True), False, False, 0)
         sc.pack_start(st_text, True, True, 0)
         sc.pack_end(self.action_button(_("Got it"), self._dismiss_start), False, False, 0)
-        sc.pack_end(self.action_button(_("Free up space"), self.quick_clean), False, False, 0)
-        sc.pack_end(self.action_button(_("Fix what it finds"), self.fix_all), False, False, 0)
-        sc.pack_end(self.action_button(_("Scan your PC"), self._health_scan, primary=True), False, False, 0)
         self.start_card.pack_start(sc, False, False, 0)
         page.pack_start(self.start_card, False, False, 0)
 
@@ -86,7 +160,7 @@ class DashboardPage:
         row.pack_start(t, True, True, 0)
         row.pack_end(self.action_button(_("Refresh"), lambda: self.run_diagnose(fresh=True), icon_name="view-refresh-symbolic"),
                      False, False, 0)
-        row.pack_end(self.action_button(_("Health scan"), self._health_scan, primary=True,
+        row.pack_end(self.action_button(_("Scan your PC"), self._health_scan, primary=True,
                                         icon_name="emblem-favorite-symbolic"), False, False, 0)
         up = vbox(1)
         up.set_valign(Gtk.Align.CENTER)
@@ -96,6 +170,26 @@ class DashboardPage:
         row.pack_end(up, False, False, 12)
         top.pack_start(row, False, False, 0)
         page.pack_start(top, False, False, 0)
+
+        # one suggestion, with one primary button; Quick clean sits beside it unless it is the suggestion
+        self.next_card = card("ecard")
+        nr = hbox(12)
+        nt = vbox(2)
+        nt.set_valign(Gtk.Align.CENTER)
+        nt.pack_start(label(_("Recommended next step").upper(), ("kicker",)), False, False, 0)
+        self.next_title = label("", ("h2",), wrap=True)
+        nt.pack_start(self.next_title, False, False, 0)
+        self.next_sub = label("", ("muted",), wrap=True)
+        nt.pack_start(self.next_sub, False, False, 0)
+        nr.pack_start(nt, True, True, 0)
+        self.next_btn = self.action_button("", self._do_next_step, primary=True)
+        nr.pack_end(self.next_btn, False, False, 0)
+        self.next_secondary = self.action_button(_("Quick clean"), self.quick_clean)
+        nr.pack_end(self.next_secondary, False, False, 0)
+        self.next_card.pack_start(nr, False, False, 0)
+        self._next_kind = "scan"
+        self._update_next_step(0, 0, False, False, "")
+        page.pack_start(self.next_card, False, False, 0)
 
         week = card("ecard")
         wh = hbox(10)
@@ -114,7 +208,7 @@ class DashboardPage:
 
         # gauge cards
         self.g_cpu, cpu_card, cpu_foot = self._gauge_card(
-            _("Processor Activity"), "speedometer-symbolic", EMERALD, _("CPU load"), _('{0} threads').format(os.cpu_count()), "ok")
+            _("Processor Activity"), "speedometer-symbolic", c1, _("CPU load"), _('{0} threads').format(os.cpu_count()), "ok")
         cpu_foot.pack_start(label(cpu_model, ("faint", "mono"), xalign=0.5, ellipsize=True), False, False, 0)
         lr = hbox(0)
         load_name = label(_("Load average"), ("faint", "mono"))
@@ -123,14 +217,15 @@ class DashboardPage:
         self.load_lbl = label("–", ("stat-val",), xalign=1.0)
         lr.pack_end(self.load_lbl, False, False, 0)
         cpu_foot.pack_start(lr, False, False, 0)
+        self.load_row = lr
 
         self.g_mem, mem_card, mem_foot = self._gauge_card(
-            _("System Memory"), "media-flash-symbolic", BLUE, _("RAM used"), human(self.sampler.sample()["mem_total"]),
+            _("System Memory"), "media-flash-symbolic", c2, _("RAM used"), human(self.sampler.sample()["mem_total"]),
             "blue")
         self.mem_used, self.mem_swap = self._tiles(mem_foot, _("USED"), _("SWAP USED"))
 
         self.g_disk, disk_card, disk_foot = self._gauge_card(
-            _("Root Disk"), "drive-harddisk-symbolic", ORANGE, _("Storage full"), human(shutil.disk_usage("/").total),
+            _("Root Disk"), "drive-harddisk-symbolic", c1, _("Storage full"), human(shutil.disk_usage("/").total),
             "orange")
         self.disk_used, self.disk_free = self._tiles(disk_foot, _("OCCUPIED"), _("AVAILABLE"))
 
@@ -141,17 +236,17 @@ class DashboardPage:
         self._gpu_busy = False
         if gpus:
             self.g_gpu, gpu_card, gpu_foot = self._gauge_card(
-                _("Graphics Activity"), "video-display-symbolic", VIOLET, _("GPU load"), gpus[0]["name"], "info")
+                _("Graphics Activity"), "video-display-symbolic", c1, _("GPU load"), gpus[0]["name"], "info")
             self.gpu_vram, self.gpu_temp = self._tiles(gpu_foot, _("VRAM USED"), _("TEMPERATURE"))
             legend = hbox(12)
             legend.set_halign(Gtk.Align.CENTER)
-            legend.pack_start(self._legend("GPU", VIOLET), False, False, 0)
-            legend.pack_start(self._legend("VRAM", BLUE), False, False, 0)
-            self.gpu_history = LineChart([("GPU", VIOLET), ("VRAM", BLUE)], points=60, height=44, fixed_max=100,
+            legend.pack_start(self._legend("GPU", c1), False, False, 0)
+            legend.pack_start(self._legend("VRAM", c2), False, False, 0)
+            self.gpu_history = LineChart([("GPU", c1), ("VRAM", c2)], points=60, height=44, fixed_max=100,
                                          axis=False)
             gpu_foot.pack_start(legend, False, False, 2)
             gpu_foot.pack_start(self.gpu_history, False, False, 2)
-            self.gpu_chart = LineChart([(_("Temperature"), ORANGE)], points=60, height=44, fixed_max=100, axis=False,
+            self.gpu_chart = LineChart([(_("Temperature"), c2)], points=60, height=44, fixed_max=100, axis=False,
                                        fmt=lambda v: f"{v:.0f}°C")
             gpu_foot.pack_start(self.gpu_chart, False, False, 2)
             self._gpu_hot = []                          # recent temperatures, for the sustained-heat warning
@@ -161,12 +256,12 @@ class DashboardPage:
                 self.gpu_chart.push(t)
         if len(gpus) > 1:
             self.g_gpu2, gpu2_card, gpu2_foot = self._gauge_card(
-                _("Graphics Activity"), "video-display-symbolic", VIOLET, _("GPU load"), gpus[1]["name"], "info")
+                _("Graphics Activity"), "video-display-symbolic", c1, _("GPU load"), gpus[1]["name"], "info")
             (self.gpu2_temp,) = self._tiles(gpu2_foot, _("TEMPERATURE"))
         self._gpu_more = []                 # (key, gauge, temperature label, card, name) for each card after the second
         for i, g in enumerate(gpus[2:], start=3):
             gauge, more_card, more_foot = self._gauge_card(
-                _("Graphics Activity"), "video-display-symbolic", VIOLET, _("GPU load"), g["name"], "info")
+                _("Graphics Activity"), "video-display-symbolic", c1, _("GPU load"), g["name"], "info")
             (temp,) = self._tiles(more_foot, _("TEMPERATURE"))
             self._gpu_more.append((f"gpu{i}", gauge, temp, more_card, g["name"]))
 
@@ -175,10 +270,10 @@ class DashboardPage:
         ph = hbox(8)
         ph.pack_start(icon("org.gnome.SystemMonitor-symbolic", Gtk.IconSize.BUTTON, "ok"), False, False, 0)
         ph.pack_start(label(_("Live Performance"), ("h2",)), False, False, 0)
-        for name, col in (("RAM", BLUE), ("CPU", EMERALD)):
+        for name, col in (("RAM", c2), ("CPU", c1)):
             ph.pack_end(self._legend(name, col), False, False, 4)
         perf.pack_start(ph, False, False, 0)
-        self.perf_chart = LineChart([("CPU", EMERALD), ("RAM", BLUE)], points=90, height=150, fixed_max=100)
+        self.perf_chart = LineChart([("CPU", c1), ("RAM", c2)], points=90, height=150, fixed_max=100)
         perf.pack_start(self.perf_chart, True, True, 10)
 
         # health card
@@ -189,7 +284,7 @@ class DashboardPage:
         self.health_pill = pill(_("scanning"), "dim")
         hh.pack_end(self.health_pill, False, False, 0)
         hc.pack_start(hh, False, False, 0)
-        self.g_health = RingGauge(EMERALD, _("of 100"), size=118)
+        self.g_health = RingGauge(c1, _("of 100"), size=118)
         hc.pack_start(self.g_health, False, False, 6)
         counts = hbox(6)
         counts.set_halign(Gtk.Align.CENTER)
@@ -198,7 +293,7 @@ class DashboardPage:
         for p in (self.cnt_fail, self.cnt_warn, self.cnt_info):
             counts.pack_start(p, False, False, 0)
         hc.pack_start(counts, False, False, 4)
-        self.trend_chart = LineChart([(_("Score"), EMERALD)], points=30, height=48, fixed_max=100, axis=False)
+        self.trend_chart = LineChart([(_("Score"), c1)], points=30, height=48, fixed_max=100, axis=False)
         hc.pack_start(self.trend_chart, False, False, 2)
         self.trend_lbl = label("", ("faint",), xalign=0.5, wrap=True)
         self.trend_lbl.set_justify(Gtk.Justification.CENTER)
@@ -206,13 +301,6 @@ class DashboardPage:
         self.issue_summary = label(_("Scanning…"), ("faint",), xalign=0.5, wrap=True)
         self.issue_summary.set_justify(Gtk.Justification.CENTER)
         hc.pack_start(self.issue_summary, False, False, 6)
-        acts = vbox(6)
-        acts.pack_start(self.action_button(_("Fix all issues"), self.fix_all, primary=True,
-                                           icon_name="emblem-ok-symbolic"), False, False, 0)
-        # stacked, not side by side: in an equal-width grid this card sets every column's minimum
-        acts.pack_start(self.action_button(_("Recommended tweaks"), self.apply_recommended), False, False, 0)
-        acts.pack_start(self.action_button(_("Quick clean"), self.quick_clean), False, False, 0)
-        hc.pack_end(acts, False, False, 0)
 
         # network chart
         net = card()
@@ -222,7 +310,7 @@ class DashboardPage:
         self.net_lbl = label("", ("faint", "mono"), xalign=1.0, ellipsize=True)
         nh.pack_end(self.net_lbl, True, True, 0)
         net.pack_start(nh, False, False, 0)
-        self.net_chart = LineChart([(_("Down"), VIOLET), (_("Up"), ORANGE)], points=90, height=100, fmt=rate, log=True)
+        self.net_chart = LineChart([(_("Down"), c1), (_("Up"), c2)], points=90, height=100, fmt=rate, log=True)
         net.pack_start(self.net_chart, True, True, 10)
 
         # system details
@@ -351,7 +439,7 @@ class DashboardPage:
         counts[checks.INFO] = sum(1 for cid, r in res.items() if r.status == checks.INFO and cid not in hidden)
         score = max(0, 100 - counts[checks.FAIL] * 15 - counts[checks.WARN] * 5)  # tips do not count
         st = theme.STATUS[self._theme_eff]
-        color, kind, word = ((st["ok"], "ok", _("healthy")) if score >= 85 else
+        color, kind, word = ((self._dash_colours()[0], "ok", _("healthy")) if score >= 85 else
                              (st["warn"], "warn", _("needs care")) if score >= 60 else (st["fail"], "fail", _("at risk")))
         self.g_health.color = color
         self.g_health.set_value(score, str(score))
@@ -364,6 +452,8 @@ class DashboardPage:
         self.cnt_fail.set_text(ngettext('{0} problem', '{0} problems', counts[checks.FAIL]).format(counts[checks.FAIL]))
         self.cnt_warn.set_text(ngettext('{0} warning', '{0} warnings', counts[checks.WARN]).format(counts[checks.WARN]))
         self.cnt_info.set_text(ngettext('{0} tip', '{0} tips', counts[checks.INFO]).format(counts[checks.INFO]))
+        self._update_next_step(counts[checks.FAIL], counts[checks.WARN], bool(bk) and bk.status == checks.WARN,
+                               bool(res), bk.summary if bk else "")
         fixable = sum(1 for r in res.values() if r.fix and r.status in (checks.WARN, checks.FAIL)
                       and r.fix.kind in ("root", "user", "tweak"))
         self.issue_summary.set_text(
