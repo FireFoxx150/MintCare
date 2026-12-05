@@ -24,6 +24,13 @@ class ReportAccessibility(unittest.TestCase):
         page = report.render_html(sample())
         self.assertIn("<th", page)
 
+    def test_fans_and_voltages_are_listed_when_there_are_any(self):
+        page = report.render_html(dict(sample(), fans=[("CPU Fan", 1161)], voltages=[("+5V", 5.014)]))
+        self.assertIn("CPU Fan", page)
+        self.assertIn("1161 RPM", page)
+        self.assertIn("5.01 V", page)
+        self.assertNotIn("RPM", report.render_html(sample()))
+
 
 if __name__ == "__main__":
     unittest.main()
