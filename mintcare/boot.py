@@ -3,7 +3,7 @@
 import re
 
 from .i18n import _
-from .util import out, run, unit_enabled
+from .util import out, q, run, unit_enabled
 
 # Services MintCare may offer to disable, with what you lose by doing so.
 SAFE_TO_DISABLE = {
@@ -120,11 +120,11 @@ UNIT_MARKERS = "/var/lib/mintcare/units"
 
 def disable_script(unit):
     # the marker lets "Undo all" re-enable exactly the services MintCare turned off
-    return f"systemctl disable --now {unit} && mkdir -p {UNIT_MARKERS} && touch {UNIT_MARKERS}/{unit}"
+    return f"systemctl disable --now {q(unit)} && mkdir -p {UNIT_MARKERS} && touch {q(f'{UNIT_MARKERS}/{unit}')}"
 
 
 def enable_script(unit):
-    return f"systemctl enable --now {unit} && rm -f {UNIT_MARKERS}/{unit}"
+    return f"systemctl enable --now {q(unit)} && rm -f {q(f'{UNIT_MARKERS}/{unit}')}"
 
 
 STARTUP_MSG = "b07a249cd024414a82dd00cd181378ff"      # systemd's "Startup finished" message id

@@ -81,7 +81,9 @@ KIND_FOR_HEADING = {
 def record(kind, title, ok=True, detail="", admin=False):
     try:
         STATE.mkdir(parents=True, exist_ok=True)
-        with HISTORY_FILE.open("a") as f:
+        fd = os.open(HISTORY_FILE, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+        os.fchmod(fd, 0o600)                      # the history names files and apps, so keep it private
+        with os.fdopen(fd, "a") as f:
             f.write(json.dumps({"ts": time.time(), "kind": kind, "title": title, "ok": ok,
                                 "detail": detail, "admin": admin}) + "\n")
         _trim()
