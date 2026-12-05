@@ -5,7 +5,6 @@ Mixed into MintCareWindow.
 
 import os
 import time
-from pathlib import Path
 
 from gi.repository import GLib, Gtk
 
@@ -163,7 +162,7 @@ class LogPage:
             path += ".txt"
         from . import report
         try:
-            Path(path).write_text(report.activity_text(events, private))
+            report.write_private(path, report.activity_text(events, private))
         except OSError as e:
             self.log(_('Could not save the activity report: {0}').format(e))
             self.set_status(_('Could not save {0}').format(os.path.basename(path)), bad=True)

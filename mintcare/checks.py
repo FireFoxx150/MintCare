@@ -20,7 +20,7 @@ from typing import Callable, Optional
 from .i18n import _, ngettext
 from . import tweaks
 from .util import (cpu_vendor, has_cmd, has_ssd, human, is_laptop, out, pkg_installed,
-                   read, run, sysctl, unit_enabled, unit_active)
+                   q, read, run, sysctl, unit_enabled, unit_active)
 
 OK, INFO, WARN, FAIL = "ok", "info", "warn", "fail"
 
@@ -118,8 +118,9 @@ def c_hostname():
         parts = line.split("#")[0].split()
         if host in parts[1:]:
             return Result(OK, _("Hostname '{0}' is in /etc/hosts").format(host))
+    entry = f"127.0.1.1\t{host}"
     return Result(WARN, _("Hostname '{0}' missing from /etc/hosts (sudo can be slow)").format(host),
-                  Fix("root", f"echo '127.0.1.1\t{host}' >> /etc/hosts", _("Add entry")))
+                  Fix("root", f"echo {q(entry)} >> /etc/hosts", _("Add entry")))
 
 
 def wifi_security(listing):
@@ -376,7 +377,7 @@ def c_failed_units():
         return Result(OK, _("No failed system services"))
     shown = ", ".join(units[:4]) + (" ..." if len(units) > 4 else "")
     return Result(WARN, ngettext('{0} failed service: {1}', '{0} failed services: {1}', len(units)).format(len(units), shown),
-                  Fix("root", "\n".join(f"systemctl restart {u} || true" for u in units) +
+                  Fix("root", "\n".join(f"systemctl restart {q(u)} || true" for u in units) +
                       "\nsystemctl reset-failed", _("Restart them")))
 
 
@@ -386,7 +387,7 @@ def c_user_failed_units():
     if not units:
         return Result(OK, _("No failed user services"))
     return Result(WARN, ngettext('Failed user service: {0}', 'Failed user services: {0}', len(units)).format(', '.join(units[:4])),
-                  Fix("user", "\n".join(f"systemctl --user restart {u} || true" for u in units) +
+                  Fix("user", "\n".join(f"systemctl --user restart {q(u)} || true" for u in units) +
                       "\nsystemctl --user reset-failed", _("Restart them")))
 
 
@@ -505,7 +506,7 @@ def c_home_perms():
     mode = home.stat().st_mode & 0o777
     if mode & 0o007:
         return Result(WARN, _('Home folder is readable by other users (mode {0:o})').format(mode),
-                      Fix("user", f"chmod 750 {home}", _("Make private")))
+                      Fix("user", f"chmod 750 {q(str(home))}", _("Make private")))
     return Result(OK, _('Home folder is private (mode {0:o})').format(mode))
 
 

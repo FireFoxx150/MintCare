@@ -267,7 +267,7 @@ print(("Enabled" if enable else "Disabled") + " source in " + path)
 
 def toggle_script(src, enable):
     return (f"cp -a {q(src.file)} /var/lib/mintcare/ 2>/dev/null || true\n"
-            f"python3 -c {q(_PY_TOGGLE)} {q(src.file)} {src.line} {src.fmt} {'1' if enable else '0'}")
+            f"python3 -I -c {q(_PY_TOGGLE)} {q(src.file)} {src.line} {src.fmt} {'1' if enable else '0'}")
 
 
 def test_step():

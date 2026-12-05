@@ -208,9 +208,17 @@ def render_html(d):
     return _scrub("".join(out), d["private"])
 
 
+def write_private(path, text):
+    """Write a text file that only its owner can read: reports and activity lists can hold personal details."""
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    os.fchmod(fd, 0o600)                          # also tighten a file that was already there
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def write_html(path, private=True, progress=lambda _s: None):
     data = collect(private, progress)
-    Path(path).write_text(render_html(data))
+    write_private(path, render_html(data))
     return data
 
 
@@ -256,7 +264,10 @@ def write_pdf(page, path, timeout=60):
     GLib.timeout_add_seconds(timeout, loop.quit)
     loop.run()
     win.destroy()
-    return state["ok"] and Path(path).exists()
+    if state["ok"] and Path(path).exists():
+        os.chmod(path, 0o600)
+        return True
+    return False
 
 
 def default_folder():
@@ -278,7 +289,7 @@ def save_scheduled(fmt="pdf", folder=None, keep=10, private=True):
             path = cand
     if path is None:
         path = folder / f"MintCare-report-{stamp}.html"
-        path.write_text(page)
+        write_private(path, page)
     reports = sorted(folder.glob("MintCare-report-*"), reverse=True)
     for old in reports[keep:]:
         old.unlink(missing_ok=True)
@@ -317,6 +328,7 @@ def write_support_bundle(path, progress=lambda _s: None):
               "hardware.txt           the parts MintCare can see\n"
               "activity.txt           recent cleaning, tweaks and maintenance, newest first\n"
               "journal.txt            warnings and errors from this start-up (last 300), addresses removed\n")
+    write_private(path, "")                       # create it owner-only before the zip is written into it
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("MintCare-report.html", _scrub(page, True))
         z.writestr("hardware.txt", _scrub(hw, True))
