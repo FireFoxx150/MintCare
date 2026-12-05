@@ -337,6 +337,34 @@ def sensors(with_gpu=True):
     return found
 
 
+def _hwmon_inputs(prefix):
+    """(chip, label, number, raw value) for each hwmon input named like fan1_input, in0_input."""
+    for hw in sorted(glob("/sys/class/hwmon/hwmon*")):
+        chip = read(f"{hw}/name")
+        for inp in sorted(glob(f"{hw}/{prefix}[0-9]*_input"), key=lambda p: int(Path(p).name[len(prefix):-6])):
+            raw = read(inp, "")
+            if raw.lstrip("-").isdigit():
+                yield chip, read(inp[:-6] + "_label"), Path(inp).name[len(prefix):-6], int(raw)
+
+
+def fans():
+    """Spinning fans as dicts of label and rpm. A header with nothing on it reads 0 and is left out."""
+    found = []
+    for chip, lbl, idx, rpm in _hwmon_inputs("fan"):
+        if rpm > 0:
+            found.append({"label": lbl or f"{chip} fan {idx}", "rpm": rpm})
+    return found
+
+
+def voltages():
+    """Named supply voltages as dicts of label and volts. Graphics chips and unnamed or zero readings are left out."""
+    found = []
+    for chip, lbl, idx, milli in _hwmon_inputs("in"):
+        if lbl and milli > 0 and chip not in ("amdgpu", "nouveau", "radeon"):
+            found.append({"label": re.sub(r" Voltage$", "", lbl), "volts": milli / 1000})
+    return found
+
+
 def cpu_temp():
     for s in sensors(with_gpu=False):
         if s["group"] == "cpu":
