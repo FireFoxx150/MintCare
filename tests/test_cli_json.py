@@ -172,6 +172,24 @@ class Existing(unittest.TestCase):
             self.assertEqual(d["drives"][0]["serial"], "AA123")
         self.assertEqual(d["inventory"][0], {"kind": "cpu", "name": "Chip", "detail": "8 cores"})
 
+    def test_hardware_lists_fans_and_voltages(self):
+        fans = [{"label": "CPU Fan", "rpm": 1161}]
+        volts = [{"label": "+5V", "volts": 5.014}]
+        with mock.patch.object(hardware, "drives", return_value=[]), \
+                mock.patch.object(hardware, "inventory", return_value=[]), \
+                mock.patch.object(hardware, "sensors", return_value=[]), \
+                mock.patch.object(hardware, "throttling", return_value=[]), \
+                mock.patch.object(hardware, "fans", return_value=fans), \
+                mock.patch.object(hardware, "voltages", return_value=volts), \
+                mock.patch.object(boot, "times", return_value={}), \
+                mock.patch.object(boot, "blame", return_value=[]):
+            _rc, d = data("hardware", "--json")
+            self.assertEqual((d["fans"], d["voltages"]), (fans, volts))
+            rc, text = run("hardware")
+        self.assertEqual(rc, 0)
+        self.assertIn("1161 RPM", text)
+        self.assertIn("5.01 V", text)
+
     def test_json_cannot_be_mixed_with_actions(self):
         for argv in (["scan", "--json", "--fix"], ["tweaks", "--json", "--apply", "bbr"],
                      ["clean", "--json", "--run"]):
