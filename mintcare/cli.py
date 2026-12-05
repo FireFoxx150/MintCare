@@ -162,6 +162,7 @@ def cmd_hardware(args):
         return emit(args, {
             "inventory": [{"kind": k, "name": n, "detail": d} for k, n, d in hardware.inventory()],
             "drives": drives, "temperatures": hardware.sensors(),
+            "fans": hardware.fans(), "voltages": hardware.voltages(),
             "throttling": [{"component": comp, "status": lvl, "detail": t} for comp, lvl, t in hardware.throttling()],
             "boot": {"times": boot.times(), "slowest": boot.blame(8)}})
     for kind, name, detail in hardware.inventory():
@@ -182,6 +183,14 @@ def cmd_hardware(args):
         print(f" {c(lvl, SYMBOL[lvl])} {s_['label']:<26} {s_['temp']:5.1f}°C")
     for comp, lvl, t in hardware.throttling():
         print(f" {c(lvl, SYMBOL[lvl])} {comp}: {t}")
+    if hardware.fans():
+        print("\nFans:")
+        for f in hardware.fans():
+            print(f"   {f['label']:<26} {f['rpm']:5d} RPM")
+    if hardware.voltages():
+        print("\nVoltages:")
+        for v in hardware.voltages():
+            print(f"   {v['label']:<26} {v['volts']:5.2f} V")
     t = boot.times()
     if t.get("total"):
         print(f"\nBoot: {t['total']:.1f} s  (" +

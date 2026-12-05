@@ -66,6 +66,8 @@ def collect(private=True, progress=lambda _s: None):
         "hardware": [(n, dt) for k, n, dt in hardware.inventory() if k != "drive"],
         "sensors": [(s["label"], s["temp"], hardware.temp_level(s)) for s in hardware.sensors()],
         "throttling": hardware.throttling(),
+        "fans": [(f["label"], f["rpm"]) for f in hardware.fans()],
+        "voltages": [(v["label"], v["volts"]) for v in hardware.voltages()],
         "boot": bt,
         "blame": [(r["unit"], r["secs"], r["critical"]) for r in boot.blame(8)] if bt else [],
         "tweaks": [(t.category, t.title, t.state()) for t in tweaks.TWEAKS if t.available() and t.state() != "off"],
@@ -167,6 +169,13 @@ def render_html(d):
                 for lbl, t, lv in d["sensors"]]
         out += [f"<tr><td>{_('{0} throttling').format(e(comp))}</td><td colspan='2'>{_pill(lv)} {e(txt)}</td></tr>"
                 for comp, lv, txt in d["throttling"]]
+        out.append("</table></div>")
+
+    if d.get("fans") or d.get("voltages"):
+        title = _("Fans and voltages")   # outside the f-string so xgettext finds it
+        out.append(f"<h2>{title}</h2><div class='card'><table>")
+        out += [f"<tr><td>{e(lbl)}</td><td class='mono'>{rpm} RPM</td></tr>" for lbl, rpm in d.get("fans", [])]
+        out += [f"<tr><td>{e(lbl)}</td><td class='mono'>{v:.2f} V</td></tr>" for lbl, v in d.get("voltages", [])]
         out.append("</table></div>")
 
     if d["boot"].get("total"):
