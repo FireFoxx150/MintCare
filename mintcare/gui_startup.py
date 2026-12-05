@@ -2,7 +2,6 @@
 
 import os
 import time
-from pathlib import Path
 
 from gi.repository import GLib, Gtk
 
@@ -110,7 +109,7 @@ class StartupPage:
                 self.set_status(_("Could not build the startup list"), bad=True)
                 return
             try:
-                Path(path).write_text(text)
+                report.write_private(path, text)
             except OSError as e:
                 self.log(_('Could not save the startup list: {0}').format(e))
                 self.set_status(_('Could not save {0}').format(os.path.basename(path)), bad=True)
