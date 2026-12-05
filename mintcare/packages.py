@@ -241,7 +241,7 @@ def _replace_in_file(path, old, new):
     quoted, so no character of a mirror address is read by the shell or taken as a sed pattern."""
     code = ('import pathlib, sys; p = pathlib.Path(sys.argv[1]); '
             'p.write_text(p.read_text(encoding="utf-8").replace(sys.argv[2], sys.argv[3]), encoding="utf-8")')
-    return f"python3 -c {q(code)} {q(str(path))} {q(old)} {q(new)}"
+    return f"python3 -I -c {q(code)} {q(str(path))} {q(old)} {q(new)}"
 
 
 def switch_mirrors_step(mint_url, ubuntu_url):
