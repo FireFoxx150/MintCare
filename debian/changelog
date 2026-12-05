@@ -1,3 +1,19 @@
+mintcare (1.12.22) noble; urgency=medium
+
+  * Hardware: temperature sensors are named by what they measure, such as
+    CPU Socket, Chipset and Motherboard, and each graphics chip is named
+    after the card. Sensors that cannot be read are left out.
+  * Hardware: fan speeds and supply voltages are shown next to the
+    temperatures. They are also in "mintcare hardware", its --json output
+    and the health report.
+  * Security: scripts that run as root use Python in isolated mode, and
+    values from outside MintCare are quoted. The speed test stays on its
+    own host and limits what it reads. Reports, exports and the history
+    file can only be read by their owner.
+  * Translations updated for German, Spanish, French, Portuguese and Italian.
+
+ -- Matthew Allwood <matthewallwood@protonmail.com>  Sat, 05 Dec 2026 09:56:20 +0000
+
 mintcare (1.12.21) noble; urgency=medium
 
   * Redesigned interface: a welcome page for first runs, a dashboard with a
