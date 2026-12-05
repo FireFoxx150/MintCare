@@ -399,14 +399,14 @@ class HardwarePage:
         if (visible or force) and not self._sensor_busy:
             self._sensor_busy = True
             self.bg(lambda: (hardware.sensors(), hardware.throttling(), hardware.cpu_freq(), hardware.nvidia(),
-                             hardware.power_draw()), self._render_sensors)
+                             hardware.power_draw(), hardware.fans(), hardware.voltages()), self._render_sensors)
         return True
 
     def _render_sensors(self, res):
         self._sensor_busy = False
         if not res:
             return
-        sens, thr, (cur, mx), gpu, watts = res
+        sens, thr, (cur, mx), gpu, watts, fans, volts = res
         for ch in self.throttle_box.get_children():
             ch.destroy()
         for comp, lvl, text in thr:
@@ -440,6 +440,15 @@ class HardwarePage:
                      f"{gpu['clock']:.0f} MHz" if gpu.get("clock") is not None else ""]
             tiles.append(("GPU · load", f"{gpu['util']:.0f}%", checks.INFO,
                           " · ".join(x for x in extra if x), gpu["util"]))
+        for f in fans:
+            tiles.append((f["label"], f"{f['rpm']} RPM", checks.INFO, "", 0))
+        for v in volts:
+            tiles.append((v["label"], f"{v['volts']:.2f} V", checks.INFO, "", 0))
+        seen = {}
+        for i, t in enumerate(tiles):  # two sensors can share a name; the tiles are keyed by it
+            seen[t[0]] = seen.get(t[0], 0) + 1
+            if seen[t[0]] > 1:
+                tiles[i] = (f"{t[0]} {seen[t[0]]}",) + t[1:]
         keys = [t[0] for t in tiles]
         if keys != list(self.sensor_tiles):
             for ch in self.sensor_flow.get_children():
