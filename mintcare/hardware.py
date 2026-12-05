@@ -278,9 +278,12 @@ def _label(chip, lbl, idx):
     return f"{base} · {lbl}" if lbl else f"{base} · temp{idx}"
 
 
+_BOARD_CHIPS = ("asus_wmi_sensors", "asus_ec_sensors")  # motherboard drivers that name their own sensors
+
+
 def sensors(with_gpu=True):
     """List of dicts: label, temp, high, crit, group. Cheap except for nvidia-smi."""
-    found, seen_core = [], []
+    found, seen_core, board_cpu = [], [], None
     for hw in sorted(glob("/sys/class/hwmon/hwmon*")):
         chip = read(f"{hw}/name")
         for inp in sorted(glob(f"{hw}/temp*_input"), key=lambda p: int(Path(p).name[4:-6] or 0)):
@@ -289,7 +292,7 @@ def sensors(with_gpu=True):
                 t = int(read(inp, "0")) / 1000
             except ValueError:
                 continue
-            if t <= -40 or t > 150:
+            if t <= -40 or t > 150 or t == 0:  # 0 is what a board reports for a sensor it cannot read
                 continue
             lbl = read(stem + "_label")
             if chip == "coretemp" and lbl.startswith("Core"):
@@ -309,8 +312,20 @@ def sensors(with_gpu=True):
             group = "cpu" if chip in ("k10temp", "coretemp", "zenpower") else \
                     "gpu" if chip in ("amdgpu", "nouveau", "radeon") else \
                     "disk" if chip in ("nvme", "drivetemp") else "other"
-            found.append({"label": _label(chip, lbl, Path(stem).name[4:]), "temp": t,
-                          "high": high, "crit": crit, "group": group})
+            label = _label(chip, lbl, Path(stem).name[4:])
+            if chip == "amdgpu":
+                name = _pci_gpu_name(Path(hw, "device").resolve().name)
+                label = f"GPU · {name}" if lbl in ("", "edge") else f"GPU · {name} {lbl}"
+            elif chip in _BOARD_CHIPS and lbl:
+                label = re.sub(r" Temperature$", "", lbl)
+            entry = {"label": label, "temp": t, "high": high, "crit": crit, "group": group}
+            if chip in _BOARD_CHIPS and label == "CPU":
+                board_cpu = entry  # the CPU's own sensor is better; keep this one only if there is none
+                continue
+            found.append(entry)
+    if board_cpu and not seen_core and not any(f["group"] == "cpu" for f in found):
+        board_cpu["group"] = "cpu"
+        found.append(board_cpu)
     if seen_core:
         found.append({"label": _("CPU · hottest core"), "temp": max(seen_core), "high": None,
                       "crit": None, "group": "cpu"})
