@@ -115,16 +115,25 @@ def speed_test(host=SPEED_HOST, seconds=8, cancel=lambda: False):
     from urllib.parse import urlparse
     ua = {"User-Agent": "MintCare speed test"}
 
+    class SameHost(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            if urlparse(newurl).netloc != urlparse(req.full_url).netloc:
+                return None                          # never follow a redirect to another host
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    opener = urllib.request.build_opener(SameHost)
+
     def get(nbytes, deadline=None):
         t0 = time.monotonic()
         got = 0
-        with urllib.request.urlopen(urllib.request.Request(f"{host}/__down?bytes={nbytes}", headers=ua),
-                                    timeout=10) as r:
+        with opener.open(urllib.request.Request(f"{host}/__down?bytes={nbytes}", headers=ua), timeout=10) as r:
             while not cancel():
                 chunk = r.read(65536)
                 if not chunk:
                     break
                 got += len(chunk)
+                if got >= nbytes:                    # asked for this much; ignore anything more
+                    break
                 if deadline and time.monotonic() > deadline:
                     break
         return got, time.monotonic() - t0
@@ -132,8 +141,8 @@ def speed_test(host=SPEED_HOST, seconds=8, cancel=lambda: False):
     def put(nbytes):
         t0 = time.monotonic()
         req = urllib.request.Request(f"{host}/__up", data=bytes(nbytes), headers=ua, method="POST")
-        with urllib.request.urlopen(req, timeout=30) as r:
-            r.read()
+        with opener.open(req, timeout=30) as r:
+            r.read(65536)                            # the reply is tiny; don't read an unbounded body
         return nbytes, time.monotonic() - t0
 
     # Latency over one kept-open connection, so it's a single round trip rather than TCP + TLS setup
@@ -144,7 +153,7 @@ def speed_test(host=SPEED_HOST, seconds=8, cancel=lambda: False):
         for _i in range(4):
             t0 = time.monotonic()
             conn.request("GET", "/__down?bytes=0", headers=ua)
-            conn.getresponse().read()
+            conn.getresponse().read(65536)
             pings.append(time.monotonic() - t0)
     finally:
         conn.close()
