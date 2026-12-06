@@ -18,8 +18,9 @@ from .util import q
 REPO = "FireFoxx150/MintCare"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 RELEASES_PAGE = f"https://github.com/{REPO}/releases"
-# The public half of the release key is installed with the package. Its private half is kept off
-# GitHub, so someone who can change a release cannot also change the key that checks it.
+# The public half of the release key is installed with the package. Its private half is the
+# MINTCARE_RELEASE_KEY secret of the GitHub `release` environment (see RELEASING.md), so a release
+# is only as trusted as that environment's reviewer and tag rules.
 RELEASE_KEY = Path("/usr/share/mintcare/release-signing.pub")
 # The most a package download may be when the release does not say how big it is.
 MAX_PACKAGE = 200 << 20
