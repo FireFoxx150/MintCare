@@ -44,7 +44,8 @@ goes into the repository.
    Releases fail until this file is in the repository.
 3. On GitHub, go to Settings → Environments, create an environment named `release`, and add yourself as a
    required reviewer. Add an environment secret named `MINTCARE_RELEASE_KEY` containing the whole of
-   `mintcare-release.key`.
+   `mintcare-release.key`. Under deployment branches and tags, allow only the `v*` tags, so that a branch
+   cannot run the release job with the key. Anyone who can run this environment can sign a release.
 4. Keep a copy of `mintcare-release.key` in your password manager, then delete the local file. If the key is
    lost, the next release needs a new key, and users must reinstall a package that carries it, because the
    updater refuses any release it can't verify.
