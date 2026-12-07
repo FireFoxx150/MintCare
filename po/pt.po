@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 13:03+0000\n"
+"POT-Creation-Date: 2026-12-07 13:21+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Portuguese\n"
@@ -1164,7 +1164,7 @@ msgid "Personal file backup"
 msgstr "Backup de arquivos pessoais"
 
 #: mintcare/checks.py:712 mintcare/checks.py:713 mintcare/gui.py:589
-#: mintcare/report.py:57 mintcare/tweaks.py:354 mintcare/tweaks.py:372
+#: mintcare/report.py:58 mintcare/tweaks.py:354 mintcare/tweaks.py:372
 #: mintcare/tweaks.py:378
 msgid "Memory"
 msgstr "Memória"
@@ -1731,7 +1731,7 @@ msgstr ""
 "Por favor, deixe-o como está. Desligar as iscas na página Segurança o "
 "remove.\n"
 
-#: mintcare/guard.py:122
+#: mintcare/guard.py:123
 #, python-brace-format
 msgid ""
 "Possible malware in Downloads: {0}. Keep it closed and check it on the "
@@ -1740,14 +1740,16 @@ msgstr ""
 "Possível malware em Downloads: {0}. Não o abra e verifique-o na página "
 "Segurança."
 
-#: mintcare/guard.py:126
+#: mintcare/guard.py:127
 #, python-brace-format
 msgid ""
 "MintCare could not check {0} for malware, so it is not known to be safe. "
 "Check it before you open it."
-msgstr "O MintCare não conseguiu verificar {0} em busca de malware, por isso não se sabe se é seguro. Verifique-o antes de o abrir."
+msgstr ""
+"O MintCare não conseguiu verificar {0} em busca de malware, por isso não se "
+"sabe se é seguro. Verifique-o antes de o abrir."
 
-#: mintcare/guard.py:176
+#: mintcare/guard.py:181
 #, python-brace-format
 msgid ""
 "A decoy file in Documents was deleted or renamed: {0}. Something may be "
@@ -1756,7 +1758,7 @@ msgstr ""
 "Um arquivo isca em Documentos foi apagado ou renomeado: {0}. Algo pode estar "
 "alterando seus arquivos."
 
-#: mintcare/guard.py:179
+#: mintcare/guard.py:184
 #, python-brace-format
 msgid ""
 "A decoy file in Documents was changed: {0}. Something may be changing your "
@@ -1765,7 +1767,7 @@ msgstr ""
 "Um arquivo isca em Documentos foi alterado: {0}. Algo pode estar alterando "
 "seus arquivos."
 
-#: mintcare/guard.py:230
+#: mintcare/guard.py:235
 msgid "ClamAV isn't installed (clamscan not found)"
 msgstr "O ClamAV não está instalado (clamscan não encontrado)"
 
@@ -2053,7 +2055,7 @@ msgstr "Disco"
 msgid "Graphics"
 msgstr "Gráficos"
 
-#: mintcare/gui.py:589 mintcare/report.py:56
+#: mintcare/gui.py:589 mintcare/report.py:57
 msgid "Processor"
 msgstr "Processador"
 
@@ -3237,7 +3239,7 @@ msgstr ""
 "registra o que mudou em <tt>/var/lib/mintcare</tt>, então cada otimização "
 "pode ser desligada de novo na página Otimizar."
 
-#: mintcare/gui_dashboard.py:378 mintcare/report.py:54 mintcare/tweaks.py:641
+#: mintcare/gui_dashboard.py:378 mintcare/report.py:55 mintcare/tweaks.py:641
 #: mintcare/tweaks.py:647
 msgid "Desktop"
 msgstr "Área de trabalho"
@@ -3291,7 +3293,7 @@ msgstr "Mês: "
 msgid "Week: "
 msgstr "Semana: "
 
-#: mintcare/gui_dashboard.py:442 mintcare/report.py:175
+#: mintcare/gui_dashboard.py:442 mintcare/report.py:185
 msgid "healthy"
 msgstr "saudável"
 
@@ -6340,7 +6342,7 @@ msgstr ""
 msgid "Boot loader"
 msgstr "Carregador de inicialização"
 
-#: mintcare/gui_startup.py:140 mintcare/report.py:55 mintcare/startup_list.py:9
+#: mintcare/gui_startup.py:140 mintcare/report.py:56 mintcare/startup_list.py:9
 msgid "Kernel"
 msgstr "Kernel"
 
@@ -7470,7 +7472,7 @@ msgstr "O disco de backup do Timeshift não está conectado."
 msgid "Timeshift snapshot ({0})"
 msgstr "Snapshot do Timeshift ({0})"
 
-#: mintcare/maintenance.py:359 mintcare/report.py:31
+#: mintcare/maintenance.py:359 mintcare/report.py:32
 msgid "Running checks…"
 msgstr "Fazendo as verificações…"
 
@@ -7995,74 +7997,74 @@ msgstr "{0} já foi fechado"
 msgid "Restore normal priority: {0} ({1})"
 msgstr "Restaurar prioridade normal: {0} ({1})"
 
-#: mintcare/report.py:22
+#: mintcare/report.py:23
 msgid "Problem"
 msgstr "Problema"
 
-#: mintcare/report.py:22
+#: mintcare/report.py:23
 msgid "Tip"
 msgstr "Dica"
 
-#: mintcare/report.py:22
+#: mintcare/report.py:23
 msgid "Warning"
 msgstr "Aviso"
 
-#: mintcare/report.py:41
+#: mintcare/report.py:42
 msgid "Reading drives and sensors…"
 msgstr "Lendo discos e sensores…"
 
-#: mintcare/report.py:46
+#: mintcare/report.py:47
 msgid "Reading boot and startup…"
 msgstr "Lendo a inicialização…"
 
-#: mintcare/report.py:53
+#: mintcare/report.py:54
 msgid "Distribution"
 msgstr "Distribuição"
 
-#: mintcare/report.py:56
+#: mintcare/report.py:57
 #, python-brace-format
 msgid "{0} ({1} threads)"
 msgstr "{0} ({1} threads)"
 
-#: mintcare/report.py:58
+#: mintcare/report.py:59
 msgid "Root disk"
 msgstr "Disco do sistema"
 
-#: mintcare/report.py:58
+#: mintcare/report.py:59
 #, python-brace-format
 msgid "{0} used of {1} ({2}%)"
 msgstr "{0} usados de {1} ({2}%)"
 
-#: mintcare/report.py:59
+#: mintcare/report.py:60
 msgid "TCP congestion control"
 msgstr "Controle de congestionamento TCP"
 
-#: mintcare/report.py:61
+#: mintcare/report.py:62
 msgid "Swappiness"
 msgstr "Swappiness"
 
-#: mintcare/report.py:62
+#: mintcare/report.py:63
 msgid "Uptime"
 msgstr "Tempo ligado"
 
-#: mintcare/report.py:62
+#: mintcare/report.py:63
 #, python-brace-format
 msgid "{0}d {1}h {2}m"
 msgstr "{0} d {1} h {2} min"
 
-#: mintcare/report.py:149
+#: mintcare/report.py:159
 msgid " · personal details removed"
 msgstr " · dados pessoais removidos"
 
-#: mintcare/report.py:175
+#: mintcare/report.py:185
 msgid "check"
 msgstr "verificar"
 
-#: mintcare/report.py:175
+#: mintcare/report.py:185
 msgid "failing"
 msgstr "falhando"
 
-#: mintcare/report.py:192
+#: mintcare/report.py:202
 msgid "Fans and voltages"
 msgstr "Ventoinhas e tensões"
 
@@ -8342,15 +8344,20 @@ msgstr ""
 "Não foi possível ler o número de série deste disco, por isso ele não pode "
 "ser confiável."
 
-#: mintcare/space.py:438
+#: mintcare/space.py:451
 #, python-brace-format
 msgid "{0} has the setuid or setgid bit set, so it is not restored."
 msgstr "{0} tem o bit setuid ou setgid ativado, por isso não é restaurado."
 
-#: mintcare/space.py:440
+#: mintcare/space.py:453
 #, python-brace-format
 msgid "{0} has file capabilities set, so it is not restored."
 msgstr "{0} tem capacidades de arquivo ativadas, por isso não é restaurado."
+
+#: mintcare/space.py:456
+#, python-brace-format
+msgid "{0} is reached through a symbolic link, so it is not restored."
+msgstr "{0} é acedido através de um link simbólico, por isso não é restaurado."
 
 #: mintcare/startup_list.py:11
 #, python-brace-format
