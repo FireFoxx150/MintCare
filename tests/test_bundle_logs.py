@@ -24,6 +24,22 @@ class BundleLogs(unittest.TestCase):
         self.assertNotIn("secret", clean)
         self.assertIn("://example.com/repo", clean)
 
+    def test_ipv6_addresses_are_removed_but_clock_times_are_kept(self):
+        clean = report._scrub("sshd: from 2001:db8::1 port 22, loopback ::1, at 10:23:45", True)
+        self.assertNotIn("2001:db8", clean)
+        self.assertNotIn("::1", clean)
+        self.assertIn("10:23:45", clean)
+
+    def test_dash_form_mac_addresses_are_removed(self):
+        clean = report._scrub("Exec=/usr/bin/x --device aa-bb-cc-dd-ee-ff", True)
+        self.assertNotIn("aa-bb-cc", clean)
+        self.assertIn("[mac]", clean)
+
+    def test_scheme_less_credentials_are_removed(self):
+        clean = report._scrub("restic failed: sftp:backupuser@nas.local:/srv/backup", True)
+        self.assertNotIn("backupuser", clean)
+        self.assertIn("nas.local", clean)
+
 
 if __name__ == "__main__":
     unittest.main()
