@@ -9,6 +9,7 @@ import html
 import ipaddress
 import os
 import platform
+import pwd
 import re
 import shutil
 import socket
@@ -93,6 +94,11 @@ def _scrub_ipv6(text):
     return re.sub(r"(?<![0-9A-Za-z:])[0-9A-Fa-f:]*:[0-9A-Fa-f:]*(?![0-9A-Za-z])", replace, text)
 
 
+def _local_users():
+    """Login names of the human accounts on this machine, so other people's accounts are removed too."""
+    return [entry.pw_name for entry in pwd.getpwall() if 1000 <= entry.pw_uid < 60000]
+
+
 def _scrub(text, private):
     if not private:
         return text
@@ -107,6 +113,10 @@ def _scrub(text, private):
             text = text.replace(old, new)
     if len(user) > 2:
         text = text.replace(user, "user")
+    text = re.sub(r"/home/[^/\s'\"]+", "~", text)   # home folders of other accounts
+    for name in _local_users():
+        if len(name) > 2:
+            text = re.sub(rf"\b{re.escape(name)}\b", "user", text)
     return text
 
 
