@@ -1,5 +1,6 @@
 import time
 import unittest
+from unittest.mock import patch
 
 from mintcare import report
 
@@ -39,6 +40,13 @@ class BundleLogs(unittest.TestCase):
         clean = report._scrub("restic failed: sftp:backupuser@nas.local:/srv/backup", True)
         self.assertNotIn("backupuser", clean)
         self.assertIn("nas.local", clean)
+
+    def test_other_accounts_names_and_home_folders_are_removed(self):
+        with patch.object(report, "_local_users", return_value=["alice"]):
+            clean = report._scrub("sshd: Accepted for alice from 10.0.0.5; opened /home/alice/notes", True)
+        self.assertNotIn("alice", clean)
+        self.assertNotIn("/home/", clean)
+        self.assertIn("user", clean)
 
 
 if __name__ == "__main__":
