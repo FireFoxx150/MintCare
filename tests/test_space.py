@@ -163,6 +163,22 @@ class TimeshiftRestore(TempDirTest):
         script = space.restore_file_script("snap1", [self.snap_file("etc/fstab")], base=self.tmp)
         self.assertIn("pin_ok || {", script)                # the pin is checked again before each copy
 
+    def test_a_link_above_the_destination_stops_the_copy(self):
+        """A link planted in the live system after the snapshot was checked must not send the root copy elsewhere."""
+        real = os.path.join(self.tmp, "real")
+        os.makedirs(real)
+        os.symlink(real, os.path.join(self.tmp, "link"))
+        for folder, allowed in (("link", False), ("real", True)):
+            dest = os.path.join(self.tmp, folder, "sub", "tool")
+            args = " ".join(shlex.quote(d) for d in space._folders_above(dest))
+            rc = subprocess.run(["sh", "-c", f"{space.NOLINKS_FN}; nolinks {args}"]).returncode
+            self.assertEqual(rc == 0, allowed, dest)
+
+    def test_the_script_checks_for_links_before_each_copy(self):
+        script = space.restore_file_script("snap1", [self.snap_file("etc/fstab")], base=self.tmp)
+        self.assertIn(space.NOLINKS_FN, script)
+        self.assertIn("nolinks ", script)
+
     def test_refuses_until_a_drive_is_pinned(self):
         os.remove(self.pin)
         with self.assertRaisesRegex(ValueError, "No backup drive is trusted yet"):

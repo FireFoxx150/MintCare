@@ -417,12 +417,25 @@ def _has_file_caps(path):
     return True
 
 
+NOLINKS_FN = 'nolinks() { for d in "$@"; do if [ -L "$d" ]; then return 1; fi; done; return 0; }'
+
+
+def _folders_above(path):
+    """Every folder above path, nearest first, up to but not including /."""
+    folders, folder = [], os.path.dirname(path)
+    while folder not in ("", "/"):
+        folders.append(folder)
+        folder = os.path.dirname(folder)
+    return folders
+
+
 def restore_file_script(name, paths, base=None):
     """Root script putting files from a Timeshift snapshot back where they were. The current file is
     kept beside it as NAME.~1~ (cp --backup=numbered). Raises ValueError for anything that isn't a
     regular file inside the snapshot, or grants privilege (setuid, setgid or file capabilities), and
     unless the trusted backup drive holds the snapshot. No -a: the copy keeps root's ownership and
-    drops the snapshot's setuid bits, but keeps its read, write and execute bits."""
+    drops the snapshot's setuid bits, but keeps its read, write and execute bits. Before each copy the
+    script refuses if a folder above the destination has become a symbolic link."""
     from .util import q
     root = os.path.realpath(snapshot_root(name, base))
     pinned = pinned_serial()
@@ -440,10 +453,13 @@ def restore_file_script(name, paths, base=None):
             raise ValueError(_("{0} has file capabilities set, so it is not restored.").format(p))
         dest = "/" + os.path.relpath(real, root)
         guard = f"pin_ok || {{ echo {q(_not_trusted())} >&2; exit 1; }}"   # checked again right before the copy
-        lines.append(f"{guard}; mkdir -p {q(os.path.dirname(dest))} && cp --no-preserve=ownership "
+        blocked = _("{0} is reached through a symbolic link, so it is not restored.").format(dest)
+        links = " ".join(q(d) for d in _folders_above(dest))
+        lines.append(f"{guard}; nolinks {links} || {{ echo {q(blocked)} >&2; exit 1; }}; "
+                     f"mkdir -p {q(os.path.dirname(dest))} && cp --no-preserve=ownership "
                      f"--preserve=timestamps --backup=numbered -- {q(real)} {q(dest)} "
                      f"&& echo {q('Restored ' + dest)}")
-    return "\n".join([_pin_fn(root, pinned)] + lines) if lines else ""
+    return "\n".join([_pin_fn(root, pinned), NOLINKS_FN] + lines) if lines else ""
 
 
 def delete_snapshot_script(name):
