@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 09:20+0000\n"
+"POT-Creation-Date: 2026-12-07 13:03+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Italian\n"
@@ -1166,7 +1166,7 @@ msgid "Personal file backup"
 msgstr "Backup dei file personali"
 
 #: mintcare/checks.py:712 mintcare/checks.py:713 mintcare/gui.py:589
-#: mintcare/report.py:56 mintcare/tweaks.py:354 mintcare/tweaks.py:372
+#: mintcare/report.py:57 mintcare/tweaks.py:354 mintcare/tweaks.py:372
 #: mintcare/tweaks.py:378
 msgid "Memory"
 msgstr "Memoria"
@@ -1740,7 +1740,14 @@ msgstr ""
 "Possibile malware in Download: {0}. Non aprirlo e controllalo nella pagina "
 "Sicurezza."
 
-#: mintcare/guard.py:174
+#: mintcare/guard.py:126
+#, python-brace-format
+msgid ""
+"MintCare could not check {0} for malware, so it is not known to be safe. "
+"Check it before you open it."
+msgstr "MintCare non è riuscito a controllare {0} per la presenza di malware, quindi non è noto che sia sicuro. Controllalo prima di aprirlo."
+
+#: mintcare/guard.py:176
 #, python-brace-format
 msgid ""
 "A decoy file in Documents was deleted or renamed: {0}. Something may be "
@@ -1749,7 +1756,7 @@ msgstr ""
 "Un file esca in Documenti è stato eliminato o rinominato: {0}. Qualcosa "
 "potrebbe star modificando i tuoi file."
 
-#: mintcare/guard.py:177
+#: mintcare/guard.py:179
 #, python-brace-format
 msgid ""
 "A decoy file in Documents was changed: {0}. Something may be changing your "
@@ -1758,7 +1765,7 @@ msgstr ""
 "Un file esca in Documenti è stato modificato: {0}. Qualcosa potrebbe star "
 "modificando i tuoi file."
 
-#: mintcare/guard.py:228
+#: mintcare/guard.py:230
 msgid "ClamAV isn't installed (clamscan not found)"
 msgstr "ClamAV non è installato (clamscan non trovato)"
 
@@ -2048,7 +2055,7 @@ msgstr "Disco"
 msgid "Graphics"
 msgstr "Grafica"
 
-#: mintcare/gui.py:589 mintcare/report.py:55
+#: mintcare/gui.py:589 mintcare/report.py:56
 msgid "Processor"
 msgstr "Processore"
 
@@ -3234,7 +3241,7 @@ msgstr ""
 "cosa ha cambiato in <tt>/var/lib/mintcare</tt>, quindi ogni ottimizzazione "
 "può essere disattivata dalla pagina Ottimizza."
 
-#: mintcare/gui_dashboard.py:378 mintcare/report.py:53 mintcare/tweaks.py:641
+#: mintcare/gui_dashboard.py:378 mintcare/report.py:54 mintcare/tweaks.py:641
 #: mintcare/tweaks.py:647
 msgid "Desktop"
 msgstr "Desktop"
@@ -3288,7 +3295,7 @@ msgstr "Mese: "
 msgid "Week: "
 msgstr "Settimana: "
 
-#: mintcare/gui_dashboard.py:442 mintcare/report.py:158
+#: mintcare/gui_dashboard.py:442 mintcare/report.py:175
 msgid "healthy"
 msgstr "in salute"
 
@@ -6333,7 +6340,7 @@ msgstr ""
 msgid "Boot loader"
 msgstr "Bootloader"
 
-#: mintcare/gui_startup.py:140 mintcare/report.py:54 mintcare/startup_list.py:9
+#: mintcare/gui_startup.py:140 mintcare/report.py:55 mintcare/startup_list.py:9
 msgid "Kernel"
 msgstr "Kernel"
 
@@ -7464,7 +7471,7 @@ msgstr "Il disco di backup di Timeshift non è collegato."
 msgid "Timeshift snapshot ({0})"
 msgstr "Snapshot di Timeshift ({0})"
 
-#: mintcare/maintenance.py:359 mintcare/report.py:30
+#: mintcare/maintenance.py:359 mintcare/report.py:31
 msgid "Running checks…"
 msgstr "Controlli in corso…"
 
@@ -7990,74 +7997,74 @@ msgstr "{0} è già stato chiuso"
 msgid "Restore normal priority: {0} ({1})"
 msgstr "Ripristina priorità normale: {0} ({1})"
 
-#: mintcare/report.py:21
+#: mintcare/report.py:22
 msgid "Problem"
 msgstr "Problema"
 
-#: mintcare/report.py:21
+#: mintcare/report.py:22
 msgid "Tip"
 msgstr "Suggerimento"
 
-#: mintcare/report.py:21
+#: mintcare/report.py:22
 msgid "Warning"
 msgstr "Avviso"
 
-#: mintcare/report.py:40
+#: mintcare/report.py:41
 msgid "Reading drives and sensors…"
 msgstr "Lettura di dischi e sensori…"
 
-#: mintcare/report.py:45
+#: mintcare/report.py:46
 msgid "Reading boot and startup…"
 msgstr "Lettura dell'avvio…"
 
-#: mintcare/report.py:52
+#: mintcare/report.py:53
 msgid "Distribution"
 msgstr "Distribuzione"
 
-#: mintcare/report.py:55
+#: mintcare/report.py:56
 #, python-brace-format
 msgid "{0} ({1} threads)"
 msgstr "{0} ({1} thread)"
 
-#: mintcare/report.py:57
+#: mintcare/report.py:58
 msgid "Root disk"
 msgstr "Disco di sistema"
 
-#: mintcare/report.py:57
+#: mintcare/report.py:58
 #, python-brace-format
 msgid "{0} used of {1} ({2}%)"
 msgstr "{0} usati su {1} ({2}%)"
 
-#: mintcare/report.py:58
+#: mintcare/report.py:59
 msgid "TCP congestion control"
 msgstr "Controllo della congestione TCP"
 
-#: mintcare/report.py:60
+#: mintcare/report.py:61
 msgid "Swappiness"
 msgstr "Swappiness"
 
-#: mintcare/report.py:61
+#: mintcare/report.py:62
 msgid "Uptime"
 msgstr "Tempo di attività"
 
-#: mintcare/report.py:61
+#: mintcare/report.py:62
 #, python-brace-format
 msgid "{0}d {1}h {2}m"
 msgstr "{0} g {1} h {2} min"
 
-#: mintcare/report.py:132
+#: mintcare/report.py:149
 msgid " · personal details removed"
 msgstr " · dati personali rimossi"
 
-#: mintcare/report.py:158
+#: mintcare/report.py:175
 msgid "check"
 msgstr "da controllare"
 
-#: mintcare/report.py:158
+#: mintcare/report.py:175
 msgid "failing"
 msgstr "in errore"
 
-#: mintcare/report.py:175
+#: mintcare/report.py:192
 msgid "Fans and voltages"
 msgstr "Ventole e tensioni"
 
@@ -8224,37 +8231,37 @@ msgstr ""
 "Non messo in quarantena, su un altro disco rispetto alla cartella di "
 "quarantena: {0}"
 
-#: mintcare/selfupdate.py:140
+#: mintcare/selfupdate.py:141
 msgid ""
 "The release is not signed, or its signature doesn't check out — not "
 "installing it"
 msgstr ""
 "La versione non è firmata o la sua firma non è valida — non viene installata"
 
-#: mintcare/selfupdate.py:144 mintcare/selfupdate.py:155
+#: mintcare/selfupdate.py:145 mintcare/selfupdate.py:156
 msgid ""
 "The release signature can't be checked on this install — not installing it"
 msgstr ""
 "La firma della versione non può essere verificata su questa installazione — "
 "non viene installata"
 
-#: mintcare/selfupdate.py:168
+#: mintcare/selfupdate.py:169
 msgid "This release has no .deb attached"
 msgstr "Questa versione non ha un .deb allegato"
 
-#: mintcare/selfupdate.py:169
+#: mintcare/selfupdate.py:170
 msgid "The download is bigger than the release says — not installing it"
 msgstr ""
 "Il file scaricato è più grande di quanto indica la versione — non viene "
 "installato"
 
-#: mintcare/selfupdate.py:191
+#: mintcare/selfupdate.py:192
 msgid "Downloaded file does not match the release checksum — not installing it"
 msgstr ""
 "Il file scaricato non corrisponde al checksum della versione — non viene "
 "installato"
 
-#: mintcare/selfupdate.py:193
+#: mintcare/selfupdate.py:194
 msgid "The release has no checksum to verify against — not installing it"
 msgstr ""
 "La versione non ha un checksum con cui verificarla — non viene installata"
