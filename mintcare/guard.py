@@ -123,6 +123,8 @@ def check_download(path, notify):
                .format(os.path.basename(path)))
     elif status == "error":
         print(f"clamscan could not check {path}: {text}", file=sys.stderr, flush=True)
+        notify(_("MintCare could not check {0} for malware, so it is not known to be safe. Check it before you open it.")
+               .format(os.path.basename(path)))
 
 
 def start_scanner(notify):

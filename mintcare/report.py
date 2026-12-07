@@ -6,6 +6,7 @@ numbers are removed, so the report can be posted on a forum when asking for help
 
 import getpass
 import html
+import ipaddress
 import os
 import platform
 import re
@@ -78,12 +79,28 @@ def collect(private=True, progress=lambda _s: None):
     return data
 
 
+def _scrub_ipv6(text):
+    def replace(match):
+        token = match.group(0)
+        if token.count(":") < 2:
+            return token
+        try:
+            ipaddress.IPv6Address(token)
+        except ValueError:          # clock times such as 10:23:45 are not addresses
+            return token
+        return "[ip]"
+    # Anchored at a non-word start so a long run of hex characters is not rescanned at every position.
+    return re.sub(r"(?<![0-9A-Za-z:])[0-9A-Fa-f:]*:[0-9A-Fa-f:]*(?![0-9A-Za-z])", replace, text)
+
+
 def _scrub(text, private):
     if not private:
         return text
     text = re.sub(r"\b(\w+://)[^/@\s]+@", r"\1", text)   # credentials in URLs (apt sources)
+    text = re.sub(r"\b([\w+.-]+:)[^\s/@]+@", r"\1", text)   # scheme-less credentials, e.g. sftp:account@host
     text = re.sub(r"\b\d{1,3}(\.\d{1,3}){3}\b", "[ip]", text)
-    text = re.sub(r"\b[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}\b", "[mac]", text)   # hardware (MAC) addresses
+    text = _scrub_ipv6(text)
+    text = re.sub(r"\b[0-9a-fA-F]{2}([:-][0-9a-fA-F]{2}){5}\b", "[mac]", text)   # hardware (MAC) addresses, colon or dash form
     home, user, host = str(Path.home()), getpass.getuser(), socket.gethostname()
     for old, new in ((home, "~"), (f"/home/{user}", "~"), (host, "this-pc")):
         if old:
