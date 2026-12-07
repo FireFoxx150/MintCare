@@ -117,8 +117,7 @@ def simulate_remove(names):
 def remove_step(names, purge=False):
     verb = "purge" if purge else "remove"
     return (f"pkg-{verb}", f"{verb.capitalize()} {', '.join(names[:4])}{'…' if len(names) > 4 else ''}",
-            f"DEBIAN_FRONTEND=noninteractive apt-get {verb} -y {' '.join(q(n) for n in names)}\n"
-            "DEBIAN_FRONTEND=noninteractive apt-get autoremove -y")
+            f"DEBIAN_FRONTEND=noninteractive apt-get {verb} -y {' '.join(q(n) for n in names)}")
 
 
 def unhold_step(name):
