@@ -70,6 +70,13 @@ class Downloads(unittest.TestCase):
         self.assertEqual(len(announced), 1)
         self.assertIn("bad.exe", announced[0])
 
+    def test_a_download_that_could_not_be_checked_is_announced(self):
+        announced = []
+        with mock.patch.object(guard, "scan_file", return_value=("error", "timed out")):
+            guard.check_download("/home/u/Downloads/big.iso", announced.append)
+        self.assertEqual(len(announced), 1)
+        self.assertIn("big.iso", announced[0])
+
     def test_a_clean_download_is_silent(self):
         announced = []
         with mock.patch.object(guard, "scan_file", return_value=("clean", "")):
