@@ -106,9 +106,10 @@ class Downloads(unittest.TestCase):
             checked.append(path)
 
         with mock.patch.object(guard, "check_download", slow_check):
-            scans = guard.start_scanner(lambda text: None)
+            scans = guard.start_scanner(lambda text: None, set())
             for i in range(20):
-                scans.put(f"/home/u/Downloads/file{i}.zip")
+                path = f"/home/u/Downloads/file{i}.zip"
+                scans.put((path, path))
             scans.join()
         self.assertEqual(len(checked), 20)
         self.assertEqual(peak[0], 1)
@@ -123,11 +124,31 @@ class Downloads(unittest.TestCase):
 
         with mock.patch.object(guard, "check_download", check), \
                 mock.patch("sys.stderr", new_callable=io.StringIO):
-            scans = guard.start_scanner(lambda text: None)
-            scans.put("/home/u/Downloads/bad.zip")
-            scans.put("/home/u/Downloads/ok.zip")
+            scans = guard.start_scanner(lambda text: None, set())
+            scans.put(("/home/u/Downloads/bad.zip", "bad"))
+            scans.put(("/home/u/Downloads/ok.zip", "ok"))
             scans.join()
         self.assertEqual(checked, ["/home/u/Downloads/ok.zip"])
+
+    def test_a_download_that_failed_to_scan_is_not_remembered(self):
+        # Otherwise a later event for the same file would be ignored and the file never checked.
+        key = ("/home/u/Downloads/big.iso", 10, 1.0)
+        seen = {key}
+        with mock.patch.object(guard, "check_download", return_value="error"), \
+                mock.patch("sys.stderr", new_callable=io.StringIO):
+            scans = guard.start_scanner(lambda text: None, seen)
+            scans.put((key[0], key))
+            scans.join()
+        self.assertNotIn(key, seen)
+
+    def test_a_clean_download_stays_remembered(self):
+        key = ("/home/u/Downloads/ok.pdf", 10, 1.0)
+        seen = {key}
+        with mock.patch.object(guard, "check_download", return_value="clean"):
+            scans = guard.start_scanner(lambda text: None, seen)
+            scans.put((key[0], key))
+            scans.join()
+        self.assertIn(key, seen)
 
 
 class Priority(unittest.TestCase):
