@@ -117,6 +117,7 @@ def scan_file(path):
 
 
 def check_download(path, notify):
+    """Scan one download, tell the user about a problem, and return the scan's status."""
     status, text = scan_file(path)
     if status == "infected":
         notify(_("Possible malware in Downloads: {0}. Keep it closed and check it on the Security page.")
@@ -125,19 +126,23 @@ def check_download(path, notify):
         print(f"clamscan could not check {path}: {text}", file=sys.stderr, flush=True)
         notify(_("MintCare could not check {0} for malware, so it is not known to be safe. Check it before you open it.")
                .format(os.path.basename(path)))
+    return status
 
 
-def start_scanner(notify):
-    """Start the one thread that checks downloads, a file at a time. Returns the queue to put paths on.
-    One thread, so a burst of new files cannot start a ClamAV scan (and its memory) for every file."""
+def start_scanner(notify, seen):
+    """Start the one thread that checks downloads, a file at a time. Returns the queue to put (path, key) pairs on.
+    One thread, so a burst of new files cannot start a ClamAV scan (and its memory) for every file.
+    A download whose check fails loses its key from `seen`, so the next event for that file tries again."""
     scans = queue.Queue()
 
     def work():
         while True:
-            path = scans.get()
+            path, key = scans.get()
             try:
-                check_download(path, notify)
+                if check_download(path, notify) == "error":
+                    seen.discard(key)
             except Exception as err:            # one bad file must not stop the checks for the rest
+                seen.discard(key)
                 print(f"clamscan could not check {path}: {err}", file=sys.stderr, flush=True)
             finally:
                 scans.task_done()
@@ -182,7 +187,7 @@ def watch():
     if st["downloads"] and clamscan_ready() and os.path.isdir(space.downloads_dir()):
         seen = set()
         new_events = {E.CREATED, E.CHANGES_DONE_HINT, E.MOVED_IN, E.RENAMED}
-        scans = start_scanner(notify)
+        scans = start_scanner(notify, seen)
 
         def on_download(f, event):
             path, name = f.get_path(), f.get_basename()
@@ -194,7 +199,7 @@ def watch():
                 return
             if key not in seen:               # a download is checked once, however many events it causes
                 seen.add(key)
-                scans.put(path)
+                scans.put((path, key))
         monitors.append(_watch_folder(space.downloads_dir(), on_download))
     if monitors:
         GLib.MainLoop().run()
