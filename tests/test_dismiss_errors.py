@@ -3,6 +3,7 @@ import unittest
 from unittest import mock
 
 from mintcare import journal
+from mintcare.i18n import _
 
 
 def group(who, sample, last, level=journal.WARN):
@@ -11,12 +12,12 @@ def group(who, sample, last, level=journal.WARN):
 
 
 class Visibility(unittest.TestCase):
-    def test_a_dismissed_kind_stays_hidden_until_it_happens_again(self):
+    def test_a_dismissed_kind_stays_hidden_when_it_happens_again_this_boot(self):
         g = group("kernel", "FAT-fs (sdf2): error at 8059144", 100.0)
         hidden = {journal.dismiss_key(g): 100.0}
         self.assertEqual(journal.visible([g], hidden), [])
         again = dict(g, last=150.0)
-        self.assertEqual(journal.visible([again], hidden), [again])
+        self.assertEqual(journal.visible([again], hidden), [])
 
     def test_the_key_ignores_numbers_so_the_same_kind_matches(self):
         a = group("kernel", "FAT-fs (sdf2): error at 8059144", 1.0)
@@ -73,6 +74,24 @@ class Details(unittest.TestCase):
             self.assertNotIn("dismiss", kinds)
 
 
+class Rescan(unittest.TestCase):
+    def setUp(self):
+        journal.clear_dismissed()
+
+    def tearDown(self):
+        journal.clear_dismissed()
+
+    def test_a_rescan_keeps_a_dismissed_error_hidden(self):
+        from mintcare import checks
+        kernel = group("kernel", "FAT-fs error at 1", 100.0)
+        with mock.patch.object(journal, "grouped", return_value=[kernel]):
+            self.assertNotEqual(checks.c_boot_errors().summary, _("Every error since boot has been dismissed"))
+            journal.set_dismissed(journal.dismiss_key(kernel), 100.0)
+        again = dict(kernel, last=200.0)                 # the same error, logged again, then a Rescan
+        with mock.patch.object(journal, "grouped", return_value=[again]):
+            self.assertEqual(checks.c_boot_errors().summary, _("Every error since boot has been dismissed"))
+
+
 class LongEntries(unittest.TestCase):
     def setUp(self):
         journal.clear_dismissed()
@@ -92,7 +111,7 @@ class LongEntries(unittest.TestCase):
         journal.set_dismissed(*payload)
         self.assertEqual(journal.visible([long_group], journal.dismissed()), [])
         newer = dict(long_group, last=long_group["last"] + 60)
-        self.assertEqual(journal.visible([newer], journal.dismissed()), [newer])
+        self.assertEqual(journal.visible([newer], journal.dismissed()), [])
 
     def test_a_line_without_a_time_gives_zero(self):
         self.assertEqual(journal._stamp('{"MESSAGE" : "'), 0)

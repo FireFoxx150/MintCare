@@ -308,13 +308,8 @@ def dismissed():
 
 
 def visible(groups, hidden):
-    """The groups to show. A dismissed kind stays hidden until it happens again after it was dismissed."""
-    out_ = []
-    for g in groups:
-        seen = hidden.get(dismiss_key(g))
-        if seen is None or g["last"] > seen:
-            out_.append(g)
-    return out_
+    """The groups to show. A dismissed kind stays hidden for the rest of this boot, even if it happens again."""
+    return [g for g in groups if dismiss_key(g) not in hidden]
 
 
 def set_dismissed(key, seen):
