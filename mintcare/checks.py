@@ -405,16 +405,17 @@ def c_boot_errors():
     if crashes:
         parts.append(ngettext('{0} program crash', '{0} program crashes', crashes).format(crashes))
     if by[FAIL]:
-        parts.append(f"{len(by[FAIL])} serious")
+        parts.append(_('{0} serious').format(len(by[FAIL])))
     look = [g for g in by[INFO] + by[WARN] if not g["who"].startswith("crash:")]
     if look:
-        parts.append(_('{0} to look at').format(len(look)))
+        parts.append(_('{0} worth a look').format(len(look)))
     if by[OK]:
-        parts.append(f"{len(by[OK])} harmless")
+        parts.append(_('{0} harmless').format(len(by[OK])))
     if len(everything) > len(groups):
         parts.append(_('{0} dismissed').format(len(everything) - len(groups)))
     level = FAIL if by[FAIL] else WARN if by[WARN] else INFO if by[INFO] else OK
-    return Result(level, _('{0} kind(s) of error since boot: ').format(len(everything)) + ", ".join(parts) +
+    return Result(level, ngettext('{0} error type since boot: ', '{0} error types since boot: ',
+                                  len(everything)).format(len(everything)) + ", ".join(parts) +
                   " — click for details and explanations")
 
 

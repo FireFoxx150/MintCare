@@ -146,9 +146,10 @@ class DiagnosePage:
             box.pack_end(db, False, False, 0)
         if res.status == checks.INFO:                  # tips can be hidden
             hiding = check.id not in set(maintenance.hidden_tips())
-            tb = self.action_button(_("Hide this tip") if hiding else _("Show again"),
+            tb = self.action_button(_("Dismiss") if hiding else _("Restore"),
                                     lambda cid=check.id, h=hiding: (maintenance.set_tip_hidden(cid, h),
                                                                     self._render_diagnose()), icon_name=None)
+            tb.set_tooltip_text(_("Hide this tip") if hiding else _("Show this tip again"))
             self._diag_buttons.append(tb)
             box.pack_end(tb, False, False, 0)
         if res.original is not None:

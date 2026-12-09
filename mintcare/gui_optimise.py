@@ -82,8 +82,15 @@ class OptimisePage:
             foot = hbox(8)
             cnt = label("", ("faint", "mono"))
             foot.pack_start(cnt, True, True, 0)
-            foot.pack_end(self.action_button(_("Select"), lambda pid=pr.id: self.select_profile(pid)), False, False, 0)
+            select_btn = self.action_button(_("Select"), lambda pid=pr.id: self.select_profile(pid))
+            select_btn.set_no_show_all(True)
+            done = pill(_("Applied"), "ok")
+            done.set_no_show_all(True)
+            foot.pack_end(select_btn, False, False, 0)
+            foot.pack_end(done, False, False, 0)
             tile.pack_start(foot, False, False, 0)
+            self.profile_select = getattr(self, "profile_select", {})
+            self.profile_select[pr.id] = (select_btn, done)
             self.profile_meters[pr.id] = (meter, cnt)
             self.profile_tiles = getattr(self, "profile_tiles", {})
             self.profile_tiles[pr.id] = tile
@@ -195,6 +202,12 @@ class OptimisePage:
             meter, cnt = self.profile_meters[pr.id]
             meter.set_value(100 * on / len(ids) if ids else 0)
             cnt.set_text(_('{0}/{1} active').format(on, len(ids)))
+            select_btn, done = self.profile_select[pr.id]
+            full = bool(ids) and on == len(ids)
+            select_btn.set_visible(not full)
+            if not full:
+                select_btn.get_child().show_all()   # show_all() skips no_show_all widgets, so show the label too
+            done.set_visible(full)
 
     def select_profile(self, pid):
         pr = tweaks.PROFILE_BY_ID[pid]
