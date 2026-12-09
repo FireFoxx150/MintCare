@@ -36,6 +36,11 @@ class SelfTestKinds(unittest.TestCase):
         steps = hardware.selftest_steps([{"device": "/dev/sd a"}], "long")
         self.assertEqual(steps[0][2], "smartctl -t long '/dev/sd a'")
 
+    def test_nvme_drives_are_skipped(self):
+        steps = hardware.selftest_steps([{"device": "/dev/nvme0n1", "kind": "NVMe"},
+                                         {"device": "/dev/sdb", "kind": "HDD"}])
+        self.assertEqual([s[2] for s in steps], ["smartctl -t short /dev/sdb"])
+
 
 class BatteryHistory(unittest.TestCase):
     def setUp(self):

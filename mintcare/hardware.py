@@ -111,11 +111,12 @@ WINDOW = 30 * 86400
 
 def selftest_steps(drives, kind="short"):
     """Root steps that start a SMART self-test ("short" or "long") on each drive. A long test reads the whole
-    drive and can take hours. The result shows in the drive list later."""
+    drive and can take hours. The result shows in the drive list later. NVMe drives are skipped: many do not
+    support self-tests, and UDisks does not say which ones do."""
     title = _("Long self-test: {0} ({1})") if kind == "long" else _("Short self-test: {0} ({1})")
     return [(f"selftest{i}", title.format(d.get("model", ""), d["device"]),
              f"smartctl -t {kind} {shlex.quote(d['device'])}")
-            for i, d in enumerate(drives) if d.get("device")]
+            for i, d in enumerate(drives) if d.get("device") and d.get("kind") != "NVMe"]
 
 
 def growth(samples, current, now=None):
