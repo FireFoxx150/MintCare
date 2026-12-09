@@ -1,3 +1,32 @@
+mintcare (1.13.0) noble; urgency=medium
+
+  * Dashboard: Health Score is the first card by default. Saved card orders
+    are unchanged; move a card with the arrows in Customise. The duplicate
+    health score in the sidebar is removed.
+  * Dashboard: a warning about drive interface (CRC) errors names the drive
+    and the usual cause, and says to reseat the cable. Dismissing it holds
+    until the error count changes. When no problem can be fixed in one
+    click, the next step opens Diagnose & Fix to review them.
+  * SMART self-tests skip NVMe drives, which often do not support them.
+  * Experience level: the sidebar lists the pages the current level hides.
+  * Clean: the summary and Review & remove sit above the item list.
+  * Optimise: a profile that is fully applied shows an Applied label.
+  * Diagnose: tips use Dismiss and Restore, and the boot error summary is
+    clearer.
+  * Tweaks: the command line refuses a tweak whose tool is missing. The
+    effects state reads correctly. Reverting dirty writeback restores the
+    ratios. Undoing Flatpak permission changes restores the saved file.
+  * Guard: a download whose malware scan failed is retried, and a notice
+    explains an error.
+  * Support bundles leave out other accounts' names and home folders.
+  * Timeshift restore refuses links that point above its destination, and
+    package removal no longer runs autoremove.
+  * Dismissed boot errors stay hidden for the rest of the boot, including
+    after a Rescan.
+  * Updater: the release key description is corrected.
+
+ -- Matthew Allwood <matthewallwood@protonmail.com>  Wed, 09 Dec 2026 18:13:47 +0000
+
 mintcare (1.12.22) noble; urgency=medium
 
   * Hardware: temperature sensors are named by what they measure, such as
