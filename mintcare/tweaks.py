@@ -120,7 +120,8 @@ def gsettings_tweak(id, title, category, description, settings, **kw):
              + "\n".join(f"gsettings set {q(sch)} {q(k)} {q(v)}" for sch, k, v in settings))
     revert = (f"if [ -f {bak} ]; then\n  while read -r sch k v; do gsettings set \"$sch\" \"$k\" \"$v\"; done < {bak}\n"
               f"  rm -f {bak}\nfi")
-    probe = lambda: all(out(["gsettings", "get", sch, k]) == v for sch, k, v in settings)
+    # gsettings prints string values in quotes ('false'); booleans and numbers come unquoted.
+    probe = lambda: all(out(["gsettings", "get", sch, k]).strip("'") == v for sch, k, v in settings)
     available = lambda: all(_gsettings_available(sch, k) for sch, k, _v in settings)
     return Tweak(id, title, category, description, probe, apply, revert, user=True, available=available, **kw)
 
