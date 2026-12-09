@@ -459,10 +459,7 @@ class DashboardPage:
         self.g_health.set_value(score, str(score))
         describe(self.g_health, _('Health score: {0} of 100, {1}').format(score, word))
         set_pill(self.health_pill, word, kind)
-        set_pill(self.side_pill, word, kind)
-        self.side_score.set_text(str(score))
-        self.side_bar.color = color
-        self.side_bar.set_value(score)
+        self.health_score = score
         self.cnt_fail.set_text(ngettext('{0} problem', '{0} problems', counts[checks.FAIL]).format(counts[checks.FAIL]))
         self.cnt_warn.set_text(ngettext('{0} warning', '{0} warnings', counts[checks.WARN]).format(counts[checks.WARN]))
         self.cnt_info.set_text(ngettext('{0} tip', '{0} tips', counts[checks.INFO]).format(counts[checks.INFO]))
