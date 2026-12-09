@@ -118,6 +118,9 @@ def cmd_tweaks(args):
     unknown = [i for i in ids if i not in tweaks.BY_ID]
     if unknown:
         sys.exit(f"Unknown tweak(s): {', '.join(unknown)}")
+    missing = [i for i in ids if not tweaks.BY_ID[i].available()]
+    if missing:
+        sys.exit(f"Not available on this system: {', '.join(missing)}")
     if args.apply:
         steps = [(tweaks.BY_ID[i], tweaks.BY_ID[i].apply_script()) for i in ids]
     else:
