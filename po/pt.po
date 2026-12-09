@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:40+0000\n"
+"POT-Creation-Date: 2026-12-09 15:31+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Portuguese\n"
@@ -3147,7 +3147,7 @@ msgstr "Carga da CPU"
 msgid "Processor Activity"
 msgstr "Atividade do processador"
 
-#: mintcare/gui_dashboard.py:219 mintcare/hardware.py:641
+#: mintcare/gui_dashboard.py:219 mintcare/hardware.py:642
 #, python-brace-format
 msgid "{0} threads"
 msgstr "{0} threads"
@@ -4001,11 +4001,15 @@ msgstr "Relatório SMART: {0} ({1})"
 msgid "Reading full SMART reports…"
 msgstr "Lendo os relatórios SMART completos…"
 
-#: mintcare/gui_hardware.py:502 mintcare/gui_hardware.py:505
+#: mintcare/gui_hardware.py:502
+msgid "No drive here can run a self-test. NVMe drives are skipped."
+msgstr "Nenhum disco aqui pode fazer um autoteste. Os discos NVMe são ignorados."
+
+#: mintcare/gui_hardware.py:506 mintcare/gui_hardware.py:509
 msgid "SMART self-test"
 msgstr "Autoteste SMART"
 
-#: mintcare/gui_hardware.py:504
+#: mintcare/gui_hardware.py:508
 msgid "Starting SMART self-tests…"
 msgstr "Iniciando os autotestes SMART…"
 
@@ -7106,80 +7110,80 @@ msgstr ""
 "{0} erro(s) CRC de interface a mais desde {1} — o cabo ou a porta SATA "
 "continua com defeito; reconecte ou troque o cabo"
 
-#: mintcare/hardware.py:115
+#: mintcare/hardware.py:116
 #, python-brace-format
 msgid "Long self-test: {0} ({1})"
 msgstr "Autoteste longo: {0} ({1})"
 
-#: mintcare/hardware.py:115
+#: mintcare/hardware.py:116
 #, python-brace-format
 msgid "Short self-test: {0} ({1})"
 msgstr "Autoteste curto: {0} ({1})"
 
-#: mintcare/hardware.py:176
+#: mintcare/hardware.py:177
 msgid "Critical warning: "
 msgstr "Aviso crítico: "
 
-#: mintcare/hardware.py:181
+#: mintcare/hardware.py:182
 #, no-python-format, python-brace-format
 msgid "{0}% of rated endurance used — plan a replacement"
 msgstr "{0}% da vida útil nominal usada — planeje a troca"
 
-#: mintcare/hardware.py:185
+#: mintcare/hardware.py:186
 #, no-python-format, python-brace-format
 msgid "{0}% of rated endurance used"
 msgstr "{0}% da vida útil nominal usada"
 
-#: mintcare/hardware.py:188
+#: mintcare/hardware.py:189
 #, python-brace-format
 msgid "Spare blocks at {0}% (threshold {1}%)"
 msgstr "Blocos de reserva em {0}% (limite {1}%)"
 
-#: mintcare/hardware.py:191
+#: mintcare/hardware.py:192
 #, python-brace-format
 msgid "Spare blocks low: {0}%"
 msgstr "Poucos blocos de reserva: {0}%"
 
-#: mintcare/hardware.py:194
+#: mintcare/hardware.py:195
 #, python-brace-format
 msgid "{0} media/data-integrity error(s) recorded"
 msgstr "{0} erro(s) de mídia/integridade de dados registrado(s)"
 
-#: mintcare/hardware.py:197
+#: mintcare/hardware.py:198
 #, python-brace-format
 msgid "Running hot: {0:.0f}°C (warning at {1:.0f}°C)"
 msgstr "Esquentando: {0:.0f}°C (alerta em {1:.0f}°C)"
 
-#: mintcare/hardware.py:199
+#: mintcare/hardware.py:200
 #, python-brace-format
 msgid "Spent {0} min above critical temperature"
 msgstr "{0} min acima da temperatura crítica"
 
-#: mintcare/hardware.py:201
+#: mintcare/hardware.py:202
 #, python-brace-format
 msgid "Spent {0} min above warning temperature in its lifetime"
 msgstr "{0} min acima da temperatura de alerta ao longo da vida"
 
-#: mintcare/hardware.py:203
+#: mintcare/hardware.py:204
 #, python-brace-format
 msgid "{0} unsafe shutdowns (power loss / hard resets)"
 msgstr "{0} desligamentos inseguros (queda de energia / reinícios forçados)"
 
-#: mintcare/hardware.py:207 mintcare/hardware.py:260
+#: mintcare/hardware.py:208 mintcare/hardware.py:261
 #, python-brace-format
 msgid "Last self-test result: {0}"
 msgstr "Resultado do último autoteste: {0}"
 
-#: mintcare/hardware.py:237
+#: mintcare/hardware.py:238
 msgid "Drive reports SMART FAILING — back up now and replace it"
 msgstr "O disco informa SMART FAILING — faça backup agora e troque-o"
 
-#: mintcare/hardware.py:240
+#: mintcare/hardware.py:241
 #, python-brace-format
 msgid "Attribute '{0}' has crossed its failure threshold"
 msgstr "O atributo '{0}' ultrapassou o limite de falha"
 
-#: mintcare/hardware.py:244
+#: mintcare/hardware.py:245
 #, python-brace-format
 msgid ""
 "{0} pending / {1} uncorrectable sector(s): data on them may be unreadable — "
@@ -7188,103 +7192,105 @@ msgstr ""
 "{0} setor(es) pendente(s) / {1} incorrigível(is): os dados neles podem estar "
 "ilegíveis — faça backup deste disco"
 
-#: mintcare/hardware.py:247
+#: mintcare/hardware.py:248
 #, python-brace-format
 msgid "{0} reallocated sector(s); watch whether this number grows"
 msgstr "{0} setor(es) realocado(s); observe se esse número cresce"
 
-#: mintcare/hardware.py:250
+#: mintcare/hardware.py:251
 #, python-brace-format
 msgid ""
 "{0} interface CRC error(s): usually a loose or poor SATA cable, not the disk "
 "itself. Reseat the cable, then rescan"
-msgstr "{0} erro(s) CRC de interface: geralmente um cabo SATA solto ou ruim, não o disco. Reconecte o cabo e depois verifique novamente"
+msgstr ""
+"{0} erro(s) CRC de interface: geralmente um cabo SATA solto ou ruim, não o "
+"disco. Reconecte o cabo e depois verifique novamente"
 
-#: mintcare/hardware.py:254
+#: mintcare/hardware.py:255
 #, python-brace-format
 msgid "Running hot: {0:.0f}°C"
 msgstr "Esquentando: {0:.0f}°C"
 
-#: mintcare/hardware.py:256
+#: mintcare/hardware.py:257
 #, python-brace-format
 msgid "Aging drive: {0} powered on"
 msgstr "Disco envelhecido: {0} ligado"
 
-#: mintcare/hardware.py:331
+#: mintcare/hardware.py:332
 msgid "CPU · hottest core"
 msgstr "CPU · núcleo mais quente"
 
-#: mintcare/hardware.py:376
+#: mintcare/hardware.py:377
 msgid "hardware slowdown"
 msgstr "lentidão por hardware"
 
-#: mintcare/hardware.py:376
+#: mintcare/hardware.py:377
 msgid "power cap"
 msgstr "limite de potência"
 
-#: mintcare/hardware.py:377
+#: mintcare/hardware.py:378
 msgid "power brake"
 msgstr "freio de potência"
 
-#: mintcare/hardware.py:424
+#: mintcare/hardware.py:425
 msgid "Thermally throttled {0:,} times since boot"
 msgstr "Limitado termicamente {0:,} vezes desde a inicialização"
 
-#: mintcare/hardware.py:426
+#: mintcare/hardware.py:427
 #, python-brace-format
 msgid "At {0:.0f}°C — at its thermal limit and likely throttling"
 msgstr "A {0:.0f}°C — no limite térmico e provavelmente limitando"
 
-#: mintcare/hardware.py:428
+#: mintcare/hardware.py:429
 #, python-brace-format
 msgid "No thermal throttling ({0:.0f}°C)"
 msgstr "Sem limitação térmica ({0:.0f}°C)"
 
-#: mintcare/hardware.py:436
+#: mintcare/hardware.py:437
 msgid "Limited by "
 msgstr "Limitado por "
 
-#: mintcare/hardware.py:528
+#: mintcare/hardware.py:529
 #, no-python-format, python-brace-format
 msgid "Health fell from {0}% to {1}% since {2}"
 msgstr "A saúde da bateria caiu de {0}% para {1}% desde {2}"
 
-#: mintcare/hardware.py:568
+#: mintcare/hardware.py:569
 #, python-brace-format
 msgid "{0} link"
 msgstr "link de {0}"
 
-#: mintcare/hardware.py:633
+#: mintcare/hardware.py:634
 #, python-brace-format
 msgid "Motherboard: {0}"
 msgstr "Placa-mãe: {0}"
 
-#: mintcare/hardware.py:641
+#: mintcare/hardware.py:642
 #, python-brace-format
 msgid "{0} cores, {1} threads"
 msgstr "{0} núcleos, {1} threads"
 
-#: mintcare/hardware.py:643
+#: mintcare/hardware.py:644
 #, python-brace-format
 msgid "up to {0:.1f} GHz"
 msgstr "até {0:.1f} GHz"
 
-#: mintcare/hardware.py:652
+#: mintcare/hardware.py:653
 #, python-brace-format
 msgid "{0} of memory"
 msgstr "{0} de memória"
 
-#: mintcare/hardware.py:663 mintcare/hardware.py:666
+#: mintcare/hardware.py:664 mintcare/hardware.py:667
 #, python-brace-format
 msgid "{0} VRAM"
 msgstr "{0} de VRAM"
 
-#: mintcare/hardware.py:664 mintcare/hardware.py:692
+#: mintcare/hardware.py:665 mintcare/hardware.py:693
 #, python-brace-format
 msgid "driver {0}"
 msgstr "driver {0}"
 
-#: mintcare/hardware.py:687
+#: mintcare/hardware.py:688
 msgid "Wireless adapter"
 msgstr "Adaptador sem fio"
 
