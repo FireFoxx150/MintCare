@@ -497,9 +497,13 @@ class HardwarePage:
         if not ds:
             self.set_status(_("No drives loaded yet"))
             return
+        steps = hardware.selftest_steps(ds, kind)
+        if not steps:
+            self.set_status(_("No drive here can run a self-test. NVMe drives are skipped."))
+            return
 
         def done(results):
             self.notify_done(results or {}, _("SMART self-test"))
             self.load_drives()
         self.in_thread(_("Starting SMART self-tests…"),
-                       lambda: self.execute(hardware.selftest_steps(ds, kind), [], _("SMART self-test")), done)
+                       lambda: self.execute(steps, [], _("SMART self-test")), done)
