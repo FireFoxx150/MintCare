@@ -79,11 +79,13 @@ def _cmp(live, want, op):
     return a >= b if op == ">=" else a <= b
 
 
-def sysctl_tweak(id, title, category, description, settings, pre="", post_revert="", **kw):
-    """settings: list of (key, value, op) where op is '=', '>=' or '<='."""
+def sysctl_tweak(id, title, category, description, settings, pre="", post_revert="", saved=(), **kw):
+    """settings: list of (key, value, op) where op is '=', '>=' or '<='.
+    saved: extra keys to record before applying and restore on revert, listed after settings,
+    so they are written last on revert."""
     conf = f"/etc/sysctl.d/99-mintcare-{id}.conf"
     bak = f"{STATE_DIR}/sysctl-{id}.bak"
-    keys = " ".join(k for k, _x, _x in settings)
+    keys = " ".join([k for k, _x, _x in settings] + list(saved))
     body = "\n".join(f"{k} = {v}" for k, v, _x in settings)
     apply = f"""{pre}
 mkdir -p {STATE_DIR}
@@ -380,7 +382,9 @@ systemctl restart zramswap.service""",
         _("Flush dirty pages earlier (64 MB background / 256 MB max) so large copies "
         "to USB sticks don't stall the desktop."),
         [("vm.dirty_background_bytes", "67108864", "="),
-         ("vm.dirty_bytes", "268435456", "=")]),
+         ("vm.dirty_bytes", "268435456", "=")],
+        # Writing a ratio resets its byte limit, so restoring the ratios brings back the defaults.
+        saved=("vm.dirty_background_ratio", "vm.dirty_ratio")),
 
     # ---------------------------------------------------------------- Storage
     Tweak(
