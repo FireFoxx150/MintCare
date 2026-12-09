@@ -154,6 +154,7 @@ class FlatpakPage:
 
     def _on_fp_perm(self, sw, _pspec, a, pid):
         grant = sw.get_active()
+        maintenance.note_flatpak_before(a["id"], flatpaks.read_overrides(a["id"]))
         try:
             flatpaks.set_permission(a["id"], pid, grant)
         except Exception as e:
