@@ -182,6 +182,7 @@ def _changes():
         c = {}
     c.setdefault("autostart", {})
     c.setdefault("flatpak", [])
+    c.setdefault("flatpak_saved", {})
     return c
 
 
@@ -200,10 +201,19 @@ def note_autostart(file, enabled, had_user_file):
     _save_changes(c)
 
 
+def note_flatpak_before(app_id, text):
+    """Keep an app's override file as it was before MintCare first changes it, so Undo can put it back."""
+    c = _changes()
+    if app_id not in c["flatpak"] and app_id not in c["flatpak_saved"]:
+        c["flatpak_saved"][app_id] = text
+        _save_changes(c)
+
+
 def note_flatpak(app_id, reset=False):
     c = _changes()
     if reset:
         c["flatpak"] = [a for a in c["flatpak"] if a != app_id]
+        c["flatpak_saved"].pop(app_id, None)
     elif app_id not in c["flatpak"]:
         c["flatpak"].append(app_id)
     _save_changes(c)
@@ -242,7 +252,10 @@ def undo_user_item(kind, key):
             else:
                 autostart.set_enabled(key, info["was_enabled"])
     elif kind == "flatpak":
-        flatpaks.reset(key)
+        if key in c["flatpak_saved"]:              # put back the file as it was before MintCare's first change
+            flatpaks.write_overrides(key, c["flatpak_saved"].pop(key))
+        else:                                       # no saved copy (changed before this was recorded): reset
+            flatpaks.reset(key)
         c["flatpak"] = [a for a in c["flatpak"] if a != key]
     _save_changes(c)
 
