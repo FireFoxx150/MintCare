@@ -144,6 +144,31 @@ def reset(app_id):
         raise RuntimeError(o or _("reset failed"))
 
 
+def _override_file(app_id):
+    # App IDs are reverse-DNS names; refuse anything that could leave the overrides folder.
+    if not app_id or "/" in app_id or app_id.startswith("."):
+        return None
+    return USER_OVERRIDES / app_id
+
+
+def read_overrides(app_id):
+    """The user override file for app_id as text, or None when there is none."""
+    f = _override_file(app_id)
+    return f.read_text() if f and f.is_file() else None
+
+
+def write_overrides(app_id, text):
+    """Put back a saved override file. None means the app had no file, so remove it."""
+    f = _override_file(app_id)
+    if f is None:
+        return
+    if text is None:
+        f.unlink(missing_ok=True)
+    else:
+        USER_OVERRIDES.mkdir(parents=True, exist_ok=True)
+        f.write_text(text)
+
+
 def updates_available():
     """Number of pending app/runtime updates (needs network; may take a few seconds)."""
     n = 0
