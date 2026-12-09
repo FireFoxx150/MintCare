@@ -530,12 +530,7 @@ def c_smart():
     if bad:
         d = max(bad, key=lambda x: hardware.RANK[x["health"]])
         note = next((t for lvl, t in d["notes"] if lvl == d["health"]), _("needs attention"))
-        return Result(d["health"], f"{d['model']} ({d['device']}): {note}",
-                      Fix("page", "hardware", _("View drives")))
-    infos = [(d, t) for d in ds for lvl, t in d["notes"] if lvl == INFO and "CRC" in t]
-    if infos:
-        d, t = infos[0]
-        return Result(INFO, _('All {0} drives healthy; {1} ({2}) has {3}').format(len(ds), d['model'], d['device'], t.split(':')[0]),
+        return Result(d["health"], _('{0} ({1}): {2}').format(d['model'], d['device'], note),
                       Fix("page", "hardware", _("View drives")))
     return Result(OK, ngettext('{0} drive reports healthy SMART data', 'All {0} drives report healthy SMART data', len(ds)).format(len(ds)))
 

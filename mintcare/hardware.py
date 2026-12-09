@@ -246,7 +246,8 @@ def _ata(bus, path, ata, info):
         levels.append(WARN if rea < 100 else FAIL)
         info["notes"].append((WARN if rea < 100 else FAIL, _('{0} reallocated sector(s); watch whether this number grows').format(rea)))
     if crc:
-        info["notes"].append((INFO, _('{0} interface CRC error(s): usually a loose or poor SATA cable, not the disk itself').format(crc)))
+        levels.append(WARN)
+        info["notes"].append((WARN, _('{0} interface CRC error(s): usually a loose or poor SATA cable, not the disk itself. Reseat the cable, then rescan').format(crc)))
     limit = 55 if info["kind"] == "HDD" else 70
     if info["temp"] and info["temp"] >= limit:
         levels.append(WARN)
