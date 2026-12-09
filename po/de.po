@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 14:15+0000\n"
+"POT-Creation-Date: 2026-12-09 14:40+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: German\n"
@@ -403,7 +403,7 @@ msgstr "Aktualisierungen installieren"
 msgid "Flatpak is not installed"
 msgstr "Flatpak ist nicht installiert"
 
-#: mintcare/checks.py:193 mintcare/checks.py:601
+#: mintcare/checks.py:193 mintcare/checks.py:596
 msgid "Update checks for MintCare are turned off"
 msgstr "Die Suche nach MintCare-Aktualisierungen ist ausgeschaltet"
 
@@ -449,7 +449,7 @@ msgstr[1] "{0} Kernel installiert"
 msgid "{0} kernels installed; old ones waste space in /boot"
 msgstr "{0} Kernel installiert; alte verschwenden Platz in /boot"
 
-#: mintcare/checks.py:222 mintcare/checks.py:231 mintcare/checks.py:813
+#: mintcare/checks.py:222 mintcare/checks.py:231 mintcare/checks.py:808
 msgid "Open cleaner"
 msgstr "Bereinigung öffnen"
 
@@ -661,7 +661,7 @@ msgstr[1] "Fehlgeschlagene Benutzerdienste: {0}"
 msgid "No errors logged since boot"
 msgstr "Seit dem Start keine Fehler protokolliert"
 
-#: mintcare/checks.py:401 mintcare/checks.py:803
+#: mintcare/checks.py:401 mintcare/checks.py:798
 msgid "Every error since boot has been dismissed"
 msgstr "Alle Fehler seit dem Start sind ausgeblendet"
 
@@ -759,7 +759,7 @@ msgstr "Uhr synchronisieren"
 msgid "Firewall (UFW) is enabled"
 msgstr "Die Firewall (UFW) ist aktiviert"
 
-#: mintcare/checks.py:464 mintcare/checks.py:644 mintcare/gui_security.py:40
+#: mintcare/checks.py:464 mintcare/checks.py:639 mintcare/gui_security.py:40
 msgid "Enable firewall"
 msgstr "Firewall aktivieren"
 
@@ -836,59 +836,59 @@ msgstr "Laufwerkszustand nicht lesbar (UDisks2 nicht verfügbar)"
 msgid "needs attention"
 msgstr "braucht Aufmerksamkeit"
 
-#: mintcare/checks.py:534 mintcare/checks.py:539
+#: mintcare/checks.py:533
+#, python-brace-format
+msgid "{0} ({1}): {2}"
+msgstr "{0} ({1}) · {2}"
+
+#: mintcare/checks.py:534
 msgid "View drives"
 msgstr "Laufwerke anzeigen"
 
-#: mintcare/checks.py:538
-#, python-brace-format
-msgid "All {0} drives healthy; {1} ({2}) has {3}"
-msgstr "Alle {0} Laufwerke gesund; {1} ({2}) hat {3}"
-
-#: mintcare/checks.py:540
+#: mintcare/checks.py:535
 #, python-brace-format
 msgid "{0} drive reports healthy SMART data"
 msgid_plural "All {0} drives report healthy SMART data"
 msgstr[0] "{0} Laufwerk meldet gesunde SMART-Daten"
 msgstr[1] "Alle {0} Laufwerke melden gesunde SMART-Daten"
 
-#: mintcare/checks.py:547
+#: mintcare/checks.py:542
 msgid "No temperature sensors found"
 msgstr "Keine Temperatursensoren gefunden"
 
-#: mintcare/checks.py:551 mintcare/checks.py:555
+#: mintcare/checks.py:546 mintcare/checks.py:550
 msgid "View sensors"
 msgstr "Sensoren anzeigen"
 
-#: mintcare/checks.py:554
+#: mintcare/checks.py:549
 #, python-brace-format
 msgid "{0} is running hot at {1:.0f}°C"
 msgstr "{0} wird heiß: {1:.0f} °C"
 
-#: mintcare/checks.py:557
+#: mintcare/checks.py:552
 #, python-brace-format
 msgid "Temperatures normal (hottest: {0} {1:.0f}°C), no throttling"
 msgstr "Temperaturen normal (am heißesten: {0} {1:.0f} °C), keine Drosselung"
 
-#: mintcare/checks.py:564
+#: mintcare/checks.py:559
 msgid "Boot timing not available"
 msgstr "Startzeit nicht verfügbar"
 
-#: mintcare/checks.py:567
+#: mintcare/checks.py:562
 #, python-brace-format
 msgid "Last boot took {0:.1f} s"
 msgstr "Der letzte Start dauerte {0:.1f} s"
 
-#: mintcare/checks.py:570
+#: mintcare/checks.py:565
 #, python-brace-format
 msgid "{0}; {1} delays it by {2:.1f} s and can be disabled"
 msgstr "{0}; {1} verzögert ihn um {2:.1f} s und kann deaktiviert werden"
 
-#: mintcare/checks.py:571 mintcare/checks.py:573
+#: mintcare/checks.py:566 mintcare/checks.py:568
 msgid "Review boot"
 msgstr "Start prüfen"
 
-#: mintcare/checks.py:573
+#: mintcare/checks.py:568
 #, python-brace-format
 msgid ""
 "{0}, {1:.1f} s of it in BIOS/UEFI firmware (try Fast Boot in your UEFI setup)"
@@ -896,20 +896,20 @@ msgstr ""
 "{0}, davon {1:.1f} s in der BIOS/UEFI-Firmware (versuchen Sie Fast Boot im "
 "UEFI-Setup)"
 
-#: mintcare/checks.py:574
+#: mintcare/checks.py:569
 #, python-brace-format
 msgid "{0} (userspace {1:.1f} s)"
 msgstr "{0} (Userspace {1:.1f} s)"
 
-#: mintcare/checks.py:579
+#: mintcare/checks.py:574
 msgid "GameMode not installed (optional, see Optimise > Gaming)"
 msgstr "GameMode ist nicht installiert (optional, siehe Optimieren › Spiele)"
 
-#: mintcare/checks.py:581
+#: mintcare/checks.py:576
 msgid "GameMode is installed and you can use all of its features"
 msgstr "GameMode ist installiert und alle Funktionen sind nutzbar"
 
-#: mintcare/checks.py:582
+#: mintcare/checks.py:577
 msgid ""
 "GameMode is installed but you're not in the 'gamemode' group, so it can't "
 "switch CPU governors"
@@ -917,430 +917,430 @@ msgstr ""
 "GameMode ist installiert, aber Sie sind nicht in der Gruppe „gamemode“, "
 "daher kann es den CPU-Governor nicht umschalten"
 
-#: mintcare/checks.py:583 mintcare/gui_troubleshoot.py:80
+#: mintcare/checks.py:578 mintcare/gui_troubleshoot.py:80
 #: mintcare/gui_troubleshoot.py:133
 msgid "Fix"
 msgstr "Beheben"
 
-#: mintcare/checks.py:588
+#: mintcare/checks.py:583
 msgid "Not using GRUB"
 msgstr "GRUB wird nicht verwendet"
 
-#: mintcare/checks.py:591
+#: mintcare/checks.py:586
 #, python-brace-format
 msgid "After a crash or power cut GRUB waits {0:.0f} s at its menu"
 msgstr "Nach einem Absturz oder Stromausfall wartet GRUB {0:.0f} s im Menü"
 
-#: mintcare/checks.py:592
+#: mintcare/checks.py:587
 msgid "Shorten"
 msgstr "Verkürzen"
 
-#: mintcare/checks.py:593
+#: mintcare/checks.py:588
 #, python-brace-format
 msgid "GRUB menu timeout {0:.0f} s, {1:.0f} s after a failed boot"
 msgstr "GRUB-Menü {0:.0f} s, {1:.0f} s nach einem fehlgeschlagenen Start"
 
-#: mintcare/checks.py:604
+#: mintcare/checks.py:599
 msgid "Couldn't reach GitHub to check for MintCare updates"
 msgstr ""
 "GitHub war nicht erreichbar, um nach MintCare-Aktualisierungen zu suchen"
 
-#: mintcare/checks.py:606
+#: mintcare/checks.py:601
 #, python-brace-format
 msgid "MintCare {0} is available (you have {1})"
 msgstr "MintCare {0} ist verfügbar (Sie haben {1})"
 
-#: mintcare/checks.py:607 mintcare/gui.py:38
+#: mintcare/checks.py:602 mintcare/gui.py:38
 msgid "Update"
 msgstr "Aktualisieren"
 
-#: mintcare/checks.py:608
+#: mintcare/checks.py:603
 #, python-brace-format
 msgid "MintCare {0} is the latest version"
 msgstr "MintCare {0} ist die neueste Version"
 
-#: mintcare/checks.py:614
+#: mintcare/checks.py:609
 msgid ""
 "fwupd is not installed; firmware updates are checked by your vendor's tools"
 msgstr ""
 "fwupd ist nicht installiert; Firmware wird mit den Werkzeugen des "
 "Herstellers aktualisiert"
 
-#: mintcare/checks.py:618
+#: mintcare/checks.py:613
 #, python-brace-format
 msgid "{0} firmware update(s) available: {1}"
 msgstr "{0} Firmware-Aktualisierung(en) verfügbar: {1}"
 
-#: mintcare/checks.py:619
+#: mintcare/checks.py:614
 msgid "View firmware"
 msgstr "Firmware anzeigen"
 
-#: mintcare/checks.py:621
+#: mintcare/checks.py:616
 msgid "Firmware is up to date"
 msgstr "Die Firmware ist aktuell"
 
-#: mintcare/checks.py:629
+#: mintcare/checks.py:624
 #, python-brace-format
 msgid "All {0} software sources look healthy"
 msgstr "Alle {0} Softwarequellen sind in Ordnung"
 
-#: mintcare/checks.py:632
+#: mintcare/checks.py:627
 #, python-brace-format
 msgid "{0} software source(s) need attention — {1}: {2}"
 msgstr "{0} Softwarequelle(n) brauchen Aufmerksamkeit — {1}: {2}"
 
-#: mintcare/checks.py:633
+#: mintcare/checks.py:628
 msgid "Review sources"
 msgstr "Quellen prüfen"
 
-#: mintcare/checks.py:643
+#: mintcare/checks.py:638
 #, python-brace-format
 msgid "Reachable from the network with no firewall: {0}"
 msgstr "Aus dem Netzwerk erreichbar ohne Firewall: {0}"
 
-#: mintcare/checks.py:647
+#: mintcare/checks.py:642
 #, python-brace-format
 msgid "Open to the network behind the firewall: {0}"
 msgstr "Hinter der Firewall zum Netzwerk offen: {0}"
 
-#: mintcare/checks.py:648
+#: mintcare/checks.py:643 mintcare/gui_dashboard.py:91
 msgid "Review"
 msgstr "Prüfen"
 
-#: mintcare/checks.py:649
+#: mintcare/checks.py:644
 #, python-brace-format
 msgid "{0} network-facing port(s), all expected or blocked by the firewall"
 msgstr ""
 "{0} Port(s) zum Netzwerk, alle erwartet oder von der Firewall blockiert"
 
-#: mintcare/checks.py:650
+#: mintcare/checks.py:645
 msgid "No services are reachable from the network"
 msgstr "Kein Dienst ist aus dem Netzwerk erreichbar"
 
-#: mintcare/checks.py:658
+#: mintcare/checks.py:653
 msgid ""
 "Your personal files aren't backed up (Timeshift only covers system files)"
 msgstr ""
 "Ihre persönlichen Dateien sind nicht gesichert (Timeshift deckt nur "
 "Systemdateien ab)"
 
-#: mintcare/checks.py:659
+#: mintcare/checks.py:654
 msgid "Set up backup"
 msgstr "Sicherung einrichten"
 
-#: mintcare/checks.py:662
+#: mintcare/checks.py:657
 msgid "Open backup"
 msgstr "Sicherung öffnen"
 
-#: mintcare/checks.py:664
+#: mintcare/checks.py:659
 msgid "Automatic backup is off"
 msgstr "Automatische Sicherung ist aus"
 
-#: mintcare/checks.py:664 mintcare/checks.py:666 mintcare/checks.py:671
+#: mintcare/checks.py:659 mintcare/checks.py:661 mintcare/checks.py:666
 #: mintcare/gui_backup.py:132 mintcare/gui_backup.py:134
-#: mintcare/gui_dashboard.py:86 mintcare/gui_dashboard.py:131
+#: mintcare/gui_dashboard.py:93 mintcare/gui_dashboard.py:138
 msgid "Back up now"
 msgstr "Jetzt sichern"
 
-#: mintcare/checks.py:666
+#: mintcare/checks.py:661
 msgid "Backup is set up but hasn't run yet"
 msgstr "Die Sicherung ist eingerichtet, lief aber noch nicht"
 
-#: mintcare/checks.py:671
+#: mintcare/checks.py:666
 #, python-brace-format
 msgid "Last backup was {0:.0f} days ago"
 msgstr "Die letzte Sicherung ist {0:.0f} Tage her"
 
-#: mintcare/checks.py:672
+#: mintcare/checks.py:667
 #, python-brace-format
 msgid "Personal files backed up {0:.0f} day(s) ago to {1}"
 msgstr "Persönliche Dateien vor {0:.0f} Tag(en) nach {1} gesichert"
 
-#: mintcare/checks.py:679
+#: mintcare/checks.py:674
 msgid "No battery (desktop PC)"
 msgstr "Kein Akku (Desktop-PC)"
 
-#: mintcare/checks.py:682
+#: mintcare/checks.py:677
 msgid "Battery health isn't reported by this laptop"
 msgstr "Dieser Laptop meldet keinen Akkuzustand"
 
-#: mintcare/checks.py:685
+#: mintcare/checks.py:680
 #, no-python-format, python-brace-format
 msgid "Battery holds only {0}% of its original charge — consider replacing it"
 msgstr ""
 "Der Akku hält nur noch {0} % seiner ursprünglichen Ladung — erwägen Sie "
 "einen Austausch"
 
-#: mintcare/checks.py:686
+#: mintcare/checks.py:681
 msgid "View battery"
 msgstr "Akku anzeigen"
 
-#: mintcare/checks.py:688
+#: mintcare/checks.py:683
 #, no-python-format, python-brace-format
 msgid "Battery holds {0}% of its original charge"
 msgstr "Der Akku hält {0} % seiner ursprünglichen Ladung"
 
-#: mintcare/checks.py:693
+#: mintcare/checks.py:688
 msgid "Internet connection"
 msgstr "Internetverbindung"
 
-#: mintcare/checks.py:693 mintcare/checks.py:694 mintcare/checks.py:695
-#: mintcare/checks.py:696 mintcare/checks.py:697 mintcare/gui.py:590
+#: mintcare/checks.py:688 mintcare/checks.py:689 mintcare/checks.py:690
+#: mintcare/checks.py:691 mintcare/checks.py:692 mintcare/gui.py:590
 #: mintcare/gui_troubleshoot.py:25 mintcare/tweaks.py:318
 #: mintcare/tweaks.py:328 mintcare/tweaks.py:339
 msgid "Network"
 msgstr "Netzwerk"
 
-#: mintcare/checks.py:694
+#: mintcare/checks.py:689
 msgid "DNS resolution"
 msgstr "DNS-Auflösung"
 
-#: mintcare/checks.py:695 mintcare/tweaks.py:318
+#: mintcare/checks.py:690 mintcare/tweaks.py:318
 msgid "TCP BBR congestion control"
 msgstr "TCP-BBR-Überlastkontrolle"
 
-#: mintcare/checks.py:696
+#: mintcare/checks.py:691
 msgid "Hostname resolution"
 msgstr "Auflösung des Rechnernamens"
 
-#: mintcare/checks.py:697
+#: mintcare/checks.py:692
 msgid "Wi-Fi security"
 msgstr "WLAN-Sicherheit"
 
-#: mintcare/checks.py:698
+#: mintcare/checks.py:693
 msgid "Interrupted package installs"
 msgstr "Unterbrochene Paketinstallationen"
 
-#: mintcare/checks.py:698 mintcare/checks.py:699 mintcare/checks.py:700
-#: mintcare/checks.py:701 mintcare/checks.py:702 mintcare/checks.py:703
-#: mintcare/checks.py:704 mintcare/checks.py:705 mintcare/checks.py:706
+#: mintcare/checks.py:693 mintcare/checks.py:694 mintcare/checks.py:695
+#: mintcare/checks.py:696 mintcare/checks.py:697 mintcare/checks.py:698
+#: mintcare/checks.py:699 mintcare/checks.py:700 mintcare/checks.py:701
 #: mintcare/gui.py:36 mintcare/gui.py:94 mintcare/gui_packages.py:20
 msgid "Packages"
 msgstr "Pakete"
 
-#: mintcare/checks.py:699
+#: mintcare/checks.py:694
 msgid "Broken dependencies"
 msgstr "Defekte Abhängigkeiten"
 
-#: mintcare/checks.py:700
+#: mintcare/checks.py:695
 msgid "Pending updates"
 msgstr "Ausstehende Aktualisierungen"
 
-#: mintcare/checks.py:701
+#: mintcare/checks.py:696
 msgid "Flatpak app updates"
 msgstr "Flatpak-App-Updates"
 
-#: mintcare/checks.py:702
+#: mintcare/checks.py:697
 msgid "Restart needed"
 msgstr "Neustart nötig"
 
-#: mintcare/checks.py:703
+#: mintcare/checks.py:698
 msgid "Installed kernels"
 msgstr "Installierte Kernel"
 
-#: mintcare/checks.py:704
+#: mintcare/checks.py:699
 msgid "Leftover package config"
 msgstr "Paketkonfigurationsreste"
 
-#: mintcare/checks.py:705
+#: mintcare/checks.py:700
 msgid "Software sources"
 msgstr "Softwarequellen"
 
-#: mintcare/checks.py:706 mintcare/gui_software.py:29
+#: mintcare/checks.py:701 mintcare/gui_software.py:29
 msgid "MintCare updates"
 msgstr "MintCare-Aktualisierungen"
 
-#: mintcare/checks.py:707 mintcare/gui.py:92 mintcare/gui_space.py:26
+#: mintcare/checks.py:702 mintcare/gui.py:92 mintcare/gui_space.py:26
 msgid "Disk space"
 msgstr "Speicherplatz"
 
-#: mintcare/checks.py:707 mintcare/checks.py:708 mintcare/checks.py:709
-#: mintcare/checks.py:710 mintcare/checks.py:711 mintcare/checks.py:712
+#: mintcare/checks.py:702 mintcare/checks.py:703 mintcare/checks.py:704
+#: mintcare/checks.py:705 mintcare/checks.py:706 mintcare/checks.py:707
 #: mintcare/tweaks.py:391 mintcare/tweaks.py:398 mintcare/tweaks.py:413
 #: mintcare/tweaks.py:481
 msgid "Storage"
 msgstr "Speicher"
 
-#: mintcare/checks.py:708
+#: mintcare/checks.py:703
 msgid "/boot space"
 msgstr "Platz in /boot"
 
-#: mintcare/checks.py:709
+#: mintcare/checks.py:704
 msgid "SSD TRIM"
 msgstr "SSD-TRIM"
 
-#: mintcare/checks.py:710
+#: mintcare/checks.py:705
 msgid "Log size"
 msgstr "Protokollgröße"
 
-#: mintcare/checks.py:711
+#: mintcare/checks.py:706
 msgid "System snapshots"
 msgstr "System-Schnappschüsse"
 
-#: mintcare/checks.py:712
+#: mintcare/checks.py:707
 msgid "Personal file backup"
 msgstr "Sicherung persönlicher Dateien"
 
-#: mintcare/checks.py:713 mintcare/checks.py:714 mintcare/gui.py:589
+#: mintcare/checks.py:708 mintcare/checks.py:709 mintcare/gui.py:589
 #: mintcare/report.py:58 mintcare/tweaks.py:357 mintcare/tweaks.py:375
 #: mintcare/tweaks.py:381
 msgid "Memory"
 msgstr "Arbeitsspeicher"
 
-#: mintcare/checks.py:713
+#: mintcare/checks.py:708
 msgid "Swap / zram"
 msgstr "Swap / zram"
 
-#: mintcare/checks.py:714
+#: mintcare/checks.py:709
 msgid "Memory usage"
 msgstr "Speichernutzung"
 
-#: mintcare/checks.py:715
+#: mintcare/checks.py:710
 msgid "CPU microcode"
 msgstr "CPU-Microcode"
 
-#: mintcare/checks.py:715 mintcare/checks.py:716 mintcare/checks.py:717
-#: mintcare/checks.py:718 mintcare/checks.py:719 mintcare/checks.py:720
-#: mintcare/checks.py:721 mintcare/gui.py:97
+#: mintcare/checks.py:710 mintcare/checks.py:711 mintcare/checks.py:712
+#: mintcare/checks.py:713 mintcare/checks.py:714 mintcare/checks.py:715
+#: mintcare/checks.py:716 mintcare/gui.py:97
 msgid "Hardware"
 msgstr "Hardware"
 
-#: mintcare/checks.py:716
+#: mintcare/checks.py:711
 msgid "Graphics driver"
 msgstr "Grafiktreiber"
 
-#: mintcare/checks.py:717
+#: mintcare/checks.py:712
 msgid "Laptop power management"
 msgstr "Laptop-Energieverwaltung"
 
-#: mintcare/checks.py:718
+#: mintcare/checks.py:713
 msgid "Disk health (SMART)"
 msgstr "Laufwerkszustand (SMART)"
 
-#: mintcare/checks.py:719
+#: mintcare/checks.py:714
 msgid "Temperatures & throttling"
 msgstr "Temperaturen und Drosselung"
 
-#: mintcare/checks.py:720
+#: mintcare/checks.py:715
 msgid "Firmware updates"
 msgstr "Firmware-Aktualisierungen"
 
-#: mintcare/checks.py:721
+#: mintcare/checks.py:716
 msgid "Battery health"
 msgstr "Akkuzustand"
 
-#: mintcare/checks.py:722 mintcare/gui.py:81 mintcare/gui_dashboard.py:388
+#: mintcare/checks.py:717 mintcare/gui.py:81 mintcare/gui_dashboard.py:395
 #: mintcare/gui_security.py:433
 msgid "Firewall"
 msgstr "Firewall"
 
-#: mintcare/checks.py:722 mintcare/checks.py:723 mintcare/checks.py:724
-#: mintcare/checks.py:725 mintcare/checks.py:726 mintcare/gui.py:37
+#: mintcare/checks.py:717 mintcare/checks.py:718 mintcare/checks.py:719
+#: mintcare/checks.py:720 mintcare/checks.py:721 mintcare/gui.py:37
 #: mintcare/gui.py:98 mintcare/gui_security.py:22 mintcare/tweaks.py:445
 #: mintcare/tweaks.py:452 mintcare/tweaks.py:460 mintcare/tweaks.py:466
 msgid "Security"
 msgstr "Sicherheit"
 
-#: mintcare/checks.py:723
+#: mintcare/checks.py:718
 msgid "Disk encryption"
 msgstr "Festplattenverschlüsselung"
 
-#: mintcare/checks.py:724
+#: mintcare/checks.py:719
 msgid "Audit logging (auditd)"
 msgstr "Protokollierung (auditd)"
 
-#: mintcare/checks.py:725
+#: mintcare/checks.py:720
 msgid "Home folder privacy"
 msgstr "Privatsphäre des persönlichen Ordners"
 
-#: mintcare/checks.py:726
+#: mintcare/checks.py:721
 msgid "Open network ports"
 msgstr "Offene Netzwerkports"
 
-#: mintcare/checks.py:727
+#: mintcare/checks.py:722
 msgid "Clock sync"
 msgstr "Zeitsynchronisation"
 
-#: mintcare/checks.py:727 mintcare/checks.py:728 mintcare/checks.py:729
-#: mintcare/checks.py:730 mintcare/checks.py:731 mintcare/checks.py:732
-#: mintcare/checks.py:733 mintcare/checks.py:734 mintcare/checks.py:735
-#: mintcare/checks.py:736
+#: mintcare/checks.py:722 mintcare/checks.py:723 mintcare/checks.py:724
+#: mintcare/checks.py:725 mintcare/checks.py:726 mintcare/checks.py:727
+#: mintcare/checks.py:728 mintcare/checks.py:729 mintcare/checks.py:730
+#: mintcare/checks.py:731
 msgid "System"
 msgstr "System"
 
-#: mintcare/checks.py:728
+#: mintcare/checks.py:723
 msgid "Failed services"
 msgstr "Fehlgeschlagene Dienste"
 
-#: mintcare/checks.py:729
+#: mintcare/checks.py:724
 msgid "Failed user services"
 msgstr "Fehlgeschlagene Benutzerdienste"
 
-#: mintcare/checks.py:730
+#: mintcare/checks.py:725
 msgid "Boot time"
 msgstr "Startzeit"
 
-#: mintcare/checks.py:731
+#: mintcare/checks.py:726
 msgid "Boot menu timeout"
 msgstr "Wartezeit des Startmenüs"
 
-#: mintcare/checks.py:732
+#: mintcare/checks.py:727
 msgid "GameMode permissions"
 msgstr "GameMode-Berechtigungen"
 
-#: mintcare/checks.py:733
+#: mintcare/checks.py:728
 msgid "Errors since boot"
 msgstr "Fehler seit dem Start"
 
-#: mintcare/checks.py:734
+#: mintcare/checks.py:729
 msgid "Bluetooth plugin errors"
 msgstr "Bluetooth-Plugin-Fehler"
 
-#: mintcare/checks.py:735
+#: mintcare/checks.py:730
 msgid "Unused ecryptfs login module"
 msgstr "Ungenutztes ecryptfs-Anmeldemodul"
 
-#: mintcare/checks.py:736
+#: mintcare/checks.py:731
 msgid "File watcher limit"
 msgstr "Limit für Dateiüberwachung"
 
-#: mintcare/checks.py:802
+#: mintcare/checks.py:797
 msgid "Restore dismissed errors"
 msgstr "Ausgeblendete Fehler wieder anzeigen"
 
-#: mintcare/checks.py:806
+#: mintcare/checks.py:801
 msgid "(no output)"
 msgstr "(keine Ausgabe)"
 
-#: mintcare/checks.py:812
+#: mintcare/checks.py:807
 msgid "Manage kernels"
 msgstr "Kernel verwalten"
 
-#: mintcare/checks.py:815
+#: mintcare/checks.py:810
 msgid "Find big files"
 msgstr "Große Dateien finden"
 
-#: mintcare/checks.py:818
+#: mintcare/checks.py:813
 msgid "Open process explorer"
 msgstr "Prozess-Explorer öffnen"
 
-#: mintcare/checks.py:820
+#: mintcare/checks.py:815
 msgid "Open drive details"
 msgstr "Laufwerksdetails öffnen"
 
-#: mintcare/checks.py:821
+#: mintcare/checks.py:816
 msgid "Open sensors"
 msgstr "Sensoren öffnen"
 
-#: mintcare/checks.py:822
+#: mintcare/checks.py:817
 msgid "Open firmware"
 msgstr "Firmware öffnen"
 
-#: mintcare/checks.py:823
+#: mintcare/checks.py:818
 msgid "Open Security page"
 msgstr "Seite Sicherheit öffnen"
 
-#: mintcare/checks.py:826 mintcare/checks.py:827
+#: mintcare/checks.py:821 mintcare/checks.py:822
 msgid "Network troubleshooter"
 msgstr "Netzwerk-Problemlösung"
 
@@ -1876,7 +1876,7 @@ msgid "How the computer paces network traffic. BBR is a good, modern choice."
 msgstr ""
 "Wie der Computer den Netzwerkverkehr taktet. BBR ist eine gute, moderne Wahl."
 
-#: mintcare/gui.py:79 mintcare/gui_dashboard.py:386
+#: mintcare/gui.py:79 mintcare/gui_dashboard.py:393
 msgid "TCP congestion"
 msgstr "TCP-Überlastkontrolle"
 
@@ -1887,7 +1887,7 @@ msgstr ""
 "Speicherplatz auf der Festplatte, der als zusätzlicher Arbeitsspeicher "
 "dient, wenn der RAM voll ist. Etwas Swap ist normal."
 
-#: mintcare/gui.py:80 mintcare/gui_dashboard.py:387
+#: mintcare/gui.py:80 mintcare/gui_dashboard.py:394
 msgid "Swap"
 msgstr "Swap"
 
@@ -1905,8 +1905,8 @@ msgstr ""
 "Wie stark der Prozessor in den letzten 1, 5 und 15 Minuten ausgelastet war. "
 "Liegt der Wert über der Zahl der Threads, ist er überlastet."
 
-#: mintcare/gui.py:82 mintcare/gui_dashboard.py:215
-#: mintcare/gui_dashboard.py:216
+#: mintcare/gui.py:82 mintcare/gui_dashboard.py:222
+#: mintcare/gui_dashboard.py:223
 msgid "Load average"
 msgstr "Durchschnittslast"
 
@@ -2122,7 +2122,7 @@ msgstr "NAVIGATION"
 msgid "SYSTEM HEALTH"
 msgstr "SYSTEMZUSTAND"
 
-#: mintcare/gui.py:783 mintcare/gui_dashboard.py:285
+#: mintcare/gui.py:783 mintcare/gui_dashboard.py:292
 msgid "scanning"
 msgstr "prüft"
 
@@ -2315,8 +2315,8 @@ msgstr "MintCare öffnen"
 msgid "Run check-up now"
 msgstr "Jetzt Zustandsprüfung starten"
 
-#: mintcare/gui.py:1307 mintcare/gui_dashboard.py:89
-#: mintcare/gui_dashboard.py:188
+#: mintcare/gui.py:1307 mintcare/gui_dashboard.py:96
+#: mintcare/gui_dashboard.py:195
 msgid "Quick clean"
 msgstr "Schnellbereinigung"
 
@@ -2998,7 +2998,7 @@ msgstr "Ohne Risiko entfernbar"
 msgid "SELECTED TO REMOVE"
 msgstr "ZUM ENTFERNEN AUSGEWÄHLT"
 
-#: mintcare/gui_clean.py:80 mintcare/gui_dashboard.py:302
+#: mintcare/gui_clean.py:80 mintcare/gui_dashboard.py:309
 #: mintcare/gui_space.py:262
 msgid "Scanning…"
 msgstr "Prüft…"
@@ -3067,214 +3067,224 @@ msgstr "{0} auf / freigegeben"
 msgid "Cleaning…"
 msgstr "Wird bereinigt…"
 
-#: mintcare/gui_dashboard.py:80
+#: mintcare/gui_dashboard.py:84
 msgid "Scan your PC to see where things stand"
 msgstr "Scannen Sie Ihren PC, um den Stand zu sehen"
 
-#: mintcare/gui_dashboard.py:81
+#: mintcare/gui_dashboard.py:85
 msgid "A scan takes about a minute. Nothing is changed."
 msgstr "Ein Scan dauert etwa eine Minute. Es wird nichts verändert."
 
-#: mintcare/gui_dashboard.py:81 mintcare/gui_dashboard.py:163
+#: mintcare/gui_dashboard.py:85 mintcare/gui_dashboard.py:170
 msgid "Scan your PC"
 msgstr "PC prüfen"
 
-#: mintcare/gui_dashboard.py:83
+#: mintcare/gui_dashboard.py:87
 #, python-brace-format
 msgid "Fix {0} issue"
 msgid_plural "Fix {0} issues"
 msgstr[0] "{0} Problem beheben"
 msgstr[1] "{0} Probleme beheben"
 
-#: mintcare/gui_dashboard.py:84
+#: mintcare/gui_dashboard.py:88
 msgid "Fix all issues"
 msgstr "Alle Probleme beheben"
 
-#: mintcare/gui_dashboard.py:84
+#: mintcare/gui_dashboard.py:88
 msgid "MintCare explains each change before it makes it."
 msgstr "MintCare erklärt jede Änderung, bevor sie vorgenommen wird."
 
-#: mintcare/gui_dashboard.py:86
+#: mintcare/gui_dashboard.py:90
+#, python-brace-format
+msgid "Review {0} issue"
+msgid_plural "Review {0} issues"
+msgstr[0] "{0} Problem prüfen"
+msgstr[1] "{0} Probleme prüfen"
+
+#: mintcare/gui_dashboard.py:91
+msgid "Diagnose & Fix explains each one and what to do."
+msgstr "Diagnose & Reparatur erklärt jeden Punkt und was zu tun ist."
+
+#: mintcare/gui_dashboard.py:93
 msgid "Back up your personal files"
 msgstr "Persönliche Dateien sichern"
 
-#: mintcare/gui_dashboard.py:88
+#: mintcare/gui_dashboard.py:95
 msgid "Nothing needs attention right now"
 msgstr "Im Moment ist nichts zu tun"
 
-#: mintcare/gui_dashboard.py:89
+#: mintcare/gui_dashboard.py:96
 msgid "Free up space by removing the junk you choose."
 msgstr "Speicher freigeben, indem Sie den Ballast entfernen, den Sie wählen."
 
-#: mintcare/gui_dashboard.py:113 mintcare/gui_software.py:30
+#: mintcare/gui_dashboard.py:120 mintcare/gui_software.py:30
 msgid "Update now"
 msgstr "Jetzt aktualisieren"
 
-#: mintcare/gui_dashboard.py:115
+#: mintcare/gui_dashboard.py:122
 msgid "What's new"
 msgstr "Neuerungen"
 
-#: mintcare/gui_dashboard.py:127
+#: mintcare/gui_dashboard.py:134
 msgid "Your personal files need a backup"
 msgstr "Deine persönlichen Dateien brauchen ein Backup"
 
-#: mintcare/gui_dashboard.py:142
+#: mintcare/gui_dashboard.py:149
 msgid "Start here"
 msgstr "Erste Schritte"
 
-#: mintcare/gui_dashboard.py:143
+#: mintcare/gui_dashboard.py:150
 msgid "Three steps to a healthy PC. You can do them in any order."
 msgstr ""
 "Drei Schritte für einen gesunden PC. Sie können sie in beliebiger "
 "Reihenfolge machen."
 
-#: mintcare/gui_dashboard.py:146
+#: mintcare/gui_dashboard.py:153
 msgid "Got it"
 msgstr "Verstanden"
 
-#: mintcare/gui_dashboard.py:158
+#: mintcare/gui_dashboard.py:165
 #, python-brace-format
 msgid "● {0} ({1}) • {2} • Kernel {3}"
 msgstr "● {0} ({1}) • {2} • Kernel {3}"
 
-#: mintcare/gui_dashboard.py:161 mintcare/gui_diagnose.py:245
+#: mintcare/gui_dashboard.py:168 mintcare/gui_diagnose.py:245
 #: mintcare/gui_flatpak.py:21 mintcare/gui_hardware.py:24
 #: mintcare/gui_log.py:87 mintcare/gui_security.py:61
 #: mintcare/gui_startup.py:22
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-#: mintcare/gui_dashboard.py:167
+#: mintcare/gui_dashboard.py:174
 msgid "SYSTEM UPTIME"
 msgstr "LAUFZEIT"
 
-#: mintcare/gui_dashboard.py:180
+#: mintcare/gui_dashboard.py:187
 msgid "Recommended next step"
 msgstr "Empfohlener nächster Schritt"
 
-#: mintcare/gui_dashboard.py:198
+#: mintcare/gui_dashboard.py:205
 msgid "This week"
 msgstr "Diese Woche"
 
-#: mintcare/gui_dashboard.py:212
+#: mintcare/gui_dashboard.py:219
 msgid "CPU load"
 msgstr "CPU-Last"
 
-#: mintcare/gui_dashboard.py:212
+#: mintcare/gui_dashboard.py:219
 msgid "Processor Activity"
 msgstr "Prozessoraktivität"
 
-#: mintcare/gui_dashboard.py:212 mintcare/hardware.py:640
+#: mintcare/gui_dashboard.py:219 mintcare/hardware.py:641
 #, python-brace-format
 msgid "{0} threads"
 msgstr "{0} Threads"
 
-#: mintcare/gui_dashboard.py:224
+#: mintcare/gui_dashboard.py:231
 msgid "RAM used"
 msgstr "RAM belegt"
 
-#: mintcare/gui_dashboard.py:224
+#: mintcare/gui_dashboard.py:231
 msgid "System Memory"
 msgstr "Arbeitsspeicher"
 
-#: mintcare/gui_dashboard.py:226
+#: mintcare/gui_dashboard.py:233
 msgid "SWAP USED"
 msgstr "SWAP BELEGT"
 
-#: mintcare/gui_dashboard.py:226
+#: mintcare/gui_dashboard.py:233
 msgid "USED"
 msgstr "BELEGT"
 
-#: mintcare/gui_dashboard.py:229
+#: mintcare/gui_dashboard.py:236
 msgid "Root Disk"
 msgstr "Wurzellaufwerk"
 
-#: mintcare/gui_dashboard.py:229
+#: mintcare/gui_dashboard.py:236
 msgid "Storage full"
 msgstr "Belegt"
 
-#: mintcare/gui_dashboard.py:231
+#: mintcare/gui_dashboard.py:238
 msgid "AVAILABLE"
 msgstr "VERFÜGBAR"
 
-#: mintcare/gui_dashboard.py:231
+#: mintcare/gui_dashboard.py:238
 msgid "OCCUPIED"
 msgstr "BELEGT"
 
-#: mintcare/gui_dashboard.py:240 mintcare/gui_dashboard.py:260
-#: mintcare/gui_dashboard.py:265
+#: mintcare/gui_dashboard.py:247 mintcare/gui_dashboard.py:267
+#: mintcare/gui_dashboard.py:272
 msgid "GPU load"
 msgstr "GPU-Auslastung"
 
-#: mintcare/gui_dashboard.py:240 mintcare/gui_dashboard.py:260
-#: mintcare/gui_dashboard.py:265
+#: mintcare/gui_dashboard.py:247 mintcare/gui_dashboard.py:267
+#: mintcare/gui_dashboard.py:272
 msgid "Graphics Activity"
 msgstr "Grafikaktivität"
 
-#: mintcare/gui_dashboard.py:241 mintcare/gui_dashboard.py:261
-#: mintcare/gui_dashboard.py:266
+#: mintcare/gui_dashboard.py:248 mintcare/gui_dashboard.py:268
+#: mintcare/gui_dashboard.py:273
 msgid "TEMPERATURE"
 msgstr "TEMPERATUR"
 
-#: mintcare/gui_dashboard.py:241
+#: mintcare/gui_dashboard.py:248
 msgid "VRAM USED"
 msgstr "VRAM BELEGT"
 
-#: mintcare/gui_dashboard.py:250
+#: mintcare/gui_dashboard.py:257
 msgid "Temperature"
 msgstr "Temperatur"
 
-#: mintcare/gui_dashboard.py:273
+#: mintcare/gui_dashboard.py:280
 msgid "Live Performance"
 msgstr "Live-Leistung"
 
-#: mintcare/gui_dashboard.py:284
+#: mintcare/gui_dashboard.py:291
 msgid "Health Score"
 msgstr "Zustandswert"
 
-#: mintcare/gui_dashboard.py:288
+#: mintcare/gui_dashboard.py:295
 msgid "of 100"
 msgstr "von 100"
 
-#: mintcare/gui_dashboard.py:292
+#: mintcare/gui_dashboard.py:299
 msgid "0 problems"
 msgstr "0 Probleme"
 
-#: mintcare/gui_dashboard.py:292
+#: mintcare/gui_dashboard.py:299
 msgid "0 warnings"
 msgstr "0 Warnungen"
 
-#: mintcare/gui_dashboard.py:293
+#: mintcare/gui_dashboard.py:300
 msgid "0 tips"
 msgstr "0 Tipps"
 
-#: mintcare/gui_dashboard.py:297
+#: mintcare/gui_dashboard.py:304
 msgid "Score"
 msgstr "Wert"
 
-#: mintcare/gui_dashboard.py:310
+#: mintcare/gui_dashboard.py:317
 msgid "Network Throughput"
 msgstr "Netzwerkdurchsatz"
 
-#: mintcare/gui_dashboard.py:314 mintcare/gui_processes.py:51
+#: mintcare/gui_dashboard.py:321 mintcare/gui_processes.py:51
 msgid "Down"
 msgstr "Empfang"
 
-#: mintcare/gui_dashboard.py:314 mintcare/gui_processes.py:51
+#: mintcare/gui_dashboard.py:321 mintcare/gui_processes.py:51
 #: mintcare/gui_space.py:61
 msgid "Up"
 msgstr "Senden"
 
-#: mintcare/gui_dashboard.py:321
+#: mintcare/gui_dashboard.py:328
 msgid "System Details"
 msgstr "Systemdetails"
 
-#: mintcare/gui_dashboard.py:335
-#, python-brace-format
+#: mintcare/gui_dashboard.py:342
 msgid "Customise"
 msgstr "Anpassen"
 
-#: mintcare/gui_dashboard.py:343
+#: mintcare/gui_dashboard.py:350
 msgid ""
 "MintCare only writes its own drop-in files (named <tt>*mintcare*</tt>) and "
 "records what it changed in <tt>/var/lib/mintcare</tt>, so every optimisation "
@@ -3284,119 +3294,119 @@ msgstr ""
 "protokolliert seine Änderungen in <tt>/var/lib/mintcare</tt>, sodass jede "
 "Optimierung auf der Seite Optimieren wieder abgeschaltet werden kann."
 
-#: mintcare/gui_dashboard.py:385 mintcare/report.py:55 mintcare/tweaks.py:646
+#: mintcare/gui_dashboard.py:392 mintcare/report.py:55 mintcare/tweaks.py:646
 #: mintcare/tweaks.py:652
 msgid "Desktop"
 msgstr "Arbeitsfläche"
 
-#: mintcare/gui_dashboard.py:385
+#: mintcare/gui_dashboard.py:392
 msgid "unknown"
 msgstr "unbekannt"
 
-#: mintcare/gui_dashboard.py:388 mintcare/gui_startup.py:175
+#: mintcare/gui_dashboard.py:395 mintcare/gui_startup.py:175
 #: mintcare/startup_list.py:19
 msgid "disabled"
 msgstr "deaktiviert"
 
-#: mintcare/gui_dashboard.py:388
+#: mintcare/gui_dashboard.py:395
 msgid "enabled"
 msgstr "aktiviert"
 
-#: mintcare/gui_dashboard.py:389
+#: mintcare/gui_dashboard.py:396
 msgid "Tweaks active"
 msgstr "Aktive Optimierungen"
 
-#: mintcare/gui_dashboard.py:410
+#: mintcare/gui_dashboard.py:417
 msgid "no swap"
 msgstr "kein Swap"
 
-#: mintcare/gui_dashboard.py:430
+#: mintcare/gui_dashboard.py:437
 #, python-brace-format
 msgid "{0} cleaning step(s)"
 msgstr "{0} Bereinigungsschritt(e)"
 
-#: mintcare/gui_dashboard.py:430
+#: mintcare/gui_dashboard.py:437
 #, python-brace-format
 msgid "{0} repair(s)"
 msgstr "{0} Reparatur(en)"
 
-#: mintcare/gui_dashboard.py:431
+#: mintcare/gui_dashboard.py:438
 #, python-brace-format
 msgid "{0} scheduled check-up(s)"
 msgstr "{0} geplante Prüfung(en)"
 
-#: mintcare/gui_dashboard.py:434
+#: mintcare/gui_dashboard.py:441
 #, python-brace-format
 msgid " Health score {0}, was {1}."
 msgstr " Gesundheitswert {0}, vorher {1}."
 
-#: mintcare/gui_dashboard.py:436
+#: mintcare/gui_dashboard.py:443
 msgid "Month: "
 msgstr "Monat: "
 
-#: mintcare/gui_dashboard.py:436
+#: mintcare/gui_dashboard.py:443
 msgid "Week: "
 msgstr "Woche: "
 
-#: mintcare/gui_dashboard.py:449 mintcare/report.py:185
+#: mintcare/gui_dashboard.py:456 mintcare/report.py:185
 msgid "healthy"
 msgstr "gesund"
 
-#: mintcare/gui_dashboard.py:450
+#: mintcare/gui_dashboard.py:457
 msgid "at risk"
 msgstr "gefährdet"
 
-#: mintcare/gui_dashboard.py:450
+#: mintcare/gui_dashboard.py:457
 msgid "needs care"
 msgstr "braucht Pflege"
 
-#: mintcare/gui_dashboard.py:453
+#: mintcare/gui_dashboard.py:460
 #, python-brace-format
 msgid "Health score: {0} of 100, {1}"
 msgstr "Zustandswert: {0} von 100, {1}"
 
-#: mintcare/gui_dashboard.py:459
+#: mintcare/gui_dashboard.py:466
 #, python-brace-format
 msgid "{0} problem"
 msgid_plural "{0} problems"
 msgstr[0] "{0} Problem"
 msgstr[1] "{0} Probleme"
 
-#: mintcare/gui_dashboard.py:460
+#: mintcare/gui_dashboard.py:467
 #, python-brace-format
 msgid "{0} warning"
 msgid_plural "{0} warnings"
 msgstr[0] "{0} Warnung"
 msgstr[1] "{0} Warnungen"
 
-#: mintcare/gui_dashboard.py:461
+#: mintcare/gui_dashboard.py:468
 #, python-brace-format
 msgid "{0} tip"
 msgid_plural "{0} tips"
 msgstr[0] "{0} Tipp"
 msgstr[1] "{0} Tipps"
 
-#: mintcare/gui_dashboard.py:467
+#: mintcare/gui_dashboard.py:474
 #, python-brace-format
 msgid "{0} checks run. "
 msgstr "{0} Prüfungen ausgeführt. "
 
-#: mintcare/gui_dashboard.py:468
+#: mintcare/gui_dashboard.py:475
 #, python-brace-format
 msgid "{0} issue(s) can be fixed automatically."
 msgstr "{0} Problem(e) können automatisch behoben werden."
 
-#: mintcare/gui_dashboard.py:469
+#: mintcare/gui_dashboard.py:476
 msgid "Nothing needs fixing — tips have their own buttons on Diagnose & Fix."
 msgstr ""
 "Nichts zu beheben — Tipps haben eigene Schaltflächen unter Diagnose & "
 "Reparatur."
 
-#: mintcare/gui_dashboard.py:484
+#: mintcare/gui_dashboard.py:491
 msgid "The health trend appears after a few scans."
 msgstr "Der Zustandsverlauf erscheint nach einigen Prüfungen."
 
-#: mintcare/gui_dashboard.py:491
+#: mintcare/gui_dashboard.py:498
 #, python-brace-format
 msgid "Health over time: {0} {1} since {2} ({3} scans)"
 msgstr "Zustand im Verlauf: {0} {1} seit {2} ({3} Prüfungen)"
@@ -3475,7 +3485,6 @@ msgid "Hide this tip"
 msgstr "Diesen Tipp ausblenden"
 
 #: mintcare/gui_diagnose.py:152
-#, python-brace-format
 msgid "Show this tip again"
 msgstr "Diesen Hinweis wieder anzeigen"
 
@@ -4492,7 +4501,7 @@ msgstr "Energiesparmodus"
 msgid "Couldn't switch the power profile"
 msgstr "Das Energieprofil konnte nicht gewechselt werden"
 
-#: mintcare/gui_optimise.py:57 mintcare/gui_optimise.py:246
+#: mintcare/gui_optimise.py:57 mintcare/gui_optimise.py:248
 msgid "Toggle tweaks, then press Apply. Switching a tweak off reverts it."
 msgstr ""
 "Optimierungen umschalten, dann Anwenden drücken. Ausschalten macht eine "
@@ -4519,7 +4528,6 @@ msgid "Select"
 msgstr "Auswählen"
 
 #: mintcare/gui_optimise.py:87
-#, python-brace-format
 msgid "Applied"
 msgstr "Angewendet"
 
@@ -4552,50 +4560,50 @@ msgstr "angewendet"
 msgid "{0}/{1} active"
 msgstr "{0}/{1} aktiv"
 
-#: mintcare/gui_optimise.py:220
+#: mintcare/gui_optimise.py:222
 #, python-brace-format
 msgid "{0}: {1} tweak(s) selected — press Apply changes"
 msgstr "{0}: {1} Optimierung(en) ausgewählt — drücken Sie Änderungen anwenden"
 
-#: mintcare/gui_optimise.py:221
+#: mintcare/gui_optimise.py:223
 #, python-brace-format
 msgid "Profile '{0}' selected: "
 msgstr "Profil „{0}“ ausgewählt: "
 
-#: mintcare/gui_optimise.py:223
+#: mintcare/gui_optimise.py:225
 #, python-brace-format
 msgid "Everything in the {0} profile is already active"
 msgstr "Alles im Profil {0} ist bereits aktiv"
 
-#: mintcare/gui_optimise.py:244
+#: mintcare/gui_optimise.py:246
 #, python-brace-format
 msgid "<b>{0}</b> to apply, <b>{1}</b> to revert — press <b>Apply changes</b>."
 msgstr ""
 "<b>{0}</b> anzuwenden, <b>{1}</b> zurückzunehmen — drücken Sie <b>Änderungen "
 "anwenden</b>."
 
-#: mintcare/gui_optimise.py:257
+#: mintcare/gui_optimise.py:259
 msgid "No changes to apply"
 msgstr "Keine Änderungen anzuwenden"
 
-#: mintcare/gui_optimise.py:263
+#: mintcare/gui_optimise.py:265
 #, python-brace-format
 msgid "{0} optimisation change(s)"
 msgstr "{0} Optimierungsänderung(en)"
 
-#: mintcare/gui_optimise.py:268
+#: mintcare/gui_optimise.py:270
 msgid "Optimisation"
 msgstr "Optimierung"
 
-#: mintcare/gui_optimise.py:271
+#: mintcare/gui_optimise.py:273
 msgid "Applying tweaks…"
 msgstr "Optimierungen werden angewendet…"
 
-#: mintcare/gui_optimise.py:277
+#: mintcare/gui_optimise.py:279
 msgid "All recommended tweaks are already active"
 msgstr "Alle empfohlenen Optimierungen sind bereits aktiv"
 
-#: mintcare/gui_optimise.py:280
+#: mintcare/gui_optimise.py:282
 #, python-brace-format
 msgid "Apply {0} recommended tweak(s)?"
 msgstr "{0} empfohlene Optimierung(en) anwenden?"
@@ -7209,7 +7217,7 @@ msgstr "{0} Min. über der Warntemperatur in seiner Lebenszeit"
 msgid "{0} unsafe shutdowns (power loss / hard resets)"
 msgstr "{0} unsichere Abschaltungen (Stromausfall / harte Resets)"
 
-#: mintcare/hardware.py:207 mintcare/hardware.py:259
+#: mintcare/hardware.py:207 mintcare/hardware.py:260
 #, python-brace-format
 msgid "Last self-test result: {0}"
 msgstr "Ergebnis des letzten Selbsttests: {0}"
@@ -7237,100 +7245,98 @@ msgstr ""
 msgid "{0} reallocated sector(s); watch whether this number grows"
 msgstr "{0} umgelagerte Sektor(en); beobachten Sie, ob die Zahl wächst"
 
-#: mintcare/hardware.py:249
+#: mintcare/hardware.py:250
 #, python-brace-format
 msgid ""
 "{0} interface CRC error(s): usually a loose or poor SATA cable, not the disk "
-"itself"
-msgstr ""
-"{0} Schnittstellen-CRC-Fehler: meist ein lockeres oder schlechtes SATA-"
-"Kabel, nicht das Laufwerk selbst"
+"itself. Reseat the cable, then rescan"
+msgstr "{0} Schnittstellen-CRC-Fehler: meist ein lockeres oder schlechtes SATA-Kabel, nicht das Laufwerk selbst. Kabel neu einstecken, dann neu prüfen"
 
-#: mintcare/hardware.py:253
+#: mintcare/hardware.py:254
 #, python-brace-format
 msgid "Running hot: {0:.0f}°C"
 msgstr "Wird heiß: {0:.0f} °C"
 
-#: mintcare/hardware.py:255
+#: mintcare/hardware.py:256
 #, python-brace-format
 msgid "Aging drive: {0} powered on"
 msgstr "Alterndes Laufwerk: {0} in Betrieb"
 
-#: mintcare/hardware.py:330
+#: mintcare/hardware.py:331
 msgid "CPU · hottest core"
 msgstr "CPU · heißester Kern"
 
-#: mintcare/hardware.py:375
+#: mintcare/hardware.py:376
 msgid "hardware slowdown"
 msgstr "Hardware-Verlangsamung"
 
-#: mintcare/hardware.py:375
+#: mintcare/hardware.py:376
 msgid "power cap"
 msgstr "Leistungsgrenze"
 
-#: mintcare/hardware.py:376
+#: mintcare/hardware.py:377
 msgid "power brake"
 msgstr "Leistungsbremse"
 
-#: mintcare/hardware.py:423
+#: mintcare/hardware.py:424
 msgid "Thermally throttled {0:,} times since boot"
 msgstr "Seit dem Start {0:,}-mal thermisch gedrosselt"
 
-#: mintcare/hardware.py:425
+#: mintcare/hardware.py:426
 #, python-brace-format
 msgid "At {0:.0f}°C — at its thermal limit and likely throttling"
 msgstr "Bei {0:.0f} °C — an der thermischen Grenze und vermutlich gedrosselt"
 
-#: mintcare/hardware.py:427
+#: mintcare/hardware.py:428
 #, python-brace-format
 msgid "No thermal throttling ({0:.0f}°C)"
 msgstr "Keine thermische Drosselung ({0:.0f} °C)"
 
-#: mintcare/hardware.py:435
+#: mintcare/hardware.py:436
 msgid "Limited by "
 msgstr "Begrenzt durch "
 
-#: mintcare/hardware.py:527
+#: mintcare/hardware.py:528
 #, no-python-format, python-brace-format
 msgid "Health fell from {0}% to {1}% since {2}"
 msgstr "Akkukapazität sank von {0} % auf {1} % seit dem {2}"
 
-#: mintcare/hardware.py:567
+#: mintcare/hardware.py:568
 #, python-brace-format
 msgid "{0} link"
 msgstr "Verbindung {0}"
 
-#: mintcare/hardware.py:632
+#: mintcare/hardware.py:633
 #, python-brace-format
 msgid "Motherboard: {0}"
 msgstr "Mainboard: {0}"
 
-#: mintcare/hardware.py:640
+#: mintcare/hardware.py:641
 #, python-brace-format
 msgid "{0} cores, {1} threads"
 msgstr "{0} Kerne, {1} Threads"
 
-#: mintcare/hardware.py:642
+#: mintcare/hardware.py:643
 #, python-brace-format
 msgid "up to {0:.1f} GHz"
 msgstr "bis zu {0:.1f} GHz"
 
-#: mintcare/hardware.py:651
+#: mintcare/hardware.py:652
 #, python-brace-format
 msgid "{0} of memory"
 msgstr "{0} Arbeitsspeicher"
 
-#: mintcare/hardware.py:662 mintcare/hardware.py:665
+#: mintcare/hardware.py:663 mintcare/hardware.py:666
 #, python-brace-format
 msgid "{0} VRAM"
 msgstr "{0} VRAM"
 
-#: mintcare/hardware.py:663 mintcare/hardware.py:691
+#: mintcare/hardware.py:664 mintcare/hardware.py:692
 #, python-brace-format
 msgid "driver {0}"
 msgstr "Treiber {0}"
 
-#: mintcare/hardware.py:686
+#: mintcare/hardware.py:687
 msgid "Wireless adapter"
 msgstr "WLAN-Adapter"
 
@@ -9118,6 +9124,10 @@ msgid "Everyday tweaks plus large file-watcher limits, Nala and build tools."
 msgstr ""
 "Alltags-Optimierungen plus hohe Dateiüberwachungs-Limits, Nala und Build-"
 "Werkzeuge."
+
+#, python-brace-format
+#~ msgid "All {0} drives healthy; {1} ({2}) has {3}"
+#~ msgstr "Alle {0} Laufwerke gesund; {1} ({2}) hat {3}"
 
 #~ msgid "Show again"
 #~ msgstr "Wieder anzeigen"

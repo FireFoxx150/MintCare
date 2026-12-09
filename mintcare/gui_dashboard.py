@@ -67,13 +67,17 @@ class DashboardPage:
             self._health_scan()
         elif kind == "fix":
             self.fix_all()
+        elif kind == "review":
+            self.goto("diagnose")
         elif kind == "backup":
             self.goto("backup")
         else:
             self.quick_clean()
 
-    def _update_next_step(self, fails, warns, backup_due, scanned, backup_text):
+    def _update_next_step(self, fails, warns, backup_due, scanned, backup_text, fixable=0):
         kind = next_step(fails, warns, backup_due, scanned)
+        if kind == "fix" and not fixable:          # nothing can be fixed in one click: send the user to the list
+            kind = "review"
         self._next_kind = kind
         n = fails + warns
         if kind == "scan":
@@ -82,6 +86,9 @@ class DashboardPage:
         elif kind == "fix":
             title = ngettext("Fix {0} issue", "Fix {0} issues", n).format(n)
             sub, button = _("MintCare explains each change before it makes it."), _("Fix all issues")
+        elif kind == "review":
+            title = ngettext("Review {0} issue", "Review {0} issues", n).format(n)
+            sub, button = _("Diagnose & Fix explains each one and what to do."), _("Review")
         elif kind == "backup":
             title, sub, button = _("Back up your personal files"), backup_text, _("Back up now")
         else:
@@ -459,10 +466,10 @@ class DashboardPage:
         self.cnt_fail.set_text(ngettext('{0} problem', '{0} problems', counts[checks.FAIL]).format(counts[checks.FAIL]))
         self.cnt_warn.set_text(ngettext('{0} warning', '{0} warnings', counts[checks.WARN]).format(counts[checks.WARN]))
         self.cnt_info.set_text(ngettext('{0} tip', '{0} tips', counts[checks.INFO]).format(counts[checks.INFO]))
-        self._update_next_step(counts[checks.FAIL], counts[checks.WARN], bool(bk) and bk.status == checks.WARN,
-                               bool(res), bk.summary if bk else "")
         fixable = sum(1 for r in res.values() if r.fix and r.status in (checks.WARN, checks.FAIL)
                       and r.fix.kind in ("root", "user", "tweak"))
+        self._update_next_step(counts[checks.FAIL], counts[checks.WARN], bool(bk) and bk.status == checks.WARN,
+                               bool(res), bk.summary if bk else "", fixable)
         self.issue_summary.set_text(
             _('{0} checks run. ').format(len(res)) +
             (_('{0} issue(s) can be fixed automatically.').format(fixable) if fixable else
