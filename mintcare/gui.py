@@ -721,9 +721,9 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
                     ch.show_all()
             self.start_card.set_visible(on)
         # 4. Beginner: the card-order and show/hide row is an advanced control, so it is left out
-        if getattr(self, "_dash_switches", None) is not None:
-            self._dash_switches.set_no_show_all(True)
-            self._dash_switches.set_visible(level != "beginner")
+        if getattr(self, "_dash_customise", None) is not None:
+            self._dash_customise.set_no_show_all(True)
+            self._dash_customise.set_visible(level != "beginner")
 
         def shown(t):
             if level == "beginner":

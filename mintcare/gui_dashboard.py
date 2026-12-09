@@ -168,6 +168,7 @@ class DashboardPage:
         self.uptime_lbl = label("–", ("chip-val",), xalign=1.0)
         up.pack_start(self.uptime_lbl, False, False, 0)
         row.pack_end(up, False, False, 12)
+        self._dash_top_row = row
         top.pack_start(row, False, False, 0)
         page.pack_start(top, False, False, 0)
 
@@ -326,9 +327,15 @@ class DashboardPage:
                                               "gpu": gpu_card, "gpu2": gpu2_card, "performance": perf,
                                               "health": hc, "network": net, "details": det}.items() if w is not None}
         self._dash_cards.update({key: card for key, _g, _t, card, _n in self._gpu_more})
-        self._dash_switches = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, column_spacing=6, row_spacing=4)
-        page.pack_start(self._dash_switches, False, False, 0)
-        page.reorder_child(self._dash_switches, page.get_children().index(grid))
+        # card visibility and order live in a popover, so the main view opens on the cards and the score
+        self._dash_switches = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, column_spacing=6, row_spacing=4,
+                                          max_children_per_line=3)
+        pop = Gtk.Popover(border_width=10)
+        pop.add(self._dash_switches)
+        self._dash_customise = self.action_button(_("Customise"), lambda: (pop.show_all(), pop.popup()),
+                                                  icon_name="preferences-system-symbolic")
+        pop.set_relative_to(self._dash_customise)
+        self._dash_top_row.pack_end(self._dash_customise, False, False, 0)
         self._fill_dash_switches()
 
         self._dash_grid = grid
