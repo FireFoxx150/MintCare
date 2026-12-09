@@ -34,6 +34,26 @@ class CleanPage:
         page.pack_start(steps, False, False, 0)
         self._set_clean_step(1)
 
+        # summary bar above the list, so the one button that starts removal needs no scrolling
+        hero = card("ecard")
+        hr = hbox(16)
+        left = vbox(2)
+        left.pack_start(label(_("SELECTED TO REMOVE"), ("kicker",)), False, False, 0)
+        self.clean_big = label("…", ("big",))
+        left.pack_start(self.clean_big, False, False, 0)
+        hr.pack_start(left, False, False, 0)
+        right = vbox(6)
+        right.set_valign(Gtk.Align.CENTER)
+        self.clean_total = label(_("Scanning…"), ("muted",), wrap=True)
+        right.pack_start(self.clean_total, False, False, 0)
+        self.clean_bar = Bar(EMERALD, 8)
+        right.pack_start(self.clean_bar, False, False, 0)
+        hr.pack_start(right, True, True, 0)
+        hr.pack_end(self.action_button(_("Review & remove"), self.run_clean, primary=True,
+                                       icon_name="user-trash-symbolic"), False, False, 0)
+        hero.pack_start(hr, False, False, 0)
+        page.pack_start(hero, False, False, 0)
+
         c, lb = list_card()
         self.clean_checks, self.clean_sizes, self.clean_details, self.clean_bytes = {}, {}, {}, {}
         self.clean_scripts = {}                 # what Clean runs for each item, as its latest measure found it
@@ -66,26 +86,6 @@ class CleanPage:
             self.clean_rows = getattr(self, "clean_rows", {})
             self.clean_rows[item.id] = row
         page.pack_start(c, False, False, 0)
-
-        # summary bar: what is selected, and the one button that starts removal (after a confirmation)
-        hero = card("ecard")
-        hr = hbox(16)
-        left = vbox(2)
-        left.pack_start(label(_("SELECTED TO REMOVE"), ("kicker",)), False, False, 0)
-        self.clean_big = label("…", ("big",))
-        left.pack_start(self.clean_big, False, False, 0)
-        hr.pack_start(left, False, False, 0)
-        right = vbox(6)
-        right.set_valign(Gtk.Align.CENTER)
-        self.clean_total = label(_("Scanning…"), ("muted",), wrap=True)
-        right.pack_start(self.clean_total, False, False, 0)
-        self.clean_bar = Bar(EMERALD, 8)
-        right.pack_start(self.clean_bar, False, False, 0)
-        hr.pack_start(right, True, True, 0)
-        hr.pack_end(self.action_button(_("Review & remove"), self.run_clean, primary=True,
-                                       icon_name="user-trash-symbolic"), False, False, 0)
-        hero.pack_start(hr, False, False, 0)
-        page.pack_start(hero, False, False, 0)
         return scrolled(page)
 
     def _set_clean_step(self, n):

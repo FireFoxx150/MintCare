@@ -38,7 +38,7 @@ _HEADINGS = (N_("Backup"), N_("Boot services"), N_("Clean"), N_("Firmware"), N_(
              N_("Timeshift"), N_("Troubleshoot"), N_("Undo"), N_("Update"))
 STATUS_WORD = {checks.OK: _("OK"), checks.INFO: _("TIP"), checks.WARN: _("WARN"), checks.FAIL: _("FAIL")}
 
-DASH_ORDER = ("cpu", "memory", "disk", "performance", "health", "network", "details", "gpu", "gpu2")
+DASH_ORDER = ("health", "cpu", "memory", "disk", "performance", "network", "details", "gpu", "gpu2")
 DASH_COLS = {"wide": 3, "medium": 2, "narrow": 1}
 DASH_SPAN = {"wide": {"gpu": (2, 1), "performance": (2, 1), "health": (1, 2)},
              "medium": {"performance": (2, 1), "network": (2, 1), "health": (1, 2)}, "narrow": {}}
@@ -713,6 +713,10 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         shown_pages = LEVEL_PAGES.get(level)
         for key, row in self.nav_rows.items():
             row.set_visible(shown_pages is None or key in shown_pages)
+        if getattr(self, "level_hidden", None) is not None:
+            hidden = [title for key, title, _icon in NAV if shown_pages is not None and key not in shown_pages]
+            self.level_hidden.set_text(_("Hidden at this level: {0}").format(", ".join(hidden)))
+            self.level_hidden.set_visible(bool(hidden))
         self._dash_level(level)
         if getattr(self, "start_card", None) is not None:
             on = level == "beginner" and not maintenance.load_settings().get("start_dismissed")
@@ -776,15 +780,6 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         side.pack_start(nav_scroll, True, True, 0)
 
         foot = vbox(6, "side-foot")
-        foot.pack_start(label(_("SYSTEM HEALTH"), ("kicker",)), False, False, 0)
-        row = hbox(8)
-        self.side_score = label("–", ("big",))
-        row.pack_start(self.side_score, False, False, 0)
-        self.side_pill = pill(_("scanning"), "dim")
-        row.pack_end(self.side_pill, False, False, 0)
-        foot.pack_start(row, False, False, 0)
-        self.side_bar = Bar(EMERALD)
-        foot.pack_start(self.side_bar, False, False, 0)
         live = hbox(6)
         live.pack_start(label("●", ("pill", "ok")), False, False, 0)
         live.pack_start(label(_("Live monitoring"), ("faint",)), False, False, 0)
@@ -793,6 +788,9 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         self.level_pill.set_halign(Gtk.Align.START)
         css(self.level_pill, "level-pill")
         foot.pack_start(self.level_pill, False, False, 0)
+        self.level_hidden = label("", ("faint",), wrap=True)    # which pages this level leaves out
+        self.level_hidden.set_no_show_all(True)
+        foot.pack_start(self.level_hidden, False, False, 0)
         side.pack_end(foot, False, False, 0)
         self.side_foot = foot
         return side
@@ -1328,7 +1326,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             self.tray.set_tooltip_text(_("MintCare — scanning…"))
             return
         issues = [r for r in res.values() if r.status in (checks.WARN, checks.FAIL)]
-        sc = int(self.side_score.get_text() or 0) if self.side_score.get_text().isdigit() else 0
+        sc = getattr(self, "health_score", 0)
         self.tray.set_tooltip_text(_('MintCare — health {0}/100').format(sc) +
                                    (_(', {0} issue(s) to look at').format(len(issues)) if issues else _(", all good")))
         # the icon itself shows when something needs attention, not just the tooltip

@@ -10,13 +10,17 @@ def positions(slots):
 class DashboardPacking(unittest.TestCase):
     def test_default_order_gives_the_designed_wide_layout(self):
         p = positions(dash_slots(DASH_ORDER, "wide"))
-        self.assertEqual(p["cpu"], (0, 0, 1, 1))
-        self.assertEqual(p["memory"], (1, 0, 1, 1))
-        self.assertEqual(p["disk"], (2, 0, 1, 1))
-        self.assertEqual(p["performance"], (0, 1, 2, 1))
-        self.assertEqual(p["health"], (2, 1, 1, 2))
+        self.assertEqual(p["health"], (0, 0, 1, 2))
+        self.assertEqual(p["cpu"], (1, 0, 1, 1))
+        self.assertEqual(p["memory"], (2, 0, 1, 1))
+        self.assertEqual(p["disk"], (1, 1, 1, 1))
+        self.assertEqual(p["network"], (2, 1, 1, 1))
+        self.assertEqual(p["performance"], (0, 2, 2, 1))
         self.assertEqual(p["gpu"], (0, 3, 2, 1))
         self.assertEqual(p["gpu2"], (2, 3, 1, 1))
+
+    def test_health_is_the_first_card_by_default(self):
+        self.assertEqual(DASH_ORDER[0], "health")
 
     def test_cards_never_overlap(self):
         for mode in ("wide", "medium", "narrow"):
