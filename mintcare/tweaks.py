@@ -466,7 +466,8 @@ systemctl daemon-reload""",
         "hardening", _("Kernel network and file hardening"), _("Security"),
         _("Settings Lynis suggests that do not break VPNs, Docker or drivers: stop sending ICMP "
         "redirects, refuse source-routed packets, log impossible addresses, protect FIFOs in "
-        "shared folders and add the process ID to core dump names."),
+        "shared folders, add the process ID to core dump names, stop programs with extra "
+        "privileges from writing core dumps and hide kernel addresses from every user."),
         [("net.ipv4.conf.all.send_redirects", "0", "="),
          ("net.ipv4.conf.default.send_redirects", "0", "="),
          ("net.ipv4.conf.all.accept_source_route", "0", "="),
@@ -474,7 +475,9 @@ systemctl daemon-reload""",
          ("net.ipv4.conf.all.log_martians", "1", "="),
          ("net.ipv4.conf.default.log_martians", "1", "="),
          ("fs.protected_fifos", "2", ">="),
-         ("kernel.core_uses_pid", "1", "=")]),
+         ("kernel.core_uses_pid", "1", "="),
+         ("fs.suid_dumpable", "0", "="),
+         ("kernel.kptr_restrict", "2", ">=")]),
 
     # ------------------------------------------------------------- Storage+
     Tweak(

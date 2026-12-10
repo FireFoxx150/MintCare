@@ -213,6 +213,8 @@ class SysctlCompare(unittest.TestCase):
             self.assertNotIn(risky, keys)
         self.assertIn("net.ipv4.conf.all.send_redirects = 0", keys)
         self.assertIn("fs.protected_fifos = 2", keys)
+        self.assertIn("fs.suid_dumpable = 0", keys)
+        self.assertIn("kernel.kptr_restrict = 2", keys)
 
 
 class RootCopies(unittest.TestCase):
