@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, checks, cleaner, tweaks
+from . import __version__, checks, cleaner, maintenance, tweaks
 from .runner import run_steps
 from .util import human
 
@@ -63,8 +63,9 @@ def cmd_scan(args):
     if args.json and args.fix:
         sys.exit("--json cannot be combined with --fix")
     results = []
+    dismissed = maintenance.dismissed_checks()
     for chk in checks.CHECKS:
-        r = chk.run()
+        r = checks.apply_dismissals({chk.id: chk.run()}, dismissed)[chk.id]
         results.append((chk, r))
         if not args.json:
             fix = f"  [fix: {r.fix.label}]" if r.fix and r.status != "ok" else ""

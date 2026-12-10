@@ -35,6 +35,26 @@ class Plain(unittest.TestCase):
         json.dumps(out)
 
 
+class DismissedWarnings(unittest.TestCase):
+    """`mintcare scan` counts a dismissed warning as OK, and shows it again once its text changes."""
+
+    def scan(self, dismissed):
+        fake = [checks.Check("a", "Alpha", "System", lambda: checks.Result(checks.WARN, "disk is slow"))]
+        with mock.patch.object(checks, "CHECKS", fake), \
+                mock.patch.object(cli.maintenance, "dismissed_checks", return_value=dismissed):
+            return data("scan", "--json")
+
+    def test_a_dismissed_warning_is_not_counted(self):
+        rc, out = self.scan({"a": "disk is slow"})
+        self.assertEqual(out["issues"], 0)
+        self.assertEqual(out["checks"][0]["status"], "ok")
+
+    def test_a_dismissed_warning_returns_when_its_text_changes(self):
+        rc, out = self.scan({"a": "disk was slow"})
+        self.assertEqual(out["issues"], 1)
+        self.assertEqual(out["checks"][0]["status"], "warn")
+
+
 class Scrubbing(unittest.TestCase):
     def test_a_user_name_that_matches_a_field_name_does_not_rename_the_field(self):
         fake = [checks.Check("a", "Alpha", "System", lambda: checks.Result(checks.OK, "logged in as status"))]
