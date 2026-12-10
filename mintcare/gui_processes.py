@@ -44,7 +44,8 @@ class ProcessesPage:
         nh = hbox(8)
         nh.pack_start(icon("network-wired-symbolic", Gtk.IconSize.BUTTON, "info"), False, False, 0)
         nh.pack_start(label(_("Network use"), ("h2",)), False, False, 0)
-        self.proc_net_lbl = label("", ("faint", "mono"), xalign=1.0, ellipsize=True)
+        self.proc_net_lbl = label("", ("faint", "mono"), xalign=1.0, wrap=True)
+        self.proc_net_lbl.set_justify(Gtk.Justification.RIGHT)
         nh.pack_end(self.proc_net_lbl, True, True, 0)
         net.pack_start(nh, False, False, 0)
         c1, c2 = self._dash_colours()
@@ -156,7 +157,9 @@ class ProcessesPage:
         seconds = max(t1 - t0, 1e-3)
         down, up = max(0, rx1 - rx0) / seconds, max(0, tx1 - tx0) / seconds
         self.proc_net_chart.push(down, up)
-        self.proc_net_lbl.set_text(f"↓ {rate(down)}   ↑ {rate(up)}")
+        # no-break spaces keep each value with its unit when the header wraps
+        rx, tx = (rate(v).replace(" ", " ") for v in (down, up))
+        self.proc_net_lbl.set_text(f"↓ {rx}   ↑ {tx}")
 
     def _render_gpu_procs(self, procs):
         if not procs:

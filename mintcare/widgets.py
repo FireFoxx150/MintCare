@@ -174,7 +174,7 @@ class LineChart(Gtk.DrawingArea):
     def _draw(self, w, cr):
         import cairo
         a = w.get_allocation()
-        pad_l, pad_r, pad_t, pad_b = (52 if self.log else 44, 8, 8, 18) if self.axis else (4, 6, 4, 4)
+        pad_l, pad_r, pad_t, pad_b = (62 if self.log else 44, 8, 8, 18) if self.axis else (4, 6, 4, 4)
         W, H = a.width - pad_l - pad_r, a.height - pad_t - pad_b
         top = self.fixed_max or max([max(b) for _x, _x, b in self.series] + [1.0]) * 1.15
         cr.set_line_width(1)
@@ -187,7 +187,7 @@ class LineChart(Gtk.DrawingArea):
             if not self.axis:
                 continue
             layout = PangoCairo.create_layout(cr)
-            layout.set_font_description(Pango.FontDescription.from_string(f"{MONO} 8px"))
+            layout.set_font_description(Pango.FontDescription.from_string(f"{MONO} 9px"))
             layout.set_text(self.fmt(self._label_value((4 - i) / 4, top)), -1)
             tw, th = layout.get_pixel_size()
             cr.set_source_rgba(*rgb(THEME["faint"]))

@@ -184,7 +184,6 @@ class DashboardPage:
         nr = hbox(12)
         nt = vbox(2)
         nt.set_valign(Gtk.Align.CENTER)
-        nt.pack_start(label(_("Recommended next step").upper(), ("kicker",)), False, False, 0)
         self.next_title = label("", ("h2",), wrap=True)
         nt.pack_start(self.next_title, False, False, 0)
         self.next_sub = label("", ("muted",), wrap=True)
@@ -292,6 +291,7 @@ class DashboardPage:
         self.health_pill = pill(_("scanning"), "dim")
         hh.pack_end(self.health_pill, False, False, 0)
         hc.pack_start(hh, False, False, 0)
+        hc.pack_start(Gtk.Box(vexpand=True), True, True, 0)          # centre the gauge in the free space
         self.g_health = RingGauge(c1, _("of 100"), size=118)
         hc.pack_start(self.g_health, False, False, 6)
         counts = hbox(6)
@@ -309,13 +309,15 @@ class DashboardPage:
         self.issue_summary = label(_("Scanning…"), ("faint",), xalign=0.5, wrap=True)
         self.issue_summary.set_justify(Gtk.Justification.CENTER)
         hc.pack_start(self.issue_summary, False, False, 6)
+        hc.pack_start(Gtk.Box(vexpand=True), True, True, 0)
 
         # network chart
         net = card()
         nh = hbox(8)
         nh.pack_start(icon("network-wired-symbolic", Gtk.IconSize.BUTTON, "info"), False, False, 0)
         nh.pack_start(label(_("Network Throughput"), ("h2",)), False, False, 0)
-        self.net_lbl = label("", ("faint", "mono"), xalign=1.0, ellipsize=True)
+        self.net_lbl = label("", ("faint", "mono"), xalign=1.0, wrap=True)
+        self.net_lbl.set_justify(Gtk.Justification.RIGHT)
         nh.pack_end(self.net_lbl, True, True, 0)
         net.pack_start(nh, False, False, 0)
         self.net_chart = LineChart([(_("Down"), c1), (_("Up"), c2)], points=90, height=100, fmt=rate, log=True)
@@ -422,7 +424,9 @@ class DashboardPage:
         self.chip_vals["CPU TEMP"].set_text(f"{t:.0f}°C" if t is not None else "n/a")
         self.perf_chart.push(s["cpu"], s["mem_pct"])
         self.net_chart.push(s["rx_rate"], s["tx_rate"])
-        self.net_lbl.set_text(f"↓ {rate(s['rx_rate'])}   ↑ {rate(s['tx_rate'])}")
+        # no-break spaces keep each value with its unit when the header wraps
+        rx, tx = (rate(s[k]).replace(" ", "\u00a0") for k in ("rx_rate", "tx_rate"))
+        self.net_lbl.set_text(f"↓\u00a0{rx}   ↑\u00a0{tx}")
         return True
 
     def _health_scan(self):
