@@ -1,3 +1,18 @@
+mintcare (1.13.1) noble; urgency=medium
+
+  * Dashboard: network rates wrap instead of cutting off the upload value,
+    and chart axis labels are larger and no longer clipped.
+  * Dashboard: Health Score is centred in its card, and the "Recommended next
+    step" label above the heading is removed.
+  * Processes: the network use header wraps the same way.
+  * Optimise: "Kernel network and file hardening" also sets fs.suid_dumpable
+    (programs with extra privileges stop writing core dumps) and
+    kernel.kptr_restrict (kernel addresses are hidden from every user).
+  * Command line: "mintcare scan" leaves out warnings you dismissed in the app.
+  * README screenshots are refreshed for 1.13.
+
+ -- Matthew Allwood <matthewallwood@protonmail.com>  Thu, 10 Dec 2026 10:55:28 +0000
+
 mintcare (1.13.0) noble; urgency=medium
 
   * Dashboard: Health Score is the first card by default. Saved card orders
