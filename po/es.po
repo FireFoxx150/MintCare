@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:02+0000\n"
+"POT-Creation-Date: 2026-12-10 10:35+0000\n"
 "PO-Revision-Date: 2026-10-14 12:00+0000\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Spanish\n"
@@ -1157,7 +1157,7 @@ msgstr "Espacio en disco"
 #: mintcare/checks.py:702 mintcare/checks.py:703 mintcare/checks.py:704
 #: mintcare/checks.py:705 mintcare/checks.py:706 mintcare/checks.py:707
 #: mintcare/tweaks.py:391 mintcare/tweaks.py:398 mintcare/tweaks.py:413
-#: mintcare/tweaks.py:481
+#: mintcare/tweaks.py:484
 msgid "Storage"
 msgstr "Almacenamiento"
 
@@ -3275,8 +3275,8 @@ msgstr ""
 "y anota lo que cambió en <tt>/var/lib/mintcare</tt>, así que cada "
 "optimización se puede desactivar de nuevo desde la página Optimizar."
 
-#: mintcare/gui_dashboard.py:394 mintcare/report.py:55 mintcare/tweaks.py:646
-#: mintcare/tweaks.py:652
+#: mintcare/gui_dashboard.py:394 mintcare/report.py:55 mintcare/tweaks.py:649
+#: mintcare/tweaks.py:655
 msgid "Desktop"
 msgstr "Escritorio"
 
@@ -8732,7 +8732,7 @@ msgstr ""
 "Activa la automatización semanal de Mint Update que elimina kernels "
 "obsoletos y paquetes huérfanos."
 
-#: mintcare/tweaks.py:423 mintcare/tweaks.py:436 mintcare/tweaks.py:505
+#: mintcare/tweaks.py:423 mintcare/tweaks.py:436 mintcare/tweaks.py:508
 msgid "Boot & Services"
 msgstr "Arranque y servicios"
 
@@ -8795,20 +8795,23 @@ msgstr "Refuerzo del núcleo para red y archivos"
 msgid ""
 "Settings Lynis suggests that do not break VPNs, Docker or drivers: stop "
 "sending ICMP redirects, refuse source-routed packets, log impossible "
-"addresses, protect FIFOs in shared folders and add the process ID to core "
-"dump names."
+"addresses, protect FIFOs in shared folders, add the process ID to core dump "
+"names, stop programs with extra privileges from writing core dumps and hide "
+"kernel addresses from every user."
 msgstr ""
 "Ajustes que sugiere Lynis y que no afectan a las VPN, Docker ni los "
 "controladores: dejar de enviar redirecciones ICMP, rechazar paquetes con "
 "enrutamiento de origen, registrar direcciones imposibles, proteger las FIFO "
-"en carpetas compartidas y añadir el ID del proceso a los nombres de los "
-"volcados de memoria."
+"en carpetas compartidas, añadir el ID del proceso a los nombres de los "
+"volcados de memoria, impedir que los programas con privilegios extra "
+"escriban volcados de memoria y ocultar las direcciones del kernel a todos "
+"los usuarios."
 
-#: mintcare/tweaks.py:481
+#: mintcare/tweaks.py:484
 msgid "Best I/O scheduler per drive"
 msgstr "El mejor planificador de E/S para cada disco"
 
-#: mintcare/tweaks.py:482
+#: mintcare/tweaks.py:485
 msgid ""
 "NVMe: none · SATA SSD: mq-deadline · hard drives: BFQ. BFQ keeps the desktop "
 "responsive while a hard drive is busy copying or indexing."
@@ -8816,11 +8819,11 @@ msgstr ""
 "NVMe: none · SSD SATA: mq-deadline · discos duros: BFQ. BFQ mantiene el "
 "escritorio ágil mientras un disco duro está ocupado copiando o indexando."
 
-#: mintcare/tweaks.py:505
+#: mintcare/tweaks.py:508
 msgid "Faster boot menu (GRUB)"
 msgstr "Menú de arranque más rápido (GRUB)"
 
-#: mintcare/tweaks.py:506
+#: mintcare/tweaks.py:509
 msgid ""
 "After a crash or power cut Ubuntu-based systems show the GRUB menu for 30 s. "
 "This cuts that to 5 s and keeps the normal menu short (2 s, or 3 s when dual-"
@@ -8832,17 +8835,17 @@ msgstr ""
 "s, o 3 s con arranque dual). Usa un archivo aparte; /etc/default/grub no se "
 "edita y antes se guarda una copia de grub.cfg."
 
-#: mintcare/tweaks.py:517 mintcare/tweaks.py:522 mintcare/tweaks.py:532
-#: mintcare/tweaks.py:548 mintcare/tweaks.py:555 mintcare/tweaks.py:565
-#: mintcare/tweaks.py:679
+#: mintcare/tweaks.py:520 mintcare/tweaks.py:525 mintcare/tweaks.py:535
+#: mintcare/tweaks.py:551 mintcare/tweaks.py:558 mintcare/tweaks.py:568
+#: mintcare/tweaks.py:682
 msgid "Gaming"
 msgstr "Juegos"
 
-#: mintcare/tweaks.py:517
+#: mintcare/tweaks.py:520
 msgid "Raise vm.max_map_count"
 msgstr "Aumentar vm.max_map_count"
 
-#: mintcare/tweaks.py:518
+#: mintcare/tweaks.py:521
 msgid ""
 "Raise the memory-map limit to SteamOS's value. Prevents crashes in some "
 "Proton/Steam games (e.g. CS2, Hogwarts Legacy)."
@@ -8850,11 +8853,11 @@ msgstr ""
 "Sube el límite de mapas de memoria al valor de SteamOS. Evita cierres en "
 "algunos juegos de Proton/Steam (p. ej. CS2, Hogwarts Legacy)."
 
-#: mintcare/tweaks.py:522
+#: mintcare/tweaks.py:525
 msgid "Feral GameMode"
 msgstr "Feral GameMode"
 
-#: mintcare/tweaks.py:523
+#: mintcare/tweaks.py:526
 msgid ""
 "Temporarily boosts CPU/GPU performance while a game runs. Also adds you to "
 "the 'gamemode' group, which GameMode needs to switch CPU governors (log out "
@@ -8865,11 +8868,11 @@ msgstr ""
 "gobernador de la CPU (cierra la sesión y vuelve a entrar después). Lanza los "
 "juegos con: gamemoderun %command%"
 
-#: mintcare/tweaks.py:532
+#: mintcare/tweaks.py:535
 msgid "GameMode performance profile"
 msgstr "Perfil de rendimiento GameMode"
 
-#: mintcare/tweaks.py:533
+#: mintcare/tweaks.py:536
 msgid ""
 "While gaming: performance CPU governor, higher process and I/O priority, "
 "screensaver blocked"
@@ -8877,15 +8880,15 @@ msgstr ""
 "Al jugar: gobernador de CPU de rendimiento, más prioridad de procesos y E/S, "
 "salvapantallas bloqueado"
 
-#: mintcare/tweaks.py:534
+#: mintcare/tweaks.py:537
 msgid ", NVIDIA 'prefer maximum performance'"
 msgstr ", NVIDIA 'máximo rendimiento preferido'"
 
-#: mintcare/tweaks.py:548
+#: mintcare/tweaks.py:551
 msgid "MangoHud + GOverlay"
 msgstr "MangoHud + GOverlay"
 
-#: mintcare/tweaks.py:549
+#: mintcare/tweaks.py:552
 msgid ""
 "In-game overlay for FPS, frame times, temperatures and load, plus GOverlay "
 "to configure it. Launch games with: mangohud %command%"
@@ -8894,11 +8897,11 @@ msgstr ""
 "carga, más GOverlay para configurarla. Lanza los juegos con: mangohud "
 "%command%"
 
-#: mintcare/tweaks.py:555
+#: mintcare/tweaks.py:558
 msgid "Steam (with Proton)"
 msgstr "Steam (con Proton)"
 
-#: mintcare/tweaks.py:556
+#: mintcare/tweaks.py:559
 msgid ""
 "Installs Steam from Flathub plus controller udev rules (steam-devices). "
 "Proton lets Steam run most Windows games; Steam asks you to accept its "
@@ -8908,11 +8911,11 @@ msgstr ""
 "devices). Proton permite a Steam ejecutar la mayoría de juegos de Windows; "
 "Steam te pide aceptar su licencia la primera vez."
 
-#: mintcare/tweaks.py:565
+#: mintcare/tweaks.py:568
 msgid "ProtonUp-Qt (Proton-GE manager)"
 msgstr "ProtonUp-Qt (gestor de Proton-GE)"
 
-#: mintcare/tweaks.py:566
+#: mintcare/tweaks.py:569
 msgid ""
 "Installs and updates community Proton builds such as Proton-GE, which fix "
 "videos and compatibility in many games."
@@ -8920,16 +8923,16 @@ msgstr ""
 "Instala y actualiza versiones comunitarias de Proton como Proton-GE, que "
 "arreglan vídeos y compatibilidad en muchos juegos."
 
-#: mintcare/tweaks.py:575 mintcare/tweaks.py:580 mintcare/tweaks.py:587
-#: mintcare/tweaks.py:686
+#: mintcare/tweaks.py:578 mintcare/tweaks.py:583 mintcare/tweaks.py:590
+#: mintcare/tweaks.py:689
 msgid "Developer"
 msgstr "Desarrollo"
 
-#: mintcare/tweaks.py:575
+#: mintcare/tweaks.py:578
 msgid "More file watchers"
 msgstr "Más vigilancia de archivos"
 
-#: mintcare/tweaks.py:576
+#: mintcare/tweaks.py:579
 msgid ""
 "Raise inotify limits so VS Code, IDEs and dev servers can watch large "
 "projects."
@@ -8937,11 +8940,11 @@ msgstr ""
 "Aumenta los límites de inotify para que VS Code, los IDE y los servidores de "
 "desarrollo puedan vigilar proyectos grandes."
 
-#: mintcare/tweaks.py:580
+#: mintcare/tweaks.py:583
 msgid "Install Nala (faster apt front-end)"
 msgstr "Instalar Nala (interfaz de apt más rápida)"
 
-#: mintcare/tweaks.py:581
+#: mintcare/tweaks.py:584
 msgid ""
 "Nala downloads packages in parallel and shows clearer output. Use 'nala' "
 "anywhere you would type 'apt'."
@@ -8949,11 +8952,11 @@ msgstr ""
 "Nala descarga los paquetes en paralelo y muestra una salida más clara. Usa "
 "'nala' donde escribirías 'apt'."
 
-#: mintcare/tweaks.py:587
+#: mintcare/tweaks.py:590
 msgid "Install essential tools"
 msgstr "Instalar herramientas esenciales"
 
-#: mintcare/tweaks.py:588
+#: mintcare/tweaks.py:591
 msgid ""
 "build-essential, curl, git, htop, btop, unzip and fastfetch (where "
 "available)."
@@ -8961,16 +8964,16 @@ msgstr ""
 "build-essential, curl, git, htop, btop, unzip y fastfetch (si está "
 "disponible)."
 
-#: mintcare/tweaks.py:596 mintcare/tweaks.py:604 mintcare/tweaks.py:621
-#: mintcare/tweaks.py:634
+#: mintcare/tweaks.py:599 mintcare/tweaks.py:607 mintcare/tweaks.py:624
+#: mintcare/tweaks.py:637
 msgid "Laptop"
 msgstr "Portátil"
 
-#: mintcare/tweaks.py:596
+#: mintcare/tweaks.py:599
 msgid "Remove TLP / power-profiles conflict"
 msgstr "Quitar el conflicto TLP / power-profiles"
 
-#: mintcare/tweaks.py:597
+#: mintcare/tweaks.py:600
 msgid ""
 "Having both TLP and power-profiles-daemon running causes erratic power "
 "management. This removes TLP and keeps Mint's power-profiles-daemon."
@@ -8978,11 +8981,11 @@ msgstr ""
 "Tener a la vez TLP y power-profiles-daemon provoca una gestión de energía "
 "errática. Esto elimina TLP y conserva power-profiles-daemon de Mint."
 
-#: mintcare/tweaks.py:604
+#: mintcare/tweaks.py:607
 msgid "Battery charge limit"
 msgstr "Límite de carga de la batería"
 
-#: mintcare/tweaks.py:605
+#: mintcare/tweaks.py:608
 msgid ""
 "Stop charging at the level in the box to help the battery last longer when "
 "the laptop lives on the charger. Switch the tweak off and on again after "
@@ -8992,11 +8995,11 @@ msgstr ""
 "cuando el portátil está enchufado. Desactiva el ajuste y vuelve a activarlo "
 "tras cambiar el nivel. Solo aparece si el firmware de la batería lo admite."
 
-#: mintcare/tweaks.py:621
+#: mintcare/tweaks.py:624
 msgid "Power saver on battery"
 msgstr "Ahorro de energía con batería"
 
-#: mintcare/tweaks.py:622
+#: mintcare/tweaks.py:625
 msgid ""
 "Switch to the power-saver profile when you unplug and back to balanced when "
 "you plug in (power-profiles-daemon)."
@@ -9004,11 +9007,11 @@ msgstr ""
 "Cambia al perfil de ahorro de energía al desenchufar y vuelve al equilibrado "
 "al enchufar (power-profiles-daemon)."
 
-#: mintcare/tweaks.py:634
+#: mintcare/tweaks.py:637
 msgid "PCIe power saving (ASPM)"
 msgstr "Ahorro de energía PCIe (ASPM)"
 
-#: mintcare/tweaks.py:635
+#: mintcare/tweaks.py:638
 msgid ""
 "Let PCIe devices (Wi-Fi, NVMe, GPU links) drop into low-power states when "
 "idle. Typically saves 0.5–2 W. If a device misbehaves, switch this off."
@@ -9017,11 +9020,11 @@ msgstr ""
 "estados de bajo consumo en reposo. Suele ahorrar 0,5–2 W. Si un dispositivo "
 "da problemas, desactívalo."
 
-#: mintcare/tweaks.py:646
+#: mintcare/tweaks.py:649
 msgid "Turn off desktop effects"
 msgstr "Desactivar los efectos del escritorio"
 
-#: mintcare/tweaks.py:647
+#: mintcare/tweaks.py:650
 msgid ""
 "Windows open, close, minimise and switch workspaces instantly instead of "
 "animating. Snappier on older or busy PCs. Applies to your account straight "
@@ -9031,11 +9034,11 @@ msgstr ""
 "instante en lugar de animarse. Más ágil en PC antiguos o cargados. Se aplica "
 "a tu cuenta enseguida; no pide contraseña."
 
-#: mintcare/tweaks.py:652
+#: mintcare/tweaks.py:655
 msgid "Full-screen games skip the compositor"
 msgstr "Los juegos a pantalla completa evitan el compositor"
 
-#: mintcare/tweaks.py:653
+#: mintcare/tweaks.py:656
 msgid ""
 "Lets full-screen games and videos draw straight to the screen, which raises "
 "frame rates and cuts input lag. Some videos may tear slightly."
@@ -9044,18 +9047,18 @@ msgstr ""
 "pantalla, lo que sube los FPS y reduce el retraso de entrada. Algunos vídeos "
 "pueden mostrar algo de tearing."
 
-#: mintcare/tweaks.py:677
+#: mintcare/tweaks.py:680
 msgid "Everyday desktop"
 msgstr "Escritorio diario"
 
-#: mintcare/tweaks.py:678
+#: mintcare/tweaks.py:681
 msgid ""
 "Faster networking, zram, SSD care, firewall, tidy logs and a quick boot menu."
 msgstr ""
 "Red más rápida, zram, cuidado del SSD, cortafuegos, registros ordenados y "
 "menú de arranque rápido."
 
-#: mintcare/tweaks.py:680
+#: mintcare/tweaks.py:683
 msgid ""
 "Everyday tweaks plus GameMode, MangoHud, Steam with Proton and the SteamOS "
 "memory-map limit."
@@ -9063,11 +9066,11 @@ msgstr ""
 "Ajustes diarios más GameMode, MangoHud, Steam con Proton y el límite de "
 "mapas de memoria de SteamOS."
 
-#: mintcare/tweaks.py:683
+#: mintcare/tweaks.py:686
 msgid "Laptop battery"
 msgstr "Batería del portátil"
 
-#: mintcare/tweaks.py:684
+#: mintcare/tweaks.py:687
 msgid ""
 "Everyday tweaks plus charge limiting, power saver on battery and PCIe power "
 "saving."
@@ -9075,7 +9078,7 @@ msgstr ""
 "Ajustes diarios más límite de carga, ahorro de energía con batería y ahorro "
 "de energía PCIe."
 
-#: mintcare/tweaks.py:687
+#: mintcare/tweaks.py:690
 msgid "Everyday tweaks plus large file-watcher limits, Nala and build tools."
 msgstr ""
 "Ajustes diarios más límites altos de vigilancia de archivos, Nala y "
