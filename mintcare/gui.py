@@ -612,9 +612,11 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             box.pack_start(sw, False, False, 0)
             for step, icon_name, word in ((-1, "go-up-symbolic", _("Move {0} earlier")),
                                           (1, "go-down-symbolic", _("Move {0} later"))):
-                if (step < 0 and i == 0) or (step > 0 and i == len(order) - 1):
-                    continue
+                # both arrows stay in every row so the columns line up; the one that can't move is greyed out.
+                # set_busy must not re-enable them, or the first card's up arrow would swap it with the last.
                 b = self.action_button("", lambda k=key, st=step: self._move_dash_card(k, st), icon_name=icon_name)
+                self._action_buttons.remove(b)
+                b.set_sensitive(not ((step < 0 and i == 0) or (step > 0 and i == len(order) - 1)))
                 b.set_tooltip_text(word.format(names[key]))
                 describe(b, word.format(names[key]))
                 box.pack_start(b, False, False, 0)
