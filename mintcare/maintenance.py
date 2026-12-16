@@ -265,6 +265,9 @@ def undo_user_item(kind, key):
 BY_UUID = Path("/dev/disk/by-uuid")      # a drive that is plugged in has its UUID link here
 
 
+MIN_FREE_SNAPSHOT = 5 << 30     # shortcut: fixed 5 GB floor, upgrade to size from the last snapshot's change
+
+
 def timeshift_ready():
     from . import space
     if not shutil.which("timeshift"):
@@ -275,6 +278,9 @@ def timeshift_ready():
         return False, _("Timeshift has no backup drive set up yet.")
     if not (BY_UUID / uuid).exists():
         return False, _("The Timeshift backup drive isn't connected.")
+    free = space.timeshift_free()
+    if free is not None and free < MIN_FREE_SNAPSHOT:
+        return False, _("Only {0} free on the Timeshift backup drive. A snapshot needs at least {1}. Free up space first.").format(human(free), human(MIN_FREE_SNAPSHOT))
     return True, ""
 
 

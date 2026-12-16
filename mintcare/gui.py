@@ -1036,8 +1036,9 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         pref = maintenance.load_settings().get("snapshot_before", "ask")
         if pref == "never":
             return []
-        ready, _why = maintenance.timeshift_ready()
+        ready, why = maintenance.timeshift_ready()
         if not ready:
+            self.log(why)
             return []
         if maintenance.recent_snapshot(30):
             self.log(_("A Timeshift snapshot was taken in the last 30 minutes; not taking another."))
