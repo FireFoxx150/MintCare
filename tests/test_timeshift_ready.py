@@ -19,6 +19,7 @@ class TimeshiftReady(unittest.TestCase):
             mock.patch.object(maintenance, "BY_UUID", self.by_uuid),
             mock.patch.object(maintenance.shutil, "which", return_value="/usr/bin/timeshift"),
             mock.patch.object(space, "_ts_config", return_value={"backup_device_uuid": UUID}),
+            mock.patch.object(space, "timeshift_free", return_value=None),
         ]
         for p in patches:
             p.start()
@@ -38,6 +39,18 @@ class TimeshiftReady(unittest.TestCase):
             ready, why = maintenance.timeshift_ready()
         self.assertFalse(ready)
         self.assertIn("no backup drive", why)
+
+    def test_not_ready_when_the_backup_drive_is_nearly_full(self):
+        (self.by_uuid / UUID).touch()
+        with mock.patch.object(space, "timeshift_free", return_value=1 << 30):
+            ready, why = maintenance.timeshift_ready()
+        self.assertFalse(ready)
+        self.assertIn("1.0 GB free", why)
+
+    def test_ready_when_free_space_is_exactly_the_minimum(self):
+        (self.by_uuid / UUID).touch()
+        with mock.patch.object(space, "timeshift_free", return_value=maintenance.MIN_FREE_SNAPSHOT):
+            self.assertEqual(maintenance.timeshift_ready(), (True, ""))
 
 
 if __name__ == "__main__":

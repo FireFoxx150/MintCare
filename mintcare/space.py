@@ -7,6 +7,7 @@ import errno
 import hashlib
 import json
 import os
+import shutil
 import stat
 import time
 from dataclasses import dataclass, field
@@ -318,6 +319,12 @@ def snapshot_dir():
         base = os.path.join(mnt[0], "timeshift") if mnt else None
     d = os.path.join(base, "snapshots") if base else None
     return d if d and os.path.isdir(d) else None
+
+
+def timeshift_free():
+    """Free bytes on the drive that holds Timeshift's snapshots, or None if that drive isn't mounted."""
+    d = snapshot_dir()
+    return shutil.disk_usage(d).free if d else None
 
 
 def snapshots():
