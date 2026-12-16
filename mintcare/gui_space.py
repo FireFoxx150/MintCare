@@ -696,6 +696,8 @@ class SpacePage:
         row.pack_start(self.snap_info, True, True, 0)
         row.pack_end(self.action_button(_("Delete selected"), self.delete_snapshots, primary=True,
                                         icon_name="user-trash-symbolic"), False, False, 0)
+        row.pack_end(self.action_button(_("Select older MintCare snapshots"), self.select_old_snapshots),
+                     False, False, 0)
         row.pack_end(self.action_button(_("Open Timeshift"), lambda: subprocess.Popen(
             ["timeshift-launcher"], start_new_session=True), icon_name="document-open-recent-symbolic"),
             False, False, 0)
@@ -703,11 +705,13 @@ class SpacePage:
         c.pack_start(row, False, False, 0)
         box.pack_start(c, False, False, 0)
         box.pack_start(label(_("Snapshots share unchanged files, so deleting one frees only what changed "
-                             "around it. The newest snapshot is always kept, and snapshots you gave a "
-                             "comment are never pre-selected."), ("faint",), wrap=True), False, False, 0)
+                             "around it. The newest snapshot is always kept. The select button only ticks "
+                             "MintCare's own snapshots, never ones you commented yourself. Nothing is "
+                             "deleted until you press Delete selected."), ("faint",), wrap=True), False, False, 0)
         self.snap_card, self.snap_list = list_card()
         box.pack_start(self.snap_card, False, False, 0)
         self.snap_sel = {}
+        self.snap_checks = {}
         return box
 
     def load_snapshots(self):
@@ -733,6 +737,7 @@ class SpacePage:
         self.snap_info.set_text(" ".join(parts))
         self._clear(self.snap_list, "snap_row")
         self.snap_sel = {}
+        self.snap_checks = {}
         if not snaps:
             r = Gtk.ListBoxRow(activatable=False)
             r.add(label(note or _("No snapshots."), ("muted",)))
@@ -742,6 +747,7 @@ class SpacePage:
             b = hbox(12)
             cb = Gtk.CheckButton(valign=Gtk.Align.CENTER, sensitive=not sn.get("latest"))
             cb.connect("toggled", lambda w, n=sn["name"]: self.snap_sel.__setitem__(n, w.get_active()))
+            self.snap_checks[sn["name"]] = cb
             b.pack_start(cb, False, False, 0)
             t = vbox(2)
             th = hbox(8)
@@ -754,13 +760,25 @@ class SpacePage:
             t.pack_start(th, False, False, 0)
             if sn["comment"]:
                 t.pack_start(label(f"“{sn['comment']}”", ("muted",)), False, False, 0)
-            t.pack_start(label(_('{0} · {1:,} files').format(sn['name'], sn['files']), ("faint", "mono")), False, False, 0)
+            details = _('{0} · {1:,} files').format(sn['name'], sn['files'])
+            if sn["size"]:
+                details += " · " + _('about {0}').format(human(sn["size"]))
+            t.pack_start(label(details, ("faint", "mono")), False, False, 0)
             b.pack_start(t, True, True, 0)
             b.pack_end(self._btn(_("Restore a file…"), lambda n=sn["name"]: self.restore_timeshift_file(n),
                                  tag="snap_row"), False, False, 0)
             row.add(b)
             self.snap_list.add(row)
         self.snap_list.show_all()
+
+    def select_old_snapshots(self):
+        old = space.older_mintcare_snapshots(getattr(self, "snaps", []))
+        if not old:
+            self.set_status(_("No older MintCare snapshots to select."))
+            return
+        for n, cb in self.snap_checks.items():
+            cb.set_active(n in old)
+        self.set_status(_("Selected {0} older MintCare snapshot(s). Review them, then press Delete selected.").format(len(old)))
 
     def restore_timeshift_file(self, name):
         root = space.snapshot_root(name)

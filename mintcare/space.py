@@ -350,10 +350,21 @@ def snapshots():
             "tags": info.get("tags", "").split(),
             "comment": info.get("comments", ""),
             "files": int(info.get("file_count", 0) or 0),
+            "size": int(info.get("snapshot_size", 0) or 0),
         })
     if res:
         res[0]["latest"] = True
     return res, ""
+
+
+SNAPSHOT_KEEP = 5                   # shortcut: a fixed count of MintCare snapshots, upgrade to a size budget if needed
+MINTCARE_NOTE = "MintCare:"         # the comment MintCare gives every snapshot it takes
+
+
+def older_mintcare_snapshots(snaps, keep=SNAPSHOT_KEEP):
+    """Names of MintCare's own snapshots beyond the newest `keep`. Snapshots you commented yourself are left out."""
+    mine = [s["name"] for s in snaps if s["comment"].startswith(MINTCARE_NOTE)]
+    return mine[keep:]
 
 
 def timeshift_summary():

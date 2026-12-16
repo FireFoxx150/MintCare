@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:08+0000\n"
+"POT-Creation-Date: 2026-12-16 09:16+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Portuguese\n"
@@ -534,7 +534,7 @@ msgstr "O Timeshift não tem dispositivo de backup selecionado"
 msgid "Timeshift is configured but no automatic schedule is set"
 msgstr "O Timeshift está configurado, mas sem agendamento automático"
 
-#: mintcare/checks.py:302 mintcare/gui_space.py:699
+#: mintcare/checks.py:302 mintcare/gui_space.py:701
 msgid "Open Timeshift"
 msgstr "Abrir o Timeshift"
 
@@ -2865,7 +2865,7 @@ msgstr ""
 msgid "Restore finished"
 msgstr "Restauração concluída"
 
-#: mintcare/gui_backup.py:318 mintcare/gui_space.py:782
+#: mintcare/gui_backup.py:318 mintcare/gui_space.py:800
 msgid "Restoring…"
 msgstr "Restaurando…"
 
@@ -3029,7 +3029,7 @@ msgstr "Limpeza"
 msgid "Freed {0}"
 msgstr "{0} liberados"
 
-#: mintcare/gui_clean.py:161 mintcare/gui_space.py:828
+#: mintcare/gui_clean.py:161 mintcare/gui_space.py:846
 #, python-brace-format
 msgid "Freed {0} on /"
 msgstr "{0} liberados em /"
@@ -6120,70 +6120,88 @@ msgstr "Último uso {0}"
 msgid "Delete selected"
 msgstr "Apagar selecionados"
 
-#: mintcare/gui_space.py:702 mintcare/gui_space.py:797
-#: mintcare/gui_space.py:805
+#: mintcare/gui_space.py:699
+msgid "Select older MintCare snapshots"
+msgstr "Selecionar os snapshots antigos do MintCare"
+
+#: mintcare/gui_space.py:704 mintcare/gui_space.py:815
+#: mintcare/gui_space.py:823
 msgid "Trust this drive"
 msgstr "Confiar neste disco"
 
-#: mintcare/gui_space.py:705
+#: mintcare/gui_space.py:707
 msgid ""
 "Snapshots share unchanged files, so deleting one frees only what changed "
-"around it. The newest snapshot is always kept, and snapshots you gave a "
-"comment are never pre-selected."
-msgstr ""
-"Os snapshots compartilham os arquivos sem mudanças, então apagar um só "
-"libera o que mudou ao redor dele. O mais novo é sempre mantido, e os que "
-"você comentou nunca vêm pré-selecionados."
+"around it. The newest snapshot is always kept. The select button only ticks "
+"MintCare's own snapshots, never ones you commented yourself. Nothing is "
+"deleted until you press Delete selected."
+msgstr "Os snapshots compartilham os arquivos sem mudanças, então apagar um só libera o que mudou ao redor dele. O mais novo é sempre mantido. O botão de seleção marca só os snapshots do MintCare, nunca os que você comentou. Nada é apagado até você clicar em “Apagar selecionados”."
 
-#: mintcare/gui_space.py:724
+#: mintcare/gui_space.py:728
 msgid "Schedule: "
 msgstr "Agendamento: "
 
-#: mintcare/gui_space.py:724
+#: mintcare/gui_space.py:728
 #, python-brace-format
 msgid "{0} (keeps {1})"
 msgstr "{0} (mantém {1})"
 
-#: mintcare/gui_space.py:727
+#: mintcare/gui_space.py:731
 msgid "No automatic schedule."
 msgstr "Sem agendamento automático."
 
-#: mintcare/gui_space.py:729
+#: mintcare/gui_space.py:733
 #, python-brace-format
 msgid "A full system copy is about {0}; later snapshots store only changes."
 msgstr ""
 "Uma cópia completa do sistema tem cerca de {0}; os snapshots seguintes "
 "guardam só as mudanças."
 
-#: mintcare/gui_space.py:738
+#: mintcare/gui_space.py:743
 msgid "No snapshots."
 msgstr "Nenhum snapshot."
 
-#: mintcare/gui_space.py:753
+#: mintcare/gui_space.py:759
 msgid "newest · kept"
 msgstr "mais novo · mantido"
 
-#: mintcare/gui_space.py:757
+#: mintcare/gui_space.py:763
 msgid "{0} · {1:,} files"
 msgstr "{0} · {1:,} arquivos"
 
-#: mintcare/gui_space.py:759
+#: mintcare/gui_space.py:765
+#, python-brace-format
+msgid "about {0}"
+msgstr "cerca de {0}"
+
+#: mintcare/gui_space.py:768
 msgid "Restore a file…"
 msgstr "Restaurar um arquivo…"
 
-#: mintcare/gui_space.py:767
+#: mintcare/gui_space.py:777
+msgid "No older MintCare snapshots to select."
+msgstr "Não há snapshots antigos do MintCare para selecionar."
+
+#: mintcare/gui_space.py:781
+#, python-brace-format
+msgid ""
+"Selected {0} older MintCare snapshot(s). Review them, then press Delete "
+"selected."
+msgstr "{0} snapshot(s) antigo(s) do MintCare selecionado(s). Revise e depois clique em “Apagar selecionados”."
+
+#: mintcare/gui_space.py:785
 #, python-brace-format
 msgid "Restore from the {0} snapshot"
 msgstr "Restaurar do snapshot {0}"
 
-#: mintcare/gui_space.py:776
+#: mintcare/gui_space.py:794
 #, python-brace-format
 msgid "Restore {0} file?"
 msgid_plural "Restore {0} files?"
 msgstr[0] "Restaurar {0} arquivo?"
 msgstr[1] "Restaurar {0} arquivos?"
 
-#: mintcare/gui_space.py:778
+#: mintcare/gui_space.py:796
 msgid ""
 "Each file goes back to where it was. The current version is kept beside it "
 "as NAME.~1~, so you can switch back."
@@ -6191,26 +6209,26 @@ msgstr ""
 "Cada arquivo volta para onde estava. A versão atual fica ao lado como NOME."
 "~1~, para você poder voltar."
 
-#: mintcare/gui_space.py:780
+#: mintcare/gui_space.py:798
 msgid "Restored files are owned by root and have no setuid or setgid bit."
 msgstr ""
 "Os arquivos restaurados pertencem ao root e não têm o bit setuid nem o "
 "setgid."
 
-#: mintcare/gui_space.py:782
+#: mintcare/gui_space.py:800
 msgid "Restore files from Timeshift"
 msgstr "Restaurar arquivos do Timeshift"
 
-#: mintcare/gui_space.py:783
+#: mintcare/gui_space.py:801
 #, python-brace-format
 msgid "Restored {0} from snapshot {1}"
 msgstr "{0} restaurado do snapshot {1}"
 
-#: mintcare/gui_space.py:789
+#: mintcare/gui_space.py:807
 msgid "Mount the Timeshift backup drive first, then trust it."
 msgstr "Primeiro monte o disco de backup do Timeshift e depois confie nele."
 
-#: mintcare/gui_space.py:798
+#: mintcare/gui_space.py:816
 #, python-brace-format
 msgid ""
 "Only the drive with serial {0} will be used for Timeshift file restores. "
@@ -6219,20 +6237,20 @@ msgstr ""
 "Só o disco com o número de série {0} será usado para restaurar arquivos do "
 "Timeshift. Confiar nele?"
 
-#: mintcare/gui_space.py:804
+#: mintcare/gui_space.py:822
 msgid "This drive is now trusted for Timeshift file restores."
 msgstr "Este disco agora é confiável para restaurar arquivos do Timeshift."
 
-#: mintcare/gui_space.py:810
+#: mintcare/gui_space.py:828
 msgid "Tick the snapshots you want to delete first"
 msgstr "Marque primeiro os snapshots que quer apagar"
 
-#: mintcare/gui_space.py:817
+#: mintcare/gui_space.py:835
 #, python-brace-format
 msgid "Delete {0} Timeshift snapshot(s)?"
 msgstr "Apagar {0} snapshot(s) do Timeshift?"
 
-#: mintcare/gui_space.py:818
+#: mintcare/gui_space.py:836
 msgid ""
 "\n"
 "\n"
@@ -6242,21 +6260,21 @@ msgstr ""
 "\n"
 "Isso não pode ser desfeito; você não poderá voltar a esses pontos."
 
-#: mintcare/gui_space.py:821
+#: mintcare/gui_space.py:839
 #, python-brace-format
 msgid "Delete snapshot {0}"
 msgstr "Apagar o snapshot {0}"
 
-#: mintcare/gui_space.py:826
+#: mintcare/gui_space.py:844
 msgid "Snapshot clean-up"
 msgstr "Limpeza de snapshots"
 
-#: mintcare/gui_space.py:829
+#: mintcare/gui_space.py:847
 #, python-brace-format
 msgid "Deleted {0} snapshot(s), freed {1}"
 msgstr "{0} snapshot(s) apagado(s), {1} liberados"
 
-#: mintcare/gui_space.py:831
+#: mintcare/gui_space.py:849
 msgid "Deleting snapshots…"
 msgstr "Apagando snapshots…"
 
@@ -7505,7 +7523,9 @@ msgstr "O disco de backup do Timeshift não está conectado."
 msgid ""
 "Only {0} free on the Timeshift backup drive. A snapshot needs at least {1}. "
 "Free up space first."
-msgstr "Apenas {0} livres no disco de backup do Timeshift. Um snapshot precisa de pelo menos {1}. Libere espaço primeiro."
+msgstr ""
+"Apenas {0} livres no disco de backup do Timeshift. Um snapshot precisa de "
+"pelo menos {1}. Libere espaço primeiro."
 
 #: mintcare/maintenance.py:296
 #, python-brace-format
@@ -8363,14 +8383,14 @@ msgstr ""
 "O disco de backup do Timeshift não está montado, então os snapshots não "
 "podem ser listados aqui."
 
-#: mintcare/space.py:390
+#: mintcare/space.py:401
 msgid "The backup drive isn't the one you trusted, so nothing was restored."
 msgstr ""
 "O disco de backup não é o confiável, por isso nada foi restaurado.O disco de "
 "backup do Timeshift não está montado, então os snapshots não podem ser "
 "listados aqui."
 
-#: mintcare/space.py:396
+#: mintcare/space.py:407
 msgid ""
 "No backup drive is trusted yet. Use Trust this drive first, then restore "
 "again."
@@ -8378,23 +8398,23 @@ msgstr ""
 "Ainda não há nenhum disco de backup confiável. Use primeiro “Confiar neste "
 "disco” e depois restaure de novo."
 
-#: mintcare/space.py:413
+#: mintcare/space.py:424
 msgid "Couldn't read this drive's serial number, so it can't be trusted."
 msgstr ""
 "Não foi possível ler o número de série deste disco, por isso ele não pode "
 "ser confiável."
 
-#: mintcare/space.py:458
+#: mintcare/space.py:469
 #, python-brace-format
 msgid "{0} has the setuid or setgid bit set, so it is not restored."
 msgstr "{0} tem o bit setuid ou setgid ativado, por isso não é restaurado."
 
-#: mintcare/space.py:460
+#: mintcare/space.py:471
 #, python-brace-format
 msgid "{0} has file capabilities set, so it is not restored."
 msgstr "{0} tem capacidades de arquivo ativadas, por isso não é restaurado."
 
-#: mintcare/space.py:463
+#: mintcare/space.py:474
 #, python-brace-format
 msgid "{0} is reached through a symbolic link, so it is not restored."
 msgstr "{0} é acedido através de um link simbólico, por isso não é restaurado."
@@ -9281,10 +9301,6 @@ msgstr ""
 #, python-brace-format
 #~ msgid "${0:.4f}"
 #~ msgstr "US$ {0:.4f}"
-
-#, python-brace-format
-#~ msgid "about ${0:.4f}"
-#~ msgstr "cerca de US$ {0:.4f}"
 
 #~ msgid "Answered"
 #~ msgstr "Respondido"
