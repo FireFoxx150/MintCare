@@ -251,6 +251,16 @@ def running(procs):
     return any(p in names or any(n.startswith(p) for n in names) for p in procs)
 
 
+def browser_of(item_id):
+    """The BROWSERS entry (id, name, dirs, procs) behind a browser-<id> clean item, or None."""
+    return next((b for b in BROWSERS if item_id == f"browser-{b[0]}"), None)
+
+
+def close_browser_script(procs):
+    """Ask the browser to quit as the user, then give it time to finish. Only run after the user agrees."""
+    return "; ".join(f"pkill -TERM -x -u \"$(id -u)\" {q(p)}" for p in procs) + "; sleep 3"
+
+
 def _browser_scan(dirs, procs, name):
     def scan():
         present = [HOME / d for d in dirs if (HOME / d).exists()]

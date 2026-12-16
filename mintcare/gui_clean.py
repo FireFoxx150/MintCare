@@ -151,6 +151,14 @@ class CleanPage:
         root = [(i.id, i.title, i.root_script) for i in sel if i.root_script]
         scripts = {i.id: self.clean_scripts.get(i.id, i.user_script) for i in sel}
         user = [(i.id + "-user", i.title, scripts[i.id]) for i in sel if scripts[i.id]]
+        # an open browser's cache is skipped; offer to close it first, and do nothing if the user says no
+        open_browsers = [b for b in map(cleaner.browser_of, [i.id for i in sel]) if b and cleaner.running(b[3])]
+        if open_browsers and self.confirm(
+                _("Close the open browser?"),
+                _("{0} is open. Close it so its cache can be cleared? Unsaved work in it is lost.").format(
+                    ", ".join(b[1] for b in open_browsers))):
+            user = [(f"close-{b[0]}", _("Close {0}").format(b[1]), cleaner.close_browser_script(b[3]))
+                    for b in open_browsers] + user
         before = shutil.disk_usage("/").free
 
         def done(results):

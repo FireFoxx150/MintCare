@@ -300,6 +300,10 @@ class DiagnosePage:
                     self.log(_('Could not start {0}: {1}').format(r.fix.payload, e))
             elif r.fix.kind == "page" and len(items) == 1:
                 self.goto(r.fix.payload)
+            elif r.fix.kind == "restart" and self.confirm(_("Restart now?"), _("Save your work in open apps first.")):
+                # the desktop's own quit asks open apps to save; plain systemctl is the fallback
+                argv = ["cinnamon-session-quit", "--reboot"] if shutil.which("cinnamon-session-quit") else ["systemctl", "reboot"]
+                subprocess.Popen(argv, start_new_session=True)
         if not direct:
             return
         root, user = self._fix_steps(direct)

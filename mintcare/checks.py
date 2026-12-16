@@ -204,12 +204,13 @@ def c_reboot():
     if Path("/run/reboot-required").exists():
         pkgs = read("/run/reboot-required.pkgs").split()
         extra = f" ({', '.join(sorted(set(pkgs))[:4])})" if pkgs else ""
-        return Result(WARN, _("A restart is required to finish updates") + extra)
+        return Result(WARN, _("A restart is required to finish updates") + extra, Fix("restart", "", _("Restart now")))
     running = out(["uname", "-r"])
     newest = sorted((p.name[len("vmlinuz-"):] for p in Path("/boot").glob("vmlinuz-*")),
                     key=lambda v: [int(x) if x.isdigit() else x for x in v.replace("-", ".").split(".")])
     if newest and newest[-1] != running:
-        return Result(WARN, _('Newer kernel {0} installed; running {1}. Restart to use it').format(newest[-1], running))
+        return Result(WARN, _('Newer kernel {0} installed; running {1}. Restart to use it').format(newest[-1], running),
+                      Fix("restart", "", _("Restart now")))
     return Result(OK, _('Running the newest installed kernel ({0})').format(running))
 
 
