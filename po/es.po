@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:08+0000\n"
+"POT-Creation-Date: 2026-12-16 09:16+0000\n"
 "PO-Revision-Date: 2026-10-14 12:00+0000\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Spanish\n"
@@ -539,7 +539,7 @@ msgstr "Timeshift no tiene un dispositivo de copia seleccionado"
 msgid "Timeshift is configured but no automatic schedule is set"
 msgstr "Timeshift está configurado pero sin programación automática"
 
-#: mintcare/checks.py:302 mintcare/gui_space.py:699
+#: mintcare/checks.py:302 mintcare/gui_space.py:701
 msgid "Open Timeshift"
 msgstr "Abrir Timeshift"
 
@@ -2877,7 +2877,7 @@ msgstr ""
 msgid "Restore finished"
 msgstr "Restauración terminada"
 
-#: mintcare/gui_backup.py:318 mintcare/gui_space.py:782
+#: mintcare/gui_backup.py:318 mintcare/gui_space.py:800
 msgid "Restoring…"
 msgstr "Restaurando…"
 
@@ -3041,7 +3041,7 @@ msgstr "Limpieza"
 msgid "Freed {0}"
 msgstr "Liberado: {0}"
 
-#: mintcare/gui_clean.py:161 mintcare/gui_space.py:828
+#: mintcare/gui_clean.py:161 mintcare/gui_space.py:846
 #, python-brace-format
 msgid "Freed {0} on /"
 msgstr "Liberado {0} en /"
@@ -6133,70 +6133,88 @@ msgstr "Último uso {0}"
 msgid "Delete selected"
 msgstr "Eliminar lo seleccionado"
 
-#: mintcare/gui_space.py:702 mintcare/gui_space.py:797
-#: mintcare/gui_space.py:805
+#: mintcare/gui_space.py:699
+msgid "Select older MintCare snapshots"
+msgstr "Seleccionar las instantáneas antiguas de MintCare"
+
+#: mintcare/gui_space.py:704 mintcare/gui_space.py:815
+#: mintcare/gui_space.py:823
 msgid "Trust this drive"
 msgstr "Confiar en este disco"
 
-#: mintcare/gui_space.py:705
+#: mintcare/gui_space.py:707
 msgid ""
 "Snapshots share unchanged files, so deleting one frees only what changed "
-"around it. The newest snapshot is always kept, and snapshots you gave a "
-"comment are never pre-selected."
-msgstr ""
-"Las instantáneas comparten los archivos sin cambios, así que borrar una solo "
-"libera lo que cambió a su alrededor. La más reciente se conserva siempre, y "
-"las que tienen un comentario nunca se preseleccionan."
+"around it. The newest snapshot is always kept. The select button only ticks "
+"MintCare's own snapshots, never ones you commented yourself. Nothing is "
+"deleted until you press Delete selected."
+msgstr "Las instantáneas comparten los archivos sin cambios, así que borrar una solo libera lo que cambió a su alrededor. La más reciente se conserva siempre. El botón de selección solo marca las instantáneas de MintCare, nunca las que tú hayas comentado. No se borra nada hasta que pulses «Eliminar lo seleccionado»."
 
-#: mintcare/gui_space.py:724
+#: mintcare/gui_space.py:728
 msgid "Schedule: "
 msgstr "Programación: "
 
-#: mintcare/gui_space.py:724
+#: mintcare/gui_space.py:728
 #, python-brace-format
 msgid "{0} (keeps {1})"
 msgstr "{0} (conserva {1})"
 
-#: mintcare/gui_space.py:727
+#: mintcare/gui_space.py:731
 msgid "No automatic schedule."
 msgstr "Sin programación automática."
 
-#: mintcare/gui_space.py:729
+#: mintcare/gui_space.py:733
 #, python-brace-format
 msgid "A full system copy is about {0}; later snapshots store only changes."
 msgstr ""
 "Una copia completa del sistema ocupa unos {0}; las instantáneas posteriores "
 "solo guardan los cambios."
 
-#: mintcare/gui_space.py:738
+#: mintcare/gui_space.py:743
 msgid "No snapshots."
 msgstr "No hay instantáneas."
 
-#: mintcare/gui_space.py:753
+#: mintcare/gui_space.py:759
 msgid "newest · kept"
 msgstr "la más reciente · se conserva"
 
-#: mintcare/gui_space.py:757
+#: mintcare/gui_space.py:763
 msgid "{0} · {1:,} files"
 msgstr "{0} · {1:,} archivos"
 
-#: mintcare/gui_space.py:759
+#: mintcare/gui_space.py:765
+#, python-brace-format
+msgid "about {0}"
+msgstr "unos {0}"
+
+#: mintcare/gui_space.py:768
 msgid "Restore a file…"
 msgstr "Restaurar un archivo…"
 
-#: mintcare/gui_space.py:767
+#: mintcare/gui_space.py:777
+msgid "No older MintCare snapshots to select."
+msgstr "No hay instantáneas antiguas de MintCare que seleccionar."
+
+#: mintcare/gui_space.py:781
+#, python-brace-format
+msgid ""
+"Selected {0} older MintCare snapshot(s). Review them, then press Delete "
+"selected."
+msgstr "Seleccionadas {0} instantáneas antiguas de MintCare. Revísalas y luego pulsa «Eliminar lo seleccionado»."
+
+#: mintcare/gui_space.py:785
 #, python-brace-format
 msgid "Restore from the {0} snapshot"
 msgstr "Restaurar desde la instantánea {0}"
 
-#: mintcare/gui_space.py:776
+#: mintcare/gui_space.py:794
 #, python-brace-format
 msgid "Restore {0} file?"
 msgid_plural "Restore {0} files?"
 msgstr[0] "¿Restaurar {0} archivo?"
 msgstr[1] "¿Restaurar {0} archivos?"
 
-#: mintcare/gui_space.py:778
+#: mintcare/gui_space.py:796
 msgid ""
 "Each file goes back to where it was. The current version is kept beside it "
 "as NAME.~1~, so you can switch back."
@@ -6204,26 +6222,26 @@ msgstr ""
 "Cada archivo vuelve a donde estaba. La versión actual se guarda al lado como "
 "NOMBRE.~1~, así que puedes volver a ella."
 
-#: mintcare/gui_space.py:780
+#: mintcare/gui_space.py:798
 msgid "Restored files are owned by root and have no setuid or setgid bit."
 msgstr ""
 "Los archivos restaurados pertenecen a root y no tienen el bit setuid ni "
 "setgid."
 
-#: mintcare/gui_space.py:782
+#: mintcare/gui_space.py:800
 msgid "Restore files from Timeshift"
 msgstr "Restaurar archivos desde Timeshift"
 
-#: mintcare/gui_space.py:783
+#: mintcare/gui_space.py:801
 #, python-brace-format
 msgid "Restored {0} from snapshot {1}"
 msgstr "Restaurado {0} desde la instantánea {1}"
 
-#: mintcare/gui_space.py:789
+#: mintcare/gui_space.py:807
 msgid "Mount the Timeshift backup drive first, then trust it."
 msgstr "Primero monta el disco de copias de Timeshift y luego confía en él."
 
-#: mintcare/gui_space.py:798
+#: mintcare/gui_space.py:816
 #, python-brace-format
 msgid ""
 "Only the drive with serial {0} will be used for Timeshift file restores. "
@@ -6232,20 +6250,20 @@ msgstr ""
 "Solo se usará el disco con número de serie {0} para restaurar archivos de "
 "Timeshift. ¿Confiar en él?"
 
-#: mintcare/gui_space.py:804
+#: mintcare/gui_space.py:822
 msgid "This drive is now trusted for Timeshift file restores."
 msgstr "Este disco es ahora de confianza para restaurar archivos de Timeshift."
 
-#: mintcare/gui_space.py:810
+#: mintcare/gui_space.py:828
 msgid "Tick the snapshots you want to delete first"
 msgstr "Marca primero las instantáneas que quieres eliminar"
 
-#: mintcare/gui_space.py:817
+#: mintcare/gui_space.py:835
 #, python-brace-format
 msgid "Delete {0} Timeshift snapshot(s)?"
 msgstr "¿Eliminar {0} instantánea(s) de Timeshift?"
 
-#: mintcare/gui_space.py:818
+#: mintcare/gui_space.py:836
 msgid ""
 "\n"
 "\n"
@@ -6255,21 +6273,21 @@ msgstr ""
 "\n"
 "No se puede deshacer; ya no podrás volver a estos puntos."
 
-#: mintcare/gui_space.py:821
+#: mintcare/gui_space.py:839
 #, python-brace-format
 msgid "Delete snapshot {0}"
 msgstr "Eliminar la instantánea {0}"
 
-#: mintcare/gui_space.py:826
+#: mintcare/gui_space.py:844
 msgid "Snapshot clean-up"
 msgstr "Limpieza de instantáneas"
 
-#: mintcare/gui_space.py:829
+#: mintcare/gui_space.py:847
 #, python-brace-format
 msgid "Deleted {0} snapshot(s), freed {1}"
 msgstr "{0} instantánea(s) eliminada(s), liberado {1}"
 
-#: mintcare/gui_space.py:831
+#: mintcare/gui_space.py:849
 msgid "Deleting snapshots…"
 msgstr "Eliminando instantáneas…"
 
@@ -7524,7 +7542,9 @@ msgstr "El disco de copia de Timeshift no está conectado."
 msgid ""
 "Only {0} free on the Timeshift backup drive. A snapshot needs at least {1}. "
 "Free up space first."
-msgstr "Solo quedan {0} libres en el disco de copia de Timeshift. Una instantánea necesita al menos {1}. Libera espacio primero."
+msgstr ""
+"Solo quedan {0} libres en el disco de copia de Timeshift. Una instantánea "
+"necesita al menos {1}. Libera espacio primero."
 
 #: mintcare/maintenance.py:296
 #, python-brace-format
@@ -8386,14 +8406,14 @@ msgstr ""
 "El disco de copias de Timeshift no está montado, así que aquí no se pueden "
 "listar las instantáneas."
 
-#: mintcare/space.py:390
+#: mintcare/space.py:401
 msgid "The backup drive isn't the one you trusted, so nothing was restored."
 msgstr ""
 "El disco de copias no es el de confianza, así que no se restauró nada.El "
 "disco de copias de Timeshift no está montado, así que aquí no se pueden "
 "listar las instantáneas."
 
-#: mintcare/space.py:396
+#: mintcare/space.py:407
 msgid ""
 "No backup drive is trusted yet. Use Trust this drive first, then restore "
 "again."
@@ -8401,23 +8421,23 @@ msgstr ""
 "Todavía no hay ningún disco de copias de confianza. Usa «Confiar en este "
 "disco» primero y luego restaura de nuevo."
 
-#: mintcare/space.py:413
+#: mintcare/space.py:424
 msgid "Couldn't read this drive's serial number, so it can't be trusted."
 msgstr ""
 "No se pudo leer el número de serie de este disco, así que no puede ser de "
 "confianza."
 
-#: mintcare/space.py:458
+#: mintcare/space.py:469
 #, python-brace-format
 msgid "{0} has the setuid or setgid bit set, so it is not restored."
 msgstr "{0} tiene activado el bit setuid o setgid, así que no se restaura."
 
-#: mintcare/space.py:460
+#: mintcare/space.py:471
 #, python-brace-format
 msgid "{0} has file capabilities set, so it is not restored."
 msgstr "{0} tiene capacidades de archivo activadas, así que no se restaura."
 
-#: mintcare/space.py:463
+#: mintcare/space.py:474
 #, python-brace-format
 msgid "{0} is reached through a symbolic link, so it is not restored."
 msgstr ""
@@ -9309,10 +9329,6 @@ msgstr ""
 #, python-brace-format
 #~ msgid "${0:.4f}"
 #~ msgstr "{0:.4f} $"
-
-#, python-brace-format
-#~ msgid "about ${0:.4f}"
-#~ msgstr "unos {0:.4f} $"
 
 #~ msgid "Answered"
 #~ msgstr "Respondido"
