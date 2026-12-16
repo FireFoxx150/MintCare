@@ -1564,6 +1564,9 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         if not self.confirm(_('Update MintCare to {0}?').format(info['version']),
                             _('Downloads <tt>{0}</tt> ({1}) from GitHub, checks its SHA-256 checksum, then installs it. MintCare restarts afterwards.').format(GLib.markup_escape_text(info.get('asset_name') or ''), human(info.get('size', 0)))):
             return
+        snap = self.ask_snapshot(_("a MintCare update"))      # asked here, on the UI thread, before the download
+        if snap is None:
+            return
 
         def work():
             self.log(_('\n━━━ Updating MintCare to {0} ━━━').format(info['version']))
@@ -1582,7 +1585,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             data = selfupdate.download(fresh, lambda d, t: GLib.idle_add(
                 self.set_status, f"Downloading… {human(d)} of {human(t)}") if t else None)
             self.log(_('Downloaded and verified {0} (sha256 {1}…)').format(fresh['asset_name'], fresh['sha256'][:16]))
-            return self.execute([selfupdate.install_step(data, fresh["sha256"], info["version"])], [], "Update")
+            return self.execute(snap + [selfupdate.install_step(data, fresh["sha256"], info["version"])], [], "Update")
 
         def done(results):
             if not results or results.get("selfupdate") != 0:

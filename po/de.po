@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:16+0000\n"
+"POT-Creation-Date: 2026-12-16 22:59+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: German\n"
@@ -2462,7 +2462,7 @@ msgstr "Sie nutzen den Quellcode — aktualisieren Sie mit „git pull“."
 msgid "MintCare {0} is up to date"
 msgstr "MintCare {0} ist aktuell"
 
-#: mintcare/gui.py:1550 mintcare/gui.py:1574 mintcare/gui.py:1581
+#: mintcare/gui.py:1550 mintcare/gui.py:1577 mintcare/gui.py:1584
 msgid "Couldn't reach GitHub to check for updates"
 msgstr "GitHub war nicht erreichbar, um nach Aktualisierungen zu suchen"
 
@@ -2489,7 +2489,11 @@ msgstr ""
 "Lädt <tt>{0}</tt> ({1}) von GitHub, prüft die SHA-256-Prüfsumme und "
 "installiert es. Danach startet MintCare neu."
 
-#: mintcare/gui.py:1569
+#: mintcare/gui.py:1567
+msgid "a MintCare update"
+msgstr "eine MintCare-Aktualisierung"
+
+#: mintcare/gui.py:1572
 #, python-brace-format
 msgid ""
 "\n"
@@ -2498,36 +2502,36 @@ msgstr ""
 "\n"
 "━━━ MintCare wird auf {0} aktualisiert ━━━"
 
-#: mintcare/gui.py:1576
+#: mintcare/gui.py:1579
 msgid "The latest MintCare release has changed. Check for updates again."
 msgstr ""
 "Die neueste MintCare-Version hat sich geändert. Suche erneut nach "
 "Aktualisierungen."
 
-#: mintcare/gui.py:1584
+#: mintcare/gui.py:1587
 #, python-brace-format
 msgid "Downloaded and verified {0} (sha256 {1}…)"
 msgstr "{0} heruntergeladen und geprüft (sha256 {1}…)"
 
-#: mintcare/gui.py:1589
+#: mintcare/gui.py:1592
 msgid "The update didn't install — see Activity log"
 msgstr "Die Aktualisierung wurde nicht installiert — siehe Aktivitätsprotokoll"
 
-#: mintcare/gui.py:1591
+#: mintcare/gui.py:1594
 #, python-brace-format
 msgid "Updated MintCare to {0}"
 msgstr "MintCare auf {0} aktualisiert"
 
-#: mintcare/gui.py:1592
+#: mintcare/gui.py:1595
 #, python-brace-format
 msgid "MintCare {0} is installed"
 msgstr "MintCare {0} ist installiert"
 
-#: mintcare/gui.py:1592
+#: mintcare/gui.py:1595
 msgid "Restart MintCare now to use it?"
 msgstr "MintCare jetzt neu starten, um sie zu nutzen?"
 
-#: mintcare/gui.py:1595
+#: mintcare/gui.py:1598
 msgid "Updating MintCare…"
 msgstr "MintCare wird aktualisiert…"
 
@@ -6179,7 +6183,12 @@ msgid ""
 "around it. The newest snapshot is always kept. The select button only ticks "
 "MintCare's own snapshots, never ones you commented yourself. Nothing is "
 "deleted until you press Delete selected."
-msgstr "Schnappschüsse teilen unveränderte Dateien. Daher gibt das Löschen eines Schnappschusses nur frei, was sich um ihn herum geändert hat. Der neueste Schnappschuss bleibt immer erhalten. Die Auswahl-Schaltfläche markiert nur die Schnappschüsse von MintCare, nie solche mit Ihrem eigenen Kommentar. Gelöscht wird erst, wenn Sie „Auswahl löschen“ drücken."
+msgstr ""
+"Schnappschüsse teilen unveränderte Dateien. Daher gibt das Löschen eines "
+"Schnappschusses nur frei, was sich um ihn herum geändert hat. Der neueste "
+"Schnappschuss bleibt immer erhalten. Die Auswahl-Schaltfläche markiert nur "
+"die Schnappschüsse von MintCare, nie solche mit Ihrem eigenen Kommentar. "
+"Gelöscht wird erst, wenn Sie „Auswahl löschen“ drücken."
 
 #: mintcare/gui_space.py:728
 msgid "Schedule: "
@@ -6231,7 +6240,9 @@ msgstr "Keine älteren MintCare-Schnappschüsse zum Auswählen."
 msgid ""
 "Selected {0} older MintCare snapshot(s). Review them, then press Delete "
 "selected."
-msgstr "{0} ältere MintCare-Schnappschüsse ausgewählt. Prüfen Sie sie, dann drücken Sie „Auswahl löschen“."
+msgstr ""
+"{0} ältere MintCare-Schnappschüsse ausgewählt. Prüfen Sie sie, dann drücken "
+"Sie „Auswahl löschen“."
 
 #: mintcare/gui_space.py:785
 #, python-brace-format
