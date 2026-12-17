@@ -50,8 +50,6 @@ class CleanPage:
         self.clean_bar = Bar(EMERALD, 8)
         right.pack_start(self.clean_bar, False, False, 0)
         hr.pack_start(right, True, True, 0)
-        hr.pack_end(self.action_button(_("Review & remove"), self.run_clean, primary=True,
-                                       icon_name="user-trash-symbolic"), False, False, 0)
         hero.pack_start(hr, False, False, 0)
         page.pack_start(hero, False, False, 0)
 
@@ -104,7 +102,18 @@ class CleanPage:
             self.clean_rows = getattr(self, "clean_rows", {})
             self.clean_rows[item.id] = row
         page.pack_start(c, False, False, 0)
-        return scrolled(page)
+        # sticky bottom bar: the total and the one button that removes, visible while the list scrolls
+        bar = card("ecard")
+        bh = hbox(12)
+        self.clean_bottom = label("", ("muted",))
+        bh.pack_start(self.clean_bottom, True, True, 0)
+        bh.pack_end(self.action_button(_("Review & remove"), self.run_clean, primary=True,
+                                       icon_name="user-trash-symbolic"), False, False, 0)
+        bar.pack_start(bh, False, False, 0)
+        outer = vbox(0)
+        outer.pack_start(scrolled(page), True, True, 0)
+        outer.pack_end(bar, False, False, 0)
+        return outer
 
     def _set_cache_days(self, spin):
         st = maintenance.load_settings()
@@ -181,6 +190,7 @@ class CleanPage:
         everything = sum(self.clean_bytes.values()) or 1
         n = sum(1 for cb in self.clean_checks.values() if cb.get_active())
         self.clean_big.set_text(human(total))
+        self.clean_bottom.set_text(_("{0} to remove · {1} selected").format(human(total), n))
         self.clean_total.set_text(_("{0} of {1} items selected. Items shown as “—” can't be measured in advance and may free more.").format(n, len(self.clean_checks)))
         self.clean_bar.set_value(100 * total / everything)
 
