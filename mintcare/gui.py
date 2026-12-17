@@ -287,7 +287,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             self.stack.set_visible_child_name("welcome")
         else:
             self.goto("dashboard")
-        self._tick()
+        GLib.idle_add(self._first_tick)       # the first sensor read takes ~0.1–0.3 s: let the window paint first
         GLib.timeout_add(1000, self._tick)
         GLib.timeout_add(2000, self._poll_sensors)
         if getattr(self, "g_gpu", None) is not None:

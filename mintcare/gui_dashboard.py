@@ -407,6 +407,10 @@ class DashboardPage:
         self.kv_grid.show_all()
         self.chip_vals["TCP"].set_text(sysctl("net.ipv4.tcp_congestion_control").upper())
 
+    def _first_tick(self):
+        self._tick()
+        return False
+
     def _tick(self):
         if not self.get_visible():
             return True                       # hidden in the tray: no need to redraw charts
