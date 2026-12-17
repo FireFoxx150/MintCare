@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 00:01+0000\n"
+"POT-Creation-Date: 2026-12-17 00:02+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Italian\n"
@@ -376,7 +376,7 @@ msgstr "Nessuna dipendenza dei pacchetti rotta"
 msgid "Broken package dependencies detected"
 msgstr "Rilevate dipendenze dei pacchetti rotte"
 
-#: mintcare/checks.py:164 mintcare/gui.py:37 mintcare/gui_diagnose.py:313
+#: mintcare/checks.py:164 mintcare/gui.py:37 mintcare/gui_diagnose.py:327
 #: mintcare/gui_flatpak.py:23
 msgid "Repair"
 msgstr "Ripara"
@@ -2264,7 +2264,7 @@ msgstr "Niente da correggere lì al momento"
 msgid "Applying…"
 msgstr "Applicazione…"
 
-#: mintcare/gui.py:1226 mintcare/gui_diagnose.py:300
+#: mintcare/gui.py:1226 mintcare/gui_diagnose.py:314
 #, python-brace-format
 msgid "Could not start {0}: {1}"
 msgstr "Impossibile avviare {0}: {1}"
@@ -3529,46 +3529,54 @@ msgid "No terminal app found"
 msgstr "Nessun terminale trovato"
 
 #: mintcare/gui_diagnose.py:296
+msgid "can be undone on Optimise"
+msgstr "può essere annullato in Ottimizza"
+
+#: mintcare/gui_diagnose.py:296 mintcare/gui_diagnose.py:298
+msgid "cannot be undone here"
+msgstr "non può essere annullato qui"
+
+#: mintcare/gui_diagnose.py:306
+#, python-brace-format
+msgid "Apply {0} fix(es)?"
+msgstr "Applicare {0} correzione/i?"
+
+#: mintcare/gui_diagnose.py:310
 #, python-brace-format
 msgid "Opening {0} for: {1}"
 msgstr "Apertura di {0} per: {1}"
 
-#: mintcare/gui_diagnose.py:306
+#: mintcare/gui_diagnose.py:320
 msgid "system repairs"
 msgstr "riparazioni di sistema"
 
-#: mintcare/gui_diagnose.py:316
+#: mintcare/gui_diagnose.py:330
 msgid "Fixing…"
 msgstr "Correzione…"
 
-#: mintcare/gui_diagnose.py:322
+#: mintcare/gui_diagnose.py:336
 #, python-brace-format
 msgid "Before and after: {0} fixed, {1} still open, {2} new"
 msgstr "Prima e dopo: {0} risolti, {1} ancora aperti, {2} nuovi"
 
-#: mintcare/gui_diagnose.py:325
+#: mintcare/gui_diagnose.py:339
 #, python-brace-format
 msgid "  Fixed: {0}"
 msgstr "  Risolto: {0}"
 
-#: mintcare/gui_diagnose.py:327
+#: mintcare/gui_diagnose.py:341
 #, python-brace-format
 msgid "  Still open: {0}"
 msgstr "  Ancora aperto: {0}"
 
-#: mintcare/gui_diagnose.py:329
+#: mintcare/gui_diagnose.py:343
 #, python-brace-format
 msgid "  New: {0}"
 msgstr "  Nuovo: {0}"
 
-#: mintcare/gui_diagnose.py:340
+#: mintcare/gui_diagnose.py:354
 msgid "Nothing to fix automatically"
 msgstr "Niente da correggere automaticamente"
-
-#: mintcare/gui_diagnose.py:344
-#, python-brace-format
-msgid "Apply {0} fix(es)?"
-msgstr "Applicare {0} correzione/i?"
 
 #: mintcare/gui_flatpak.py:19
 msgid ""

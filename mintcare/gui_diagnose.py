@@ -287,10 +287,24 @@ class DiagnosePage:
                     dest.append(("tweak-" + t.id, t.title, t.apply_script()))
         return root, user
 
+    def _fix_listing(self, items):
+        """One line per fix: what it changes, and whether MintCare can undo it."""
+        lines = []
+        for c, r in items:
+            if r.fix.kind == "tweak":
+                t = tweaks.BY_ID[r.fix.payload]
+                what, undo = t.description, _("can be undone on Optimise") if t.revert else _("cannot be undone here")
+            else:
+                what, undo = r.fix.label, _("cannot be undone here")
+            lines.append(f"• {GLib.markup_escape_text(c.title)}: {GLib.markup_escape_text(what)} ({undo})")
+        return "\n".join(lines)
+
     def apply_fixes(self, items):
         if self.busy:
             return
         direct = [(c, r) for c, r in items if r.fix.kind in ("root", "user", "tweak")]
+        if direct and not self.confirm(_("Apply {0} fix(es)?").format(len(direct)), self._fix_listing(direct)):
+            return
         for c, r in items:
             if r.fix.kind == "launch":
                 self.log(_('Opening {0} for: {1}').format(r.fix.payload, c.title))
@@ -339,7 +353,4 @@ class DiagnosePage:
         if not items:
             self.set_status(_("Nothing to fix automatically"))
             return
-        listing = "\n".join(f"• {GLib.markup_escape_text(c.title)}: "
-                            f"{GLib.markup_escape_text(r.fix.label)}" for c, r in items)
-        if self.confirm(_('Apply {0} fix(es)?').format(len(items)), listing):
-            self.apply_fixes(items)
+        self.apply_fixes(items)
