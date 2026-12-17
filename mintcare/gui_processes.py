@@ -59,6 +59,7 @@ class ProcessesPage:
         page.pack_start(self.proc_card, False, False, 0)
         self._proc_prev = None
         self._net_prev = None                 # (ports.counters() of the last poll, its monotonic time)
+        self._proc_rates = {}                 # pid -> (down, up) bytes per second, for the row's network column
         self._proc_open = set()
         self._proc_infos = {}                 # pid -> processes.describe() for the rows that are open
         self._lowered = {}                    # pid -> (name, nice before MintCare lowered it)
@@ -99,10 +100,12 @@ class ProcessesPage:
             self._proc_busy = False
             if res:
                 (rows, self._proc_prev), gpu, self._proc_infos, self._thread_rows, self._thread_prev, sys_net, net = res
+                moved, seconds, counted, when = net
+                self._proc_rates = {pid: (down / seconds, up / seconds)
+                                    for (_name, pid), (down, up, _n) in (moved or {}).items()} if seconds else {}
                 self._render_procs(rows)
                 self._render_gpu_procs(gpu)
                 self._render_sys_net(sys_net)
-                moved, seconds, counted, when = net
                 self._net_prev = (counted, when)
                 self._render_net(moved, seconds)
         self.bg(work, done)
@@ -130,8 +133,10 @@ class ProcessesPage:
                 btns.insert(1, self._btn(_("Lower priority"), lambda r=r: self._lower_proc(r), tag="proc_row"))
             if r["pid"] in self._lowered:
                 btns.append(self._btn(_("Restore priority"), lambda r=r: self._restore_proc(r), tag="proc_row"))
+            down, up = self._proc_rates.get(r["pid"], (0, 0))
+            net_txt = f" · ↓\u00a0{human(down)}/s ↑\u00a0{human(up)}/s" if down or up else ""
             row = self._row(r["name"], "", r["cmd"][:300], None, pills, btns,
-                            f"{r['cpu']:4.0f}% · {human(r['rss'])}")
+                            f"{r['cpu']:4.0f}% · {human(r['rss'])}{net_txt}")
             if r["pid"] in self._proc_open and r["pid"] in self._proc_infos:
                 info = self._proc_infos[r["pid"]]
                 txt = info["text"] or _("No description for this one.")
