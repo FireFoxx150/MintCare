@@ -38,6 +38,8 @@ DEFAULTS = {
     "tray": False, "tray_autostart": False,
     "check_updates": True,               # ask GitHub (at most every 6 h) whether a newer MintCare exists
     "snapshot_before": "ask",            # ask | always | never
+    "cache_days": 30,                    # the cache clean removes files untouched this long
+    "stale_skip": [],                    # folders the unused-project scan leaves alone
     "maintenance": {"frequency": "weekly", "clean": ["thumbs", "usercache"], "notify": "issues",
                     "report": False, "report_format": "pdf", "report_folder": ""},
 }
@@ -389,7 +391,7 @@ def run_maintenance(notify=True, on_line=None):
     cleaned = []
     if items:
         log("Cleaning: " + ", ".join(i.title for i in items))
-        res = run_steps([(i.id, i.title, i.user_script) for i in items], root=False, on_line=log)
+        res = run_steps([(i.id, i.title, cleaner.current_user_script(i)) for i in items], root=False, on_line=log)
         cleaned = [i.id for i in items if res.get(i.id) == 0]
     freed = max(0, shutil.disk_usage(str(Path.home())).free - before)
 

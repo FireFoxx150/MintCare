@@ -120,16 +120,36 @@ def _stale_cache_files(days=30, cache=HOME / ".cache"):
     return total, n
 
 
+CACHE_DAYS = 30                     # the default; the Clean page can change it (setting cache_days)
+CACHE_MIN_DAYS = 7                  # shortcut: shorter ages delete caches apps still use, upgrade after checking apps
+
+
+def cache_days():
+    """How many days a cache file must go untouched before the cache clean removes it."""
+    from . import maintenance           # imported here, as maintenance imports this module
+    try:
+        days = int(maintenance.load_settings().get("cache_days", CACHE_DAYS))
+    except (TypeError, ValueError):
+        return CACHE_DAYS
+    return min(max(days, CACHE_MIN_DAYS), 3650)
+
+
 def s_usercache():
-    size, n = _stale_cache_files()
-    return size, _('{0:,} files in ~/.cache unused for 30+ days').format(n)
+    days = cache_days()
+    size, n = _stale_cache_files(days)
+    return size, _('{0:,} files in ~/.cache unused for {1}+ days').format(n, days), usercache_script(days=days)
 
 
-def usercache_script(cache=HOME / ".cache"):
-    """Delete stale files under ~/.cache, then the folders left empty. KEPT_CACHES are never touched."""
+def usercache_script(cache=HOME / ".cache", days=CACHE_DAYS):
+    """Delete files under ~/.cache untouched for `days` days, then the folders left empty. KEPT_CACHES are never touched."""
     keep = " ".join(f"! -path {q(str(cache / name) + '/*')} ! -path {q(str(cache / name))}" for name in KEPT_CACHES)
-    return (f"find {q(cache)} -type f -atime +30 -mtime +30 {keep} -delete; "
+    return (f"find {q(cache)} -type f -atime +{int(days)} -mtime +{int(days)} {keep} -delete; "
             f"find {q(cache)} -mindepth 1 -type d -empty {keep} -delete")
+
+
+def current_user_script(item):
+    """The user-level script to run now: the cache clean uses the age set on the Clean page."""
+    return usercache_script(days=cache_days()) if item.id == "usercache" else item.user_script
 
 
 DEV_CACHES = [HOME / ".cache/pip", HOME / ".npm/_cacache", HOME / ".cache/yarn",
@@ -311,8 +331,9 @@ def _newest_change(project, skip):
     return newest
 
 
-def stale_folders(root=None, days=STALE_DAYS):
-    """[(path, bytes)] for dependency and build folders whose project has had no file change for `days` days."""
+def stale_folders(root=None, days=STALE_DAYS, skip=()):
+    """[(path, bytes)] for dependency and build folders whose project has had no file change for `days` days.
+    Projects at or under a `skip` folder are left out."""
     root = str(root or STALE_ROOT)
     cutoff = time.time() - days * 86400
     found = []
@@ -322,7 +343,8 @@ def stale_folders(root=None, days=STALE_DAYS):
         for d in dirs:
             path = os.path.join(top, d)
             if d in STALE_NAMES:                       # checked here and never walked into
-                newest = _newest_change(top, path) if top != root and _is_project_folder(path, d, top) else None
+                newest = (_newest_change(top, path) if top != root and _is_project_folder(path, d, top)
+                          and not _under(top, skip) else None)
                 if newest is not None and newest < cutoff:
                     found.append((path, dir_size(path)))
             elif d not in STALE_SKIP and not d.startswith(".Trash") and depth < STALE_DEPTH:
@@ -331,8 +353,18 @@ def stale_folders(root=None, days=STALE_DAYS):
     return found
 
 
+def stale_skip():
+    """Folders the user has told the unused-project scan to leave alone (set on the Clean page)."""
+    from . import maintenance           # imported here, as maintenance imports this module
+    return [os.path.normpath(str(p)) for p in maintenance.load_settings().get("stale_skip", []) if str(p).strip()]
+
+
+def _under(path, roots):
+    return any(path == r or path.startswith(r + os.sep) for r in roots)
+
+
 def s_stale():
-    found = stale_folders()
+    found = stale_folders(skip=stale_skip())
     script = "\n".join(f"gio trash {q(p)}" for p, _n in found) or None   # what Clean runs for exactly these folders
     if not found:
         return 0, _("none found"), script
@@ -513,7 +545,8 @@ ITEMS = [
     CleanItem("recent", _("Recent files list"),
               _("The list of recently opened files that the file manager and apps show. Your files aren't touched."),
               s_recent, user_script=f"rm -f {q(RECENT_FILE)}", default=False),
-    CleanItem("usercache", _("Stale application cache"), _("Cache files no app has touched in 30 days."),
+    CleanItem("usercache", _("Stale application cache"),
+              _("Cache files no app has touched for the number of days set on this page."),
               s_usercache, user_script=usercache_script()),
     *_browser_items(),
     CleanItem("flatpakdata", _("Data of removed Flatpak apps"),

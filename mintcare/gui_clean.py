@@ -3,6 +3,7 @@
 Mixed into MintCareWindow. Methods are moved here unchanged from gui.py.
 """
 
+import os
 import shutil
 from gi.repository import GLib, Gtk
 from . import cleaner, maintenance
@@ -54,6 +55,23 @@ class CleanPage:
         hero.pack_start(hr, False, False, 0)
         page.pack_start(hero, False, False, 0)
 
+        # two settings that change what the cache and unused-project scans find; Rescan applies them
+        opts = card("ecard")
+        oh = hbox(10)
+        oh.pack_start(label(_("Remove cache files untouched for"), ("muted",)), False, False, 0)
+        self.clean_days = describe(Gtk.SpinButton.new_with_range(cleaner.CACHE_MIN_DAYS, 3650, 1),
+                                   _("Days a cache file must go untouched before it is removed"))
+        self.clean_days.set_value(cleaner.cache_days())
+        self.clean_days.connect("value-changed", self._set_cache_days)
+        oh.pack_start(self.clean_days, False, False, 0)
+        oh.pack_start(label(_("days"), ("muted",)), False, False, 0)
+        self.clean_skip_box = vbox(4)
+        oh.pack_start(self.clean_skip_box, True, True, 0)
+        oh.pack_end(self.action_button(_("Skip a folder…"), self._skip_folder), False, False, 0)
+        opts.pack_start(oh, False, False, 0)
+        page.pack_start(opts, False, False, 0)
+        self._refresh_skipped()
+
         c, lb = list_card()
         self.clean_checks, self.clean_sizes, self.clean_details, self.clean_bytes = {}, {}, {}, {}
         self.clean_scripts = {}                 # what Clean runs for each item, as its latest measure found it
@@ -87,6 +105,42 @@ class CleanPage:
             self.clean_rows[item.id] = row
         page.pack_start(c, False, False, 0)
         return scrolled(page)
+
+    def _set_cache_days(self, spin):
+        st = maintenance.load_settings()
+        st["cache_days"] = int(spin.get_value())
+        maintenance.save_settings(st)
+
+    def _refresh_skipped(self):
+        for w in self.clean_skip_box.get_children():
+            self.clean_skip_box.remove(w)
+        skipped = cleaner.stale_skip()
+        if not skipped:
+            self.clean_skip_box.pack_start(label(_("No folders are skipped for unused projects."), ("muted",),
+                                                 wrap=True), False, False, 0)
+        for path in skipped:
+            row = hbox(8)
+            row.pack_start(label(path, ("muted", "mono"), wrap=True), True, True, 0)
+            row.pack_end(self.action_button(_("Stop skipping"), lambda p=path: self._unskip(p)), False, False, 0)
+            self.clean_skip_box.pack_start(row, False, False, 0)
+        self.clean_skip_box.show_all()
+
+    def _skip_folder(self):
+        path = self._pick_folder(_("Skip this folder for unused projects"))
+        if not path:
+            return
+        st = maintenance.load_settings()
+        st["stale_skip"] = sorted(set(cleaner.stale_skip()) | {os.path.normpath(path)})
+        maintenance.save_settings(st)
+        self._refresh_skipped()
+        self.run_clean_scan()
+
+    def _unskip(self, path):
+        st = maintenance.load_settings()
+        st["stale_skip"] = [p for p in cleaner.stale_skip() if p != path]
+        maintenance.save_settings(st)
+        self._refresh_skipped()
+        self.run_clean_scan()
 
     def _set_clean_step(self, n):
         """Highlight step n (1 to 3) of the Clean flow; the steps before it read as done."""
