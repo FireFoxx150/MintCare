@@ -191,7 +191,8 @@ def render_html(d):
                        f"<div class='mono sub' style='margin:6px 0'>{e(stats)}</div>{notes}</div>")
 
     if d["sensors"]:
-        out.append(f"<h2>{_('Temperatures')}</h2><div class='card'><table>")
+        title = _("Temperatures")   # outside the f-string so xgettext finds it
+        out.append(f"<h2>{title}</h2><div class='card'><table>")
         out += [f"<tr><td>{e(lbl)}</td><td class='mono'>{t:.0f}°C</td><td>{_pill(lv)}</td></tr>"
                 for lbl, t, lv in d["sensors"]]
         out += [f"<tr><td>{_('{0} throttling').format(e(comp))}</td><td colspan='2'>{_pill(lv)} {e(txt)}</td></tr>"
@@ -208,8 +209,9 @@ def render_html(d):
     if d["boot"].get("total"):
         b = d["boot"]
         parts = " + ".join(f"{k} {v:.1f} s" for k, v in b.items() if k != "total")
-        out.append(f"<h2>{_('Boot')}</h2><div class='card'><b>{b['total']:.1f} s</b> <span class='sub'>({e(parts)})</span>"
-                   f"<table style='margin-top:8px'><tr><th>{_('Slowest units')}</th><th>{_('Time')}</th><th></th></tr>")
+        title, slowest = _("Boot"), _("Slowest units")   # outside the f-strings so xgettext finds them
+        out.append(f"<h2>{title}</h2><div class='card'><b>{b['total']:.1f} s</b> <span class='sub'>({e(parts)})</span>"
+                   f"<table style='margin-top:8px'><tr><th>{slowest}</th><th>{_('Time')}</th><th></th></tr>")
         out += [f"<tr><td class='mono'>{e(u)}</td><td class='mono'>{s_:.2f} s</td><td>"
                 f"{_pill('warn', _('blocks boot')) if crit else ''}</td></tr>" for u, s_, crit in d["blame"]]
         out.append("</table></div>")
