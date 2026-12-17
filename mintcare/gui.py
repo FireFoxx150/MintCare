@@ -1009,13 +1009,13 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         snapshot: optional Timeshift step(s) from ask_snapshot(), run first as root.
         """
         self.log(f"\n━━━ {heading} ━━━")
-        results = {}
+        results, tails = {}, {}
         root_steps = list(snapshot) + list(root_steps)
         if user_steps:
-            results.update(run_steps(user_steps, root=False, on_line=self.log))
+            results.update(run_steps(user_steps, root=False, on_line=self.log, tails=tails))
         if root_steps:
             self.log(_("Requesting administrator access…"))
-            results.update(run_steps(root_steps, root=True, on_line=self.log))
+            results.update(run_steps(root_steps, root=True, on_line=self.log, tails=tails))
         ok = sum(1 for rc in results.values() if rc == 0)
         self.log(_('Finished: {0}/{1} succeeded.').format(ok, len(results)))
         if heading != "SMART report":
@@ -1023,8 +1023,10 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             admin_ids = {step[0] for step in root_steps}
             for sid, title, _body in list(user_steps) + root_steps:
                 if sid in results:
+                    # a failed step keeps its last output lines, so the history says why it failed
+                    why = "" if results[sid] == 0 else " · ".join(tails.get(sid, ()))[:300]
                     maintenance.record("snapshot" if sid == "snapshot" else kind, title, results[sid] == 0,
-                                       admin=sid in admin_ids)
+                                       detail=why, admin=sid in admin_ids)
         GLib.idle_add(self._maint_if_visible)
         return results
 

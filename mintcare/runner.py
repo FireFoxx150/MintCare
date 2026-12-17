@@ -1,5 +1,6 @@
 """Run batches of shell steps, root steps through a single pkexec prompt."""
 
+import collections
 import fcntl
 import os
 import shlex
@@ -53,10 +54,11 @@ def display_text(text):
     return "".join("\N{REPLACEMENT CHARACTER}" if "\ud800" <= c <= "\udfff" else c for c in text)
 
 
-def run_steps(steps, root, on_line=print):
+def run_steps(steps, root, on_line=print, tails=None):
     """steps: list of (id, title, script). Returns {id: returncode}.
 
-    on_line(text) receives human-readable output as it streams.
+    on_line(text) receives human-readable output as it streams. tails, if given, is filled with the last
+    few output lines of each step, so a failure can be explained in the history.
     A cancelled/failed pkexec authentication yields rc 126/127 for every step.
     """
     if not steps:
@@ -73,7 +75,7 @@ def run_steps(steps, root, on_line=print):
         # Root output can hold bytes that are not UTF-8; they show as U+FFFD rather than stop the batch.
         with subprocess.Popen(cmd, stdin=batch, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                               text=True, errors="replace", bufsize=1) as p:
-            prc = _stream(p, results, on_line)
+            prc = _stream(p, results, on_line, tails)
     finally:
         os.close(batch)
     for sid, _t, _b in steps:
@@ -84,10 +86,12 @@ def run_steps(steps, root, on_line=print):
     return results
 
 
-def _stream(p, results, on_line):
+def _stream(p, results, on_line, tails=None):
+    current = None
     for line in p.stdout:
         line = line.rstrip("\n")
         if line.startswith(BEGIN):
+            current = line.split()[1] if len(line.split()) > 1 else None
             continue
         if line.startswith(END):
             _x, sid, rc = line.split()
@@ -96,5 +100,7 @@ def _stream(p, results, on_line):
             continue
         if line.startswith("(Reading database ...") and "files and directories" not in line:
             continue  # dpkg progress spam
+        if tails is not None and current:
+            tails.setdefault(current, collections.deque(maxlen=3)).append(line)
         on_line(line)
     return p.wait()
