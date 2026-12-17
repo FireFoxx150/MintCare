@@ -287,7 +287,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             self.stack.set_visible_child_name("welcome")
         else:
             self.goto("dashboard")
-        self._tick()
+        GLib.idle_add(self._first_tick)       # the first sensor read takes ~0.1–0.3 s: let the window paint first
         GLib.timeout_add(1000, self._tick)
         GLib.timeout_add(2000, self._poll_sensors)
         if getattr(self, "g_gpu", None) is not None:
@@ -1009,13 +1009,13 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         snapshot: optional Timeshift step(s) from ask_snapshot(), run first as root.
         """
         self.log(f"\n━━━ {heading} ━━━")
-        results = {}
+        results, tails = {}, {}
         root_steps = list(snapshot) + list(root_steps)
         if user_steps:
-            results.update(run_steps(user_steps, root=False, on_line=self.log))
+            results.update(run_steps(user_steps, root=False, on_line=self.log, tails=tails))
         if root_steps:
             self.log(_("Requesting administrator access…"))
-            results.update(run_steps(root_steps, root=True, on_line=self.log))
+            results.update(run_steps(root_steps, root=True, on_line=self.log, tails=tails))
         ok = sum(1 for rc in results.values() if rc == 0)
         self.log(_('Finished: {0}/{1} succeeded.').format(ok, len(results)))
         if heading != "SMART report":
@@ -1023,8 +1023,10 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             admin_ids = {step[0] for step in root_steps}
             for sid, title, _body in list(user_steps) + root_steps:
                 if sid in results:
+                    # a failed step keeps its last output lines, so the history says why it failed
+                    why = "" if results[sid] == 0 else " · ".join(tails.get(sid, ()))[:300]
                     maintenance.record("snapshot" if sid == "snapshot" else kind, title, results[sid] == 0,
-                                       admin=sid in admin_ids)
+                                       detail=why, admin=sid in admin_ids)
         GLib.idle_add(self._maint_if_visible)
         return results
 
@@ -1564,6 +1566,9 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         if not self.confirm(_('Update MintCare to {0}?').format(info['version']),
                             _('Downloads <tt>{0}</tt> ({1}) from GitHub, checks its SHA-256 checksum, then installs it. MintCare restarts afterwards.').format(GLib.markup_escape_text(info.get('asset_name') or ''), human(info.get('size', 0)))):
             return
+        snap = self.ask_snapshot(_("a MintCare update"))      # asked here, on the UI thread, before the download
+        if snap is None:
+            return
 
         def work():
             self.log(_('\n━━━ Updating MintCare to {0} ━━━').format(info['version']))
@@ -1582,7 +1587,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             data = selfupdate.download(fresh, lambda d, t: GLib.idle_add(
                 self.set_status, f"Downloading… {human(d)} of {human(t)}") if t else None)
             self.log(_('Downloaded and verified {0} (sha256 {1}…)').format(fresh['asset_name'], fresh['sha256'][:16]))
-            return self.execute([selfupdate.install_step(data, fresh["sha256"], info["version"])], [], "Update")
+            return self.execute(snap + [selfupdate.install_step(data, fresh["sha256"], info["version"])], [], "Update")
 
         def done(results):
             if not results or results.get("selfupdate") != 0:

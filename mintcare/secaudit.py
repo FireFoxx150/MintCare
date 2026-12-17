@@ -10,6 +10,7 @@ import tempfile
 import threading
 from pathlib import Path
 
+from . import desktop
 from .i18n import _, ngettext
 from .journal import LongLine, _lines, _text
 from .util import has_cmd, out, pkg_installed, q, read, run
@@ -127,16 +128,24 @@ def audit():
                   _('{0} is logged in automatically — anyone who switches the PC on gets your desktop').format(auto) if auto
                   else _("Off — a password is needed at start-up"), None))
 
-    lock = out(["gsettings", "get", "org.cinnamon.desktop.screensaver", "lock-enabled"]) == "true"
-    delay = out(["gsettings", "get", "org.cinnamon.desktop.session", "idle-delay"]).split()[-1:]
-    mins = int(delay[0]) // 60 if delay and delay[0].isdigit() else 0
-    if not lock:
-        items.append((WARN, _("Screen lock"), _("The screen doesn't lock when you're away"), "lock-on"))
-    elif mins == 0 or mins > 30:
-        items.append((INFO, _("Screen lock"), _('Locks only after {0} idle').format(_('never') if mins == 0 else _('{0} min').format(mins)),
-                      "lock-on"))
+    desk = desktop.current()
+    if desk not in desktop.SCREEN_LOCK:
+        items.append((INFO, _("Screen lock"), _("Not checked on this desktop yet"), None))
+    elif desk != "cinnamon":        # only the lock switch is read here; the idle delay is checked on Cinnamon
+        lock = out(["gsettings", "get", desktop.SCREEN_LOCK[desk], "lock-enabled"]) == "true"
+        items.append((OK, _("Screen lock"), _("The screen locks when you're away"), None) if lock else
+                     (WARN, _("Screen lock"), _("The screen doesn't lock when you're away"), None))
     else:
-        items.append((OK, _("Screen lock"), _('Locks after {0} minutes idle').format(mins), None))
+        lock = out(["gsettings", "get", desktop.SCREEN_LOCK[desk], "lock-enabled"]) == "true"
+        delay = out(["gsettings", "get", "org.cinnamon.desktop.session", "idle-delay"]).split()[-1:]
+        mins = int(delay[0]) // 60 if delay and delay[0].isdigit() else 0
+        if not lock:
+            items.append((WARN, _("Screen lock"), _("The screen doesn't lock when you're away"), "lock-on"))
+        elif mins == 0 or mins > 30:
+            items.append((INFO, _("Screen lock"), _('Locks only after {0} idle').format(_('never') if mins == 0 else _('{0} min').format(mins)),
+                          "lock-on"))
+        else:
+            items.append((OK, _("Screen lock"), _('Locks after {0} minutes idle').format(mins), None))
 
     admins = [u for u in out(["getent", "group", "sudo"]).split(":")[-1].split(",") if u]
     items.append((OK if len(admins) <= 2 else INFO, "Administrators", f"{len(admins)} account(s) can use sudo: "
