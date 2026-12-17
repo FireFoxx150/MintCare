@@ -198,7 +198,7 @@ class PackagesPage:
         if self.confirm(_('Remove kernel {0}?').format(k['version']),
                         _("You keep the running and newest kernels to boot from. The boot menu is updated.")):
             self._root_job(_("Removing kernel…"), [packages.kernel_remove_step(k)], "Packages",
-                           lambda r: self.load_packages())
+                           lambda r: self.load_packages(), snapshot_reason=_("removing a kernel"))
 
     def test_mirrors(self):
         self.mir_progress.show()
@@ -242,7 +242,8 @@ class PackagesPage:
                             _('Linux Mint: <tt>{0}</tt>\nUbuntu: <tt>{1}</tt>\n\nThe original list is backed up and can be restored here.').format(GLib.markup_escape_text(pick[0] or '-'), GLib.markup_escape_text(pick[1] or '-'))):
             return
         self._root_job(_("Switching mirrors…"), [packages.switch_mirrors_step(*pick)], "Sources",
-                       lambda res: (self.test_mirrors(), self.load_software() if "software" in self._loaded else None))
+                       lambda res: (self.test_mirrors(), self.load_software() if "software" in self._loaded else None),
+                       snapshot_reason=_("switching mirrors"))
 
     def restore_mirrors(self):
         self._root_job(_("Restoring mirrors…"), [packages.restore_mirrors_step()], "Sources",
@@ -276,4 +277,5 @@ class PackagesPage:
             return
         self._root_job(_("Installing Mint's upgrade tool…"),
                        [("mintupgrade", _("Install mintupgrade"), "DEBIAN_FRONTEND=noninteractive apt-get install -y mintupgrade")],
-                       "Packages", lambda r: self._launch("mintupgrade") if r.get("mintupgrade") == 0 else None)
+                       "Packages", lambda r: self._launch("mintupgrade") if r.get("mintupgrade") == 0 else None,
+                       snapshot_reason=_("installing Mint's upgrade tool"))

@@ -235,6 +235,8 @@ class DashboardPage:
             _("Root Disk"), "drive-harddisk-symbolic", c1, _("Storage full"), human(shutil.disk_usage("/").total),
             "orange")
         self.disk_used, self.disk_free = self._tiles(disk_foot, _("OCCUPIED"), _("AVAILABLE"))
+        self.disk_io = label("", ("faint", "mono"), xalign=0.5)
+        disk_foot.pack_start(self.disk_io, False, False, 0)
 
         # Graphics cards that report their load (NVIDIA via nvidia-smi, AMD via sysfs), largest VRAM first.
         # The first gets the full card with a load and VRAM history; a second one gets a simpler card.
@@ -431,6 +433,8 @@ class DashboardPage:
         # no-break spaces keep each value with its unit when the header wraps
         rx, tx = (rate(s[k]).replace(" ", "\u00a0") for k in ("rx_rate", "tx_rate"))
         self.net_lbl.set_text(f"↓\u00a0{rx}   ↑\u00a0{tx}")
+        rd, wr = (rate(s[k]).replace(" ", "\u00a0") for k in ("disk_read_rate", "disk_write_rate"))
+        self.disk_io.set_text(_("Reads {0} · writes {1}").format(rd, wr))
         return True
 
     def _health_scan(self):
