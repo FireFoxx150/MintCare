@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 00:06+0000\n"
+"POT-Creation-Date: 2026-12-17 00:07+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: German\n"
@@ -2468,7 +2468,7 @@ msgstr "Sie nutzen den Quellcode — aktualisieren Sie mit „git pull“."
 msgid "MintCare {0} is up to date"
 msgstr "MintCare {0} ist aktuell"
 
-#: mintcare/gui.py:1552 mintcare/gui.py:1576 mintcare/gui.py:1583
+#: mintcare/gui.py:1552 mintcare/gui.py:1579 mintcare/gui.py:1586
 msgid "Couldn't reach GitHub to check for updates"
 msgstr "GitHub war nicht erreichbar, um nach Aktualisierungen zu suchen"
 
@@ -2495,7 +2495,11 @@ msgstr ""
 "Lädt <tt>{0}</tt> ({1}) von GitHub, prüft die SHA-256-Prüfsumme und "
 "installiert es. Danach startet MintCare neu."
 
-#: mintcare/gui.py:1571
+#: mintcare/gui.py:1569
+msgid "a MintCare update"
+msgstr "eine MintCare-Aktualisierung"
+
+#: mintcare/gui.py:1574
 #, python-brace-format
 msgid ""
 "\n"
@@ -2504,36 +2508,36 @@ msgstr ""
 "\n"
 "━━━ MintCare wird auf {0} aktualisiert ━━━"
 
-#: mintcare/gui.py:1578
+#: mintcare/gui.py:1581
 msgid "The latest MintCare release has changed. Check for updates again."
 msgstr ""
 "Die neueste MintCare-Version hat sich geändert. Suche erneut nach "
 "Aktualisierungen."
 
-#: mintcare/gui.py:1586
+#: mintcare/gui.py:1589
 #, python-brace-format
 msgid "Downloaded and verified {0} (sha256 {1}…)"
 msgstr "{0} heruntergeladen und geprüft (sha256 {1}…)"
 
-#: mintcare/gui.py:1591
+#: mintcare/gui.py:1594
 msgid "The update didn't install — see Activity log"
 msgstr "Die Aktualisierung wurde nicht installiert — siehe Aktivitätsprotokoll"
 
-#: mintcare/gui.py:1593
+#: mintcare/gui.py:1596
 #, python-brace-format
 msgid "Updated MintCare to {0}"
 msgstr "MintCare auf {0} aktualisiert"
 
-#: mintcare/gui.py:1594
+#: mintcare/gui.py:1597
 #, python-brace-format
 msgid "MintCare {0} is installed"
 msgstr "MintCare {0} ist installiert"
 
-#: mintcare/gui.py:1594
+#: mintcare/gui.py:1597
 msgid "Restart MintCare now to use it?"
 msgstr "MintCare jetzt neu starten, um sie zu nutzen?"
 
-#: mintcare/gui.py:1597
+#: mintcare/gui.py:1600
 msgid "Updating MintCare…"
 msgstr "MintCare wird aktualisiert…"
 
@@ -3095,7 +3099,9 @@ msgstr "Den geöffneten Browser schließen?"
 msgid ""
 "{0} is open. Close it so its cache can be cleared? Unsaved work in it is "
 "lost."
-msgstr "{0} ist geöffnet. Soll es geschlossen werden, damit sein Cache geleert werden kann? Nicht gespeicherte Arbeit darin geht verloren."
+msgstr ""
+"{0} ist geöffnet. Soll es geschlossen werden, damit sein Cache geleert "
+"werden kann? Nicht gespeicherte Arbeit darin geht verloren."
 
 #: mintcare/gui_clean.py:224
 #, python-brace-format
