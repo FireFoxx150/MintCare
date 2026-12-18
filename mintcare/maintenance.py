@@ -53,8 +53,11 @@ def load_settings():
         if SETTINGS_FILE.stat().st_mode & 0o077:     # a file written before this check may be readable by others
             os.chmod(SETTINGS_FILE, 0o600)           # it can hold a restic repository URL with credentials
         user = json.loads(SETTINGS_FILE.read_text())
+        if not isinstance(user, dict):                # a hand-edited or imported file that is not an object
+            return s
         s.update({k: v for k, v in user.items() if k != "maintenance"})
-        s["maintenance"].update(user.get("maintenance", {}))
+        if isinstance(user.get("maintenance"), dict):  # null, a number or a flag here must not crash the app
+            s["maintenance"].update(user["maintenance"])
     except (OSError, ValueError):
         pass
     return s
