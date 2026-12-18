@@ -148,9 +148,9 @@ class _Groups:
 
     def add(self, who, msg, ts):
         key = (who, re.sub(r"\d+", "#", msg)[:120])
-        if key in self.groups:
-            return self._count(self.groups[key], ts)
         level, text, action = explain(who, msg)
+        if key in self.groups:               # a later entry can raise a group's level, never hide a serious one
+            return self._count(self.groups[key], ts, level)
         if len(self.groups) < MAX_GROUPS:
             self.groups[key] = {"who": who, "count": 0, "sample": msg, "last": 0, "level": level,
                                 "explanation": text, "action": action}
