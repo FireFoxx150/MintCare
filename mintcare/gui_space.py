@@ -11,7 +11,7 @@ from pathlib import Path
 from gi.repository import Gio, GLib, Gtk, Pango
 
 from .i18n import _, ngettext
-from . import maintenance, pictures, space, tidy
+from . import maintenance, pictures, shred, space, tidy
 from .util import human
 from .widgets import Treemap, describe
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
@@ -34,6 +34,7 @@ class SpacePage:
         self.space_stack.add_titled(self._build_snaps_tab(), "snaps", _("Timeshift snapshots"))
         self.space_stack.add_titled(self._build_olddl_tab(), "olddl", _("Old files"))
         self.space_stack.add_titled(self._build_tidy_tab(), "tidy", _("Tidy up"))
+        self.space_stack.add_titled(self._build_shred_tab(), "shred", _("Secure delete"))
         self.space_stack.connect("notify::visible-child-name",
                                  lambda st, _p: st.get_visible_child_name() == "olddl" and self.load_old_downloads())
         page.pack_start(self.space_stack, False, False, 0)
@@ -632,6 +633,54 @@ class SpacePage:
         c, self.olddl_list = list_card()
         box.pack_start(c, False, False, 0)
         return box
+
+    def _build_shred_tab(self):
+        box = vbox(10)
+        box.pack_start(label(_("Shredding overwrites a file with random data before deleting it. That is not a "
+                               "guarantee: on SSDs, on Btrfs and ZFS, and in Timeshift snapshots, old copies can "
+                               "survive. Nothing here can be undone."), ("faint",), wrap=True), False, False, 0)
+        bar = hbox(8)
+        bar.pack_start(self._btn(_("Shred a file…"), self._shred_file, primary=True,
+                                 icon_name="edit-delete-symbolic"), False, False, 0)
+        bar.pack_start(self._btn(_("Wipe free space…"), self._wipe_free,
+                                 icon_name="drive-harddisk-symbolic"), False, False, 0)
+        box.pack_start(bar, False, False, 0)
+        return box
+
+    def _shred_file(self):
+        d = Gtk.FileChooserDialog(title=_("Choose a file to shred"), transient_for=self,
+                                  action=Gtk.FileChooserAction.OPEN)
+        css(d, "mintcare")
+        d.add_buttons(_("Cancel"), Gtk.ResponseType.CANCEL, _("Choose"), Gtk.ResponseType.OK)
+        resp, path = d.run(), d.get_filename()
+        d.destroy()
+        if resp != Gtk.ResponseType.OK or not path:
+            return
+        name = os.path.basename(path)
+        if os.path.islink(path) or not os.path.isfile(path):
+            self.set_status(_("Only a regular file can be shredded"), bad=True)
+            return
+        if not self.confirm(_('Shred {0}?').format(name),
+                            _('<tt>{0}</tt> will be overwritten and deleted. It <b>cannot be recovered</b>. Copies in '
+                              'Timeshift snapshots are not removed.').format(GLib.markup_escape_text(path))):
+            return
+        steps = [("shred", _("Shred {0}").format(name), shred.shred_script(path))]
+        self.in_thread(_("Shredding {0}…").format(name), lambda: self.execute([], steps, _("Shred {0}").format(name)),
+                       lambda res: self.notify_done(res or {}, _("Shred {0}").format(name)))
+
+    def _wipe_free(self):
+        path = self._pick_folder(_("Choose a folder on the disk to wipe"))
+        if not path:
+            return
+        if not self.confirm(_("Wipe the free space on this disk?"),
+                            _('This fills all free space on the disk that holds <tt>{0}</tt> with random data for a '
+                              'while, then deletes the filler. Other programs may fail while the disk is full, and a '
+                              'large disk can take hours. On SSDs, deleted data may still be recoverable.').format(
+                                  GLib.markup_escape_text(path))):
+            return
+        steps = [("wipe", _("Wipe free space"), shred.wipe_free_script(path))]
+        self.in_thread(_("Wiping free space…"), lambda: self.execute([], steps, _("Wipe free space")),
+                       lambda res: self.notify_done(res or {}, _("Wipe free space")))
 
     def _choose_old_folder(self):
         path = self._pick_folder(_("Choose a folder to check"), self.olddl_folder)
