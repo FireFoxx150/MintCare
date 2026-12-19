@@ -378,7 +378,7 @@ def import_settings(path):
     """Apply saved settings; return the tweak ids to select (they still need Apply on Optimise)."""
     from . import autostart, maintenance, tweaks
     data = json.loads(Path(path).read_text())
-    if "mintcare" not in data:
+    if not isinstance(data, dict) or "mintcare" not in data or not isinstance(data.get("settings", {}), dict):
         raise ValueError(_("This isn't a MintCare settings file"))
     st = maintenance.load_settings()
     report_folder = st.get("maintenance", {}).get("report_folder", "")    # a folder on this computer: never taken from the file
