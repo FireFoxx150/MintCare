@@ -16,9 +16,9 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from .i18n import _
-from . import STATE_DIR
+from . import STATE_DIR, cleaner
 from .util import (cpu_vendor, has_cmd, has_ssd, is_laptop, pkg_installed, q, read,
-                   sysctl, unit_enabled, unit_active, out)
+                   sysctl, unit_enabled, unit_active, out, run)
 
 MARKERS = Path(STATE_DIR) / "applied"
 # Per-user tweaks (desktop settings) run as you and keep their markers in your own state folder
@@ -310,6 +310,34 @@ def _gamemode_ini():
 
 
 ESSENTIALS = ["build-essential", "curl", "git", "htop", "btop", "unzip", "fastfetch"]
+
+
+LOGOFF_UNITS = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "systemd" / "user"
+
+
+def _logoff_tweak(bid, name, dirs, procs):
+    """Empty one browser's cache when your session ends. A user service: its stop step runs at logout.
+    Undo removes the script first, so a service still loaded in this session does nothing at logout."""
+    unit, script = f"mintcare-logoff-{bid}.service", USER_STATE / "logoff" / f"{bid}.sh"
+    unit_path = LOGOFF_UNITS / unit
+    stop = f"/bin/sh -c \"test -f '{script}' && sh '{script}'; true\""
+    unit_text = ("[Unit]\nDescription=MintCare: clear the " + name + " cache at logoff\n"
+                 "PartOf=graphical-session.target\nAfter=graphical-session.target\n\n"
+                 "[Service]\nType=oneshot\nRemainAfterExit=yes\nExecStart=/bin/true\n"
+                 "ExecStop=" + stop.replace("%", "%%") + "\n\n"
+                 "[Install]\nWantedBy=graphical-session.target\n")
+    apply = (f"mkdir -p {q(str(script.parent))} {q(str(LOGOFF_UNITS))}\n"
+             f"printf '%s\\n' {q(cleaner._browser_script(dirs, procs, name))} > {q(str(script))}\n"
+             f"printf '%s' {q(unit_text)} > {q(str(unit_path))}\n"
+             f"systemctl --user daemon-reload\nsystemctl --user enable {q(unit)}")
+    revert = (f"systemctl --user disable {q(unit)}\nrm -f {q(str(script))} {q(str(unit_path))}\n"
+              "systemctl --user daemon-reload")
+    return Tweak(
+        f"logoff-{bid}", _("Clear {0} cache at logoff").format(name), _("Privacy"),
+        _("Empties {0}'s disk cache each time you log out. Browsing history, cookies and logins are kept. "
+          "Skipped while the browser is still open.").format(name),
+        lambda: run(["systemctl", "--user", "is-enabled", unit])[0] == 0, apply, revert, user=True,
+        available=lambda: has_cmd("systemctl") and any((Path.home() / d).exists() for d in dirs))
 
 
 TWEAKS = [
@@ -656,6 +684,26 @@ echo powersupersave > {ASPM_POLICY} 2>/dev/null || echo powersave > {ASPM_POLICY
         _("Lets full-screen games and videos draw straight to the screen, which raises frame rates and cuts "
           "input lag. Some videos may tear slightly."),
         [("org.cinnamon.muffin", "unredirect-fullscreen-windows", "true")]),
+    # ---------------------------------------------------------------- Privacy
+    gsettings_tweak(
+        "priv-recent", _("Don't remember recent files"), _("Privacy"),
+        _("Stops the desktop keeping a list of files you opened recently. The list you already have stays; "
+          "undo restores this setting."),
+        [("org.cinnamon.desktop.privacy", "remember-recent-files", "false")], recommended=True),
+    gsettings_tweak(
+        "priv-app-usage", _("Don't record which apps you use"), _("Privacy"),
+        _("Stops the desktop recording how often you open each app, where the desktop reads this setting."),
+        [("org.gnome.desktop.privacy", "remember-app-usage", "false")], recommended=True),
+    gsettings_tweak(
+        "priv-reports", _("Don't send problem reports"), _("Privacy"),
+        _("Stops the desktop sending technical problem reports where it can. Nothing is sent without asking "
+          "anyway, so this only makes sure."),
+        [("org.gnome.desktop.privacy", "report-technical-problems", "false")], recommended=True),
+    gsettings_tweak(
+        "priv-usage", _("Don't send software usage statistics"), _("Privacy"),
+        _("Stops the desktop sending anonymous software usage statistics where it can."),
+        [("org.gnome.desktop.privacy", "send-software-usage-stats", "false")], recommended=True),
+    *[_logoff_tweak(bid, name, dirs, procs) for bid, name, dirs, procs in cleaner.BROWSERS],
 ]
 
 BY_ID = {t.id: t for t in TWEAKS}
@@ -686,6 +734,10 @@ PROFILES = [
     Profile("laptop", _("Laptop battery"), "battery-good-symbolic",
             _("Everyday tweaks plus charge limiting, power saver on battery and PCIe power saving."),
             _BASE + ["tlpconflict", "chargelimit", "autopower", "aspm", "dirty"]),
+    Profile("privacy", _("Privacy"), "security-high-symbolic",
+            _("Stops the desktop keeping recent-file and app-usage history and sending problem reports or "
+              "usage statistics. Each step can be undone."),
+            ["priv-recent", "priv-app-usage", "priv-reports", "priv-usage"]),
     Profile("developer", _("Developer"), "utilities-terminal-symbolic",
             _("Everyday tweaks plus large file-watcher limits, Nala and build tools."),
             _BASE + ["inotify", "nala", "essentials"]),

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 00:07+0000\n"
+"POT-Creation-Date: 2026-12-19 00:40+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Italian\n"
@@ -538,7 +538,7 @@ msgstr "Timeshift non ha un dispositivo di backup selezionato"
 msgid "Timeshift is configured but no automatic schedule is set"
 msgstr "Timeshift è configurato ma senza pianificazione automatica"
 
-#: mintcare/checks.py:303 mintcare/gui_space.py:701
+#: mintcare/checks.py:303 mintcare/gui_space.py:750
 msgid "Open Timeshift"
 msgstr "Apri Timeshift"
 
@@ -601,7 +601,7 @@ msgstr "Il driver proprietario NVIDIA è caricato"
 msgid "NVIDIA GPU is using the open 'nouveau' driver (slow, no CUDA)"
 msgstr "La GPU NVIDIA usa il driver libero 'nouveau' (lento, senza CUDA)"
 
-#: mintcare/checks.py:356 mintcare/checks.py:358
+#: mintcare/checks.py:356 mintcare/checks.py:358 mintcare/gui_software.py:118
 msgid "Open Driver Manager"
 msgstr "Apri Gestore driver"
 
@@ -1086,8 +1086,8 @@ msgstr "Connessione a Internet"
 
 #: mintcare/checks.py:689 mintcare/checks.py:690 mintcare/checks.py:691
 #: mintcare/checks.py:692 mintcare/checks.py:693 mintcare/gui.py:590
-#: mintcare/gui_troubleshoot.py:25 mintcare/tweaks.py:318
-#: mintcare/tweaks.py:328 mintcare/tweaks.py:339
+#: mintcare/gui_troubleshoot.py:25 mintcare/tweaks.py:346
+#: mintcare/tweaks.py:356 mintcare/tweaks.py:367
 msgid "Network"
 msgstr "Rete"
 
@@ -1095,7 +1095,7 @@ msgstr "Rete"
 msgid "DNS resolution"
 msgstr "Risoluzione DNS"
 
-#: mintcare/checks.py:691 mintcare/tweaks.py:318
+#: mintcare/checks.py:691 mintcare/tweaks.py:346
 msgid "TCP BBR congestion control"
 msgstr "Controllo di congestione TCP BBR"
 
@@ -1156,8 +1156,8 @@ msgstr "Spazio su disco"
 
 #: mintcare/checks.py:703 mintcare/checks.py:704 mintcare/checks.py:705
 #: mintcare/checks.py:706 mintcare/checks.py:707 mintcare/checks.py:708
-#: mintcare/tweaks.py:391 mintcare/tweaks.py:398 mintcare/tweaks.py:413
-#: mintcare/tweaks.py:484
+#: mintcare/tweaks.py:419 mintcare/tweaks.py:426 mintcare/tweaks.py:441
+#: mintcare/tweaks.py:512
 msgid "Storage"
 msgstr "Archiviazione"
 
@@ -1182,8 +1182,8 @@ msgid "Personal file backup"
 msgstr "Backup dei file personali"
 
 #: mintcare/checks.py:709 mintcare/checks.py:710 mintcare/gui.py:589
-#: mintcare/report.py:58 mintcare/tweaks.py:357 mintcare/tweaks.py:375
-#: mintcare/tweaks.py:381
+#: mintcare/report.py:58 mintcare/tweaks.py:385 mintcare/tweaks.py:403
+#: mintcare/tweaks.py:409
 msgid "Memory"
 msgstr "Memoria"
 
@@ -1236,8 +1236,8 @@ msgstr "Firewall"
 
 #: mintcare/checks.py:718 mintcare/checks.py:719 mintcare/checks.py:720
 #: mintcare/checks.py:721 mintcare/checks.py:722 mintcare/gui.py:37
-#: mintcare/gui.py:98 mintcare/gui_security.py:22 mintcare/tweaks.py:445
-#: mintcare/tweaks.py:452 mintcare/tweaks.py:460 mintcare/tweaks.py:466
+#: mintcare/gui.py:98 mintcare/gui_security.py:22 mintcare/tweaks.py:473
+#: mintcare/tweaks.py:480 mintcare/tweaks.py:488 mintcare/tweaks.py:494
 msgid "Security"
 msgstr "Sicurezza"
 
@@ -1673,7 +1673,7 @@ msgstr "Internet e rete locale"
 msgid "Network access"
 msgstr "Accesso alla rete"
 
-#: mintcare/flatpaks.py:22 mintcare/gui_space.py:47
+#: mintcare/flatpaks.py:22 mintcare/gui_space.py:48
 msgid "Home folder"
 msgstr "Cartella home"
 
@@ -2223,9 +2223,10 @@ msgstr "Ricorda la scelta"
 #: mintcare/gui.py:1386 mintcare/gui.py:1440 mintcare/gui_backup.py:124
 #: mintcare/gui_backup.py:405 mintcare/gui_backup.py:418
 #: mintcare/gui_log.py:147 mintcare/gui_processes.py:225
-#: mintcare/gui_processes.py:261 mintcare/gui_space.py:97
-#: mintcare/gui_space.py:374 mintcare/gui_space.py:425
-#: mintcare/gui_startup.py:84 mintcare/gui_startup.py:301
+#: mintcare/gui_processes.py:261 mintcare/gui_space.py:98
+#: mintcare/gui_space.py:375 mintcare/gui_space.py:426
+#: mintcare/gui_space.py:654 mintcare/gui_startup.py:84
+#: mintcare/gui_startup.py:301
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -2282,7 +2283,7 @@ msgstr "Impossibile aprire {0}: {1}"
 msgid "Restore selected"
 msgstr "Ripristina selezionati"
 
-#: mintcare/gui.py:1284
+#: mintcare/gui.py:1284 mintcare/gui_space.py:654
 msgid "Choose"
 msgstr "Scegli"
 
@@ -2420,7 +2421,7 @@ msgstr "Rapporto sullo stato esportato ({0})"
 msgid "Health report saved: {0}"
 msgstr "Rapporto sullo stato salvato: {0}"
 
-#: mintcare/gui.py:1512 mintcare/maintenance.py:413
+#: mintcare/gui.py:1512 mintcare/maintenance.py:416
 #, python-brace-format
 msgid "Report saved: {0}"
 msgstr "Rapporto salvato: {0}"
@@ -2593,7 +2594,7 @@ msgstr "Scegli disco…"
 msgid "Folders"
 msgstr "Cartelle"
 
-#: mintcare/gui_backup.py:89 mintcare/gui_space.py:351
+#: mintcare/gui_backup.py:89 mintcare/gui_space.py:352
 msgid "Add folder…"
 msgstr "Aggiungi cartella…"
 
@@ -2636,7 +2637,7 @@ msgstr ""
 "Conserva copie giornaliere, settimanali e mensili (7 giorni, 4 settimane, 12 "
 "mesi) invece"
 
-#: mintcare/gui_backup.py:140 mintcare/gui_space.py:690
+#: mintcare/gui_backup.py:140 mintcare/gui_space.py:739
 msgid "SNAPSHOTS"
 msgstr "SNAPSHOT"
 
@@ -2879,7 +2880,7 @@ msgstr "Ripristino terminato con {0} problema/i — vedi il Registro attività"
 msgid "Restore finished"
 msgstr "Ripristino terminato"
 
-#: mintcare/gui_backup.py:318 mintcare/gui_space.py:800
+#: mintcare/gui_backup.py:318 mintcare/gui_space.py:849
 msgid "Restoring…"
 msgstr "Ripristino…"
 
@@ -2972,7 +2973,7 @@ msgid "SELECTED TO REMOVE"
 msgstr "SELEZIONATO PER LA RIMOZIONE"
 
 #: mintcare/gui_clean.py:48 mintcare/gui_dashboard.py:311
-#: mintcare/gui_space.py:262
+#: mintcare/gui_space.py:263
 msgid "Scanning…"
 msgstr "Scansione…"
 
@@ -3095,7 +3096,7 @@ msgstr "Pulizia"
 msgid "Freed {0}"
 msgstr "{0} liberati"
 
-#: mintcare/gui_clean.py:233 mintcare/gui_space.py:846
+#: mintcare/gui_clean.py:233 mintcare/gui_space.py:895
 #, python-brace-format
 msgid "Freed {0} on /"
 msgstr "{0} liberati su /"
@@ -3307,7 +3308,7 @@ msgid "Down"
 msgstr "Ricezione"
 
 #: mintcare/gui_dashboard.py:325 mintcare/gui_processes.py:52
-#: mintcare/gui_space.py:61
+#: mintcare/gui_space.py:62
 msgid "Up"
 msgstr "Invio"
 
@@ -3329,8 +3330,8 @@ msgstr ""
 "cosa ha cambiato in <tt>/var/lib/mintcare</tt>, quindi ogni ottimizzazione "
 "può essere disattivata dalla pagina Ottimizza."
 
-#: mintcare/gui_dashboard.py:396 mintcare/report.py:55 mintcare/tweaks.py:649
-#: mintcare/tweaks.py:655
+#: mintcare/gui_dashboard.py:396 mintcare/report.py:55 mintcare/tweaks.py:677
+#: mintcare/tweaks.py:683
 msgid "Desktop"
 msgstr "Desktop"
 
@@ -4501,7 +4502,7 @@ msgstr "Controllo pianificato attivato"
 msgid "Scheduled check-up turned off"
 msgstr "Controllo pianificato disattivato"
 
-#: mintcare/gui_maintenance.py:303 mintcare/maintenance.py:416
+#: mintcare/gui_maintenance.py:303 mintcare/maintenance.py:419
 #, python-brace-format
 msgid "Scheduled check-up: {0}"
 msgstr "Controllo pianificato: {0}"
@@ -5202,7 +5203,7 @@ msgstr ""
 msgid "Identify programs"
 msgstr "Identifica programmi"
 
-#: mintcare/gui_security.py:33 mintcare/tweaks.py:445
+#: mintcare/gui_security.py:33 mintcare/tweaks.py:473
 msgid "Firewall (UFW)"
 msgstr "Firewall (UFW)"
 
@@ -5474,7 +5475,7 @@ msgstr[0] "{0} nome di file non è stato analizzato perché contiene un a capo."
 msgstr[1] ""
 "{0} nomi di file non sono stati analizzati perché contengono a capo."
 
-#: mintcare/gui_security.py:345 mintcare/gui_space.py:473
+#: mintcare/gui_security.py:345 mintcare/gui_space.py:474
 msgid "Cancelled."
 msgstr "Annullato."
 
@@ -5641,63 +5642,120 @@ msgstr ""
 "Sorgenti software per i mirror. Verifica sorgenti esegue apt-get update e "
 "registra gli errori."
 
-#: mintcare/gui_software.py:57
+#: mintcare/gui_software.py:53
+msgid "SNAP PACKAGES"
+msgstr "PACCHETTI SNAP"
+
+#: mintcare/gui_software.py:58
+msgid "DRIVERS"
+msgstr "DRIVER"
+
+#: mintcare/gui_software.py:67
 #, python-brace-format
 msgid "You have MintCare {0}. "
 msgstr "Hai MintCare {0}. "
 
-#: mintcare/gui_software.py:58
+#: mintcare/gui_software.py:68
 msgid "Press Check now to look for a newer version on GitHub."
 msgstr "Premi Controlla ora per cercare una versione più recente su GitHub."
 
-#: mintcare/gui_software.py:66
+#: mintcare/gui_software.py:76
 #, python-brace-format
 msgid "<b>MintCare {0} is available</b> (released {1}). You have {2}."
 msgstr "<b>MintCare {0} è disponibile</b> (pubblicato il {1}). Hai {2}."
 
-#: mintcare/gui_software.py:67
+#: mintcare/gui_software.py:77
 #, python-brace-format
 msgid "  <small>Checked at {0}.</small>"
 msgstr "  <small>Controllato alle {0}.</small>"
 
-#: mintcare/gui_software.py:67
+#: mintcare/gui_software.py:77
 #, python-brace-format
 msgid "You have the latest version, <b>{0}</b>."
 msgstr "Hai l'ultima versione, <b>{0}</b>."
 
-#: mintcare/gui_software.py:85
+#: mintcare/gui_software.py:99
+msgid "No old snap versions to remove"
+msgstr "Nessuna vecchia versione di Snap da rimuovere"
+
+#: mintcare/gui_software.py:102
+#, python-brace-format
+msgid "{0} old version is kept by snapd after updates"
+msgid_plural "{0} old versions are kept by snapd after updates"
+msgstr[0] "snapd conserva {0} vecchia versione dopo gli aggiornamenti"
+msgstr[1] "snapd conserva {0} vecchie versioni dopo gli aggiornamenti"
+
+#: mintcare/gui_software.py:105
+msgid "Remove old versions"
+msgstr "Rimuovi le vecchie versioni"
+
+#: mintcare/gui_software.py:111
+msgid "Every device has its recommended driver installed"
+msgstr "Ogni dispositivo ha installato il driver consigliato"
+
+#: mintcare/gui_software.py:115
+msgid "A device"
+msgstr "Un dispositivo"
+
+#: mintcare/gui_software.py:115
+#, python-brace-format
+msgid "{0} can use {1}"
+msgstr "{0} può usare {1}"
+
+#: mintcare/gui_software.py:116
+msgid "Not installed yet"
+msgstr "Non ancora installato"
+
+#: mintcare/gui_software.py:122
+#, python-brace-format
+msgid "Remove {0} old snap version?"
+msgid_plural "Remove {0} old snap versions?"
+msgstr[0] "Rimuovere {0} vecchia versione di Snap?"
+msgstr[1] "Rimuovere {0} vecchie versioni di Snap?"
+
+#: mintcare/gui_software.py:124
+msgid ""
+"These are disabled copies that snapd keeps after updates. Removing them "
+"frees space; they can't be restored from here."
+msgstr "Sono copie disattivate che snapd conserva dopo gli aggiornamenti. Rimuoverle libera spazio; da qui non possono essere ripristinate."
+
+#: mintcare/gui_software.py:128
+msgid "Removing old snap versions…"
+msgstr "Rimozione delle vecchie versioni di Snap…"
+
+#: mintcare/gui_software.py:137
 #, python-brace-format
 msgid " · last tested {0}"
 msgstr " · ultima verifica {0}"
 
-#: mintcare/gui_software.py:86
+#: mintcare/gui_software.py:138
 #, python-brace-format
 msgid "SOFTWARE SOURCES ({0}, {1} with problems){2}"
 msgstr "SORGENTI SOFTWARE ({0}, {1} con problemi){2}"
 
-#: mintcare/gui_software.py:114 mintcare/gui_startup.py:183
+#: mintcare/gui_software.py:166 mintcare/gui_startup.py:183
 msgid "Disable"
 msgstr "Disattiva"
 
-#: mintcare/gui_software.py:114 mintcare/gui_startup.py:183
+#: mintcare/gui_software.py:166 mintcare/gui_startup.py:183
 msgid "Enable"
 msgstr "Attiva"
 
-#: mintcare/gui_software.py:124 mintcare/gui_startup.py:278
+#: mintcare/gui_software.py:176 mintcare/gui_startup.py:278
 #, python-brace-format
 msgid "Disable {0}?"
 msgstr "Disattivare {0}?"
 
-#: mintcare/gui_software.py:124 mintcare/gui_startup.py:278
+#: mintcare/gui_software.py:176 mintcare/gui_startup.py:278
 #, python-brace-format
 msgid "Enable {0}?"
 msgstr "Attivare {0}?"
 
-#: mintcare/gui_software.py:125
+#: mintcare/gui_software.py:177
 msgid "Packages from this source will get updates again."
 msgstr "I pacchetti di questa sorgente riceveranno di nuovo aggiornamenti."
 
-#: mintcare/gui_software.py:126
+#: mintcare/gui_software.py:178
 msgid ""
 "apt will stop installing and updating packages from this source. Installed "
 "packages stay installed. You can enable it again here."
@@ -5705,7 +5763,7 @@ msgstr ""
 "apt smetterà di installare e aggiornare i pacchetti di questa sorgente. I "
 "pacchetti installati restano installati. Puoi riattivarla qui."
 
-#: mintcare/gui_software.py:128
+#: mintcare/gui_software.py:180
 #, python-brace-format
 msgid ""
 "\n"
@@ -5716,15 +5774,15 @@ msgstr ""
 "\n"
 "Prima viene fatta una copia di <tt>{0}</tt> in /var/lib/mintcare."
 
-#: mintcare/gui_software.py:134
+#: mintcare/gui_software.py:186
 msgid "Software source"
 msgstr "Sorgente software"
 
-#: mintcare/gui_software.py:137
+#: mintcare/gui_software.py:189
 msgid "Updating software sources…"
 msgstr "Aggiornamento delle sorgenti software…"
 
-#: mintcare/gui_software.py:141
+#: mintcare/gui_software.py:193
 msgid ""
 "\n"
 "━━━ Testing software sources (apt-get update) ━━━"
@@ -5732,25 +5790,25 @@ msgstr ""
 "\n"
 "━━━ Verifica delle sorgenti software (apt-get update) ━━━"
 
-#: mintcare/gui_software.py:154
+#: mintcare/gui_software.py:206
 msgid "Source test was cancelled or failed"
 msgstr "La verifica delle sorgenti è stata annullata o non è riuscita"
 
-#: mintcare/gui_software.py:157
+#: mintcare/gui_software.py:209
 msgid "All software sources downloaded fine"
 msgstr "Tutte le sorgenti software sono state scaricate correttamente"
 
-#: mintcare/gui_software.py:157
+#: mintcare/gui_software.py:209
 #, python-brace-format
 msgid "Tested sources: {0} error(s)"
 msgstr "Sorgenti verificate: {0} errore/i"
 
-#: mintcare/gui_software.py:159
+#: mintcare/gui_software.py:211
 #, python-brace-format
 msgid "Tested software sources: {0} error(s)"
 msgstr "Sorgenti software verificate: {0} errore/i"
 
-#: mintcare/gui_software.py:162
+#: mintcare/gui_software.py:214
 msgid "Testing software sources…"
 msgstr "Verifica delle sorgenti software…"
 
@@ -5784,124 +5842,128 @@ msgstr "File vecchi"
 msgid "Tidy up"
 msgstr "Pulizia"
 
-#: mintcare/gui_space.py:49
+#: mintcare/gui_space.py:37
+msgid "Secure delete"
+msgstr "Eliminazione sicura"
+
+#: mintcare/gui_space.py:50
 msgid "Whole system"
 msgstr "Intero sistema"
 
-#: mintcare/gui_space.py:51 mintcare/gui_space.py:628
+#: mintcare/gui_space.py:52 mintcare/gui_space.py:629
 msgid "Choose folder…"
 msgstr "Scegli cartella…"
 
-#: mintcare/gui_space.py:71
+#: mintcare/gui_space.py:72
 msgid "Click a folder to look inside it. Hover for details."
 msgstr ""
 "Fai clic su una cartella per vederne il contenuto. Passa sopra per i "
 "dettagli."
 
-#: mintcare/gui_space.py:75
+#: mintcare/gui_space.py:76
 msgid "LARGEST FILES"
 msgstr "FILE PIÙ GRANDI"
 
-#: mintcare/gui_space.py:78
+#: mintcare/gui_space.py:79
 msgid "File type"
 msgstr "Tipo di file"
 
-#: mintcare/gui_space.py:79
+#: mintcare/gui_space.py:80
 msgid "All types"
 msgstr "Tutti i tipi"
 
-#: mintcare/gui_space.py:79 mintcare/gui_space.py:659
+#: mintcare/gui_space.py:80 mintcare/gui_space.py:708
 msgid "Pictures"
 msgstr "Immagini"
 
-#: mintcare/gui_space.py:79 mintcare/gui_space.py:659
+#: mintcare/gui_space.py:80 mintcare/gui_space.py:708
 msgid "Videos"
 msgstr "Video"
 
-#: mintcare/gui_space.py:80 mintcare/gui_space.py:659
+#: mintcare/gui_space.py:81 mintcare/gui_space.py:708
 msgid "Archives"
 msgstr "Archivi compressi"
 
-#: mintcare/gui_space.py:80 mintcare/gui_space.py:660
+#: mintcare/gui_space.py:81 mintcare/gui_space.py:709
 msgid "Disk images"
 msgstr "Immagini disco"
 
-#: mintcare/gui_space.py:80 mintcare/gui_space.py:659
+#: mintcare/gui_space.py:81 mintcare/gui_space.py:708
 msgid "Music"
 msgstr "Musica"
 
-#: mintcare/gui_space.py:81 mintcare/gui_space.py:660
+#: mintcare/gui_space.py:82 mintcare/gui_space.py:709
 msgid "Other"
 msgstr "Altro"
 
-#: mintcare/gui_space.py:94
+#: mintcare/gui_space.py:95
 msgid "Choose a folder to analyse"
 msgstr "Scegli una cartella da analizzare"
 
-#: mintcare/gui_space.py:97
+#: mintcare/gui_space.py:98
 msgid "Analyse"
 msgstr "Analizza"
 
-#: mintcare/gui_space.py:107
+#: mintcare/gui_space.py:108
 #, python-brace-format
 msgid "Scanning {0} …"
 msgstr "Scansione di {0} …"
 
-#: mintcare/gui_space.py:111
+#: mintcare/gui_space.py:112
 msgid "{0:,} files · {1}"
 msgstr "{0:,} file · {1}"
 
-#: mintcare/gui_space.py:116
+#: mintcare/gui_space.py:117
 msgid "Scan failed"
 msgstr "Scansione non riuscita"
 
-#: mintcare/gui_space.py:120
+#: mintcare/gui_space.py:121
 msgid " (unreadable system folders skipped)"
 msgstr " (cartelle di sistema illeggibili saltate)"
 
-#: mintcare/gui_space.py:121
+#: mintcare/gui_space.py:122
 msgid "{0:,} files · {1}{2}"
 msgstr "{0:,} file · {1}{2}"
 
-#: mintcare/gui_space.py:135
+#: mintcare/gui_space.py:136
 msgid "file"
 msgstr "file"
 
-#: mintcare/gui_space.py:135
+#: mintcare/gui_space.py:136
 msgid "{0:,} files"
 msgstr "{0:,} file"
 
-#: mintcare/gui_space.py:140
+#: mintcare/gui_space.py:141
 msgid "(smaller items)"
 msgstr "(elementi più piccoli)"
 
-#: mintcare/gui_space.py:168
+#: mintcare/gui_space.py:169
 #, python-brace-format
 msgid "LARGEST FILES IN {0} ({1})"
 msgstr "FILE PIÙ GRANDI IN {0} ({1})"
 
-#: mintcare/gui_space.py:171
+#: mintcare/gui_space.py:172
 msgid "No files over 50 MB here."
 msgstr "Nessun file sopra i 50 MB qui."
 
-#: mintcare/gui_space.py:184
+#: mintcare/gui_space.py:185
 #, python-brace-format
 msgid "Modified {0} · {1}"
 msgstr "Modificato {0} · {1}"
 
-#: mintcare/gui_space.py:186 mintcare/gui_space.py:666
+#: mintcare/gui_space.py:187 mintcare/gui_space.py:715
 msgid "Trash"
 msgstr "Cestino"
 
-#: mintcare/gui_space.py:188 mintcare/gui_space.py:665
+#: mintcare/gui_space.py:189 mintcare/gui_space.py:714
 msgid "Show"
 msgstr "Mostra"
 
-#: mintcare/gui_space.py:198 mintcare/gui_space.py:672
+#: mintcare/gui_space.py:199 mintcare/gui_space.py:721
 msgid "Move to Trash?"
 msgstr "Spostare nel cestino?"
 
-#: mintcare/gui_space.py:199 mintcare/gui_space.py:672
+#: mintcare/gui_space.py:200 mintcare/gui_space.py:721
 #, python-brace-format
 msgid ""
 "<tt>{0}</tt>\n"
@@ -5912,28 +5974,28 @@ msgstr ""
 "\n"
 "{1} — puoi ripristinarlo dal cestino finché non lo svuoti."
 
-#: mintcare/gui_space.py:204 mintcare/gui_space.py:332
-#: mintcare/gui_space.py:678
+#: mintcare/gui_space.py:205 mintcare/gui_space.py:333
+#: mintcare/gui_space.py:727
 #, python-brace-format
 msgid "Could not trash {0}: {1}"
 msgstr "Impossibile spostare {0} nel cestino: {1}"
 
-#: mintcare/gui_space.py:205 mintcare/gui_space.py:679
+#: mintcare/gui_space.py:206 mintcare/gui_space.py:728
 msgid "Could not move to Trash"
 msgstr "Impossibile spostare nel cestino"
 
-#: mintcare/gui_space.py:207
+#: mintcare/gui_space.py:208
 #, python-brace-format
 msgid "Moved to Trash: {0} ({1})"
 msgstr "Spostato nel cestino: {0} ({1})"
 
-#: mintcare/gui_space.py:209 mintcare/gui_space.py:681
-#: mintcare/gui_space.py:682
+#: mintcare/gui_space.py:210 mintcare/gui_space.py:730
+#: mintcare/gui_space.py:731
 #, python-brace-format
 msgid "Moved {0} to the Trash"
 msgstr "{0} spostato nel cestino"
 
-#: mintcare/gui_space.py:236
+#: mintcare/gui_space.py:237
 msgid ""
 "Finds folders with nothing in them, and pictures or PDFs whose name doesn't "
 "match what they contain. Searches the folders chosen on the Duplicates tab."
@@ -5941,15 +6003,15 @@ msgstr ""
 "Trova cartelle vuote e immagini o PDF il cui nome non corrisponde al "
 "contenuto. Controlla le cartelle scelte nella scheda Duplicati."
 
-#: mintcare/gui_space.py:239
+#: mintcare/gui_space.py:240
 msgid "Scan"
 msgstr "Cerca"
 
-#: mintcare/gui_space.py:249
+#: mintcare/gui_space.py:250
 msgid "Move selected folders to Trash"
 msgstr "Sposta la selezione nel Cestino"
 
-#: mintcare/gui_space.py:278
+#: mintcare/gui_space.py:279
 msgid ""
 "Found {0:,} empty folder(s) and {1:,} file(s) whose name doesn't match their "
 "contents."
@@ -5957,26 +6019,26 @@ msgstr ""
 "Trovate {0:,} cartella/e vuota/e e {1:,} file il cui nome non corrisponde al "
 "contenuto."
 
-#: mintcare/gui_space.py:299
+#: mintcare/gui_space.py:300
 #, python-brace-format
 msgid "{0} ends in {1}, but its contents are: {2}. Rename it if that's right."
 msgstr "{0} termina con {1}, ma il contenuto è: {2}. Rinominalo se è corretto."
 
-#: mintcare/gui_space.py:309
+#: mintcare/gui_space.py:310
 #, python-brace-format
 msgid "{0} empty folder selected"
 msgid_plural "{0} empty folders selected"
 msgstr[0] "{0} cartella vuota selezionata"
 msgstr[1] "{0} cartelle vuote selezionate"
 
-#: mintcare/gui_space.py:316
+#: mintcare/gui_space.py:317
 #, python-brace-format
 msgid "Move {0} empty folder to the Trash?"
 msgid_plural "Move {0} empty folders to the Trash?"
 msgstr[0] "Spostare {0} cartella vuota nel Cestino?"
 msgstr[1] "Spostare {0} cartelle vuote nel Cestino?"
 
-#: mintcare/gui_space.py:318
+#: mintcare/gui_space.py:319
 msgid ""
 "Empty folders hold no files, so nothing is lost. They can be restored from "
 "the Trash."
@@ -5984,64 +6046,64 @@ msgstr ""
 "Le cartelle vuote non contengono file, quindi non si perde nulla. Possono "
 "essere ripristinate dal Cestino."
 
-#: mintcare/gui_space.py:328
+#: mintcare/gui_space.py:329
 #, python-brace-format
 msgid "Moved empty folder to Trash: {0}"
 msgstr "Cartella vuota spostata nel Cestino: {0}"
 
-#: mintcare/gui_space.py:330
+#: mintcare/gui_space.py:331
 msgid "Moved {0:,} empty folder(s) to the Trash"
 msgstr "Spostate {0:,} cartella/e vuota/e nel Cestino"
 
-#: mintcare/gui_space.py:336
+#: mintcare/gui_space.py:337
 msgid "Moved {0:,} empty folder(s) to the Trash."
 msgstr "Spostate {0:,} cartella/e vuota/e nel Cestino."
 
-#: mintcare/gui_space.py:337
+#: mintcare/gui_space.py:338
 msgid "Could not move the folders to the Trash."
 msgstr "Impossibile spostare le cartelle nel Cestino."
 
-#: mintcare/gui_space.py:346
+#: mintcare/gui_space.py:347
 msgid "Search in:"
 msgstr "Cerca in:"
 
-#: mintcare/gui_space.py:350
+#: mintcare/gui_space.py:351
 msgid "Reset"
 msgstr "Ripristina"
 
-#: mintcare/gui_space.py:355
+#: mintcare/gui_space.py:356
 msgid "Look for"
 msgstr "Cerca"
 
-#: mintcare/gui_space.py:357
+#: mintcare/gui_space.py:358
 msgid "Exact copies or similar pictures"
 msgstr "Copie esatte o immagini simili"
 
-#: mintcare/gui_space.py:358
+#: mintcare/gui_space.py:359
 msgid "Exact copies"
 msgstr "Copie esatte"
 
-#: mintcare/gui_space.py:359
+#: mintcare/gui_space.py:360
 msgid "Similar pictures"
 msgstr "Immagini simili"
 
-#: mintcare/gui_space.py:363
+#: mintcare/gui_space.py:364
 msgid "Ignore files smaller than"
 msgstr "Ignora i file più piccoli di"
 
-#: mintcare/gui_space.py:365
+#: mintcare/gui_space.py:366
 msgid "Smallest file to compare"
 msgstr "File più piccolo da confrontare"
 
-#: mintcare/gui_space.py:370
+#: mintcare/gui_space.py:371
 msgid "Include hidden files and folders"
 msgstr "Includi file e cartelle nascosti"
 
-#: mintcare/gui_space.py:383 mintcare/gui_space.py:385
+#: mintcare/gui_space.py:384 mintcare/gui_space.py:386
 msgid "Find duplicates"
 msgstr "Trova duplicati"
 
-#: mintcare/gui_space.py:394 mintcare/gui_space.py:493
+#: mintcare/gui_space.py:395 mintcare/gui_space.py:494
 msgid ""
 "Duplicates are compared by content (BLAKE2 hash), not by name. The oldest "
 "copy in each group is kept by default."
@@ -6049,53 +6111,53 @@ msgstr ""
 "I duplicati vengono confrontati per contenuto (hash BLAKE2), non per nome. "
 "Per impostazione predefinita si conserva la copia più vecchia di ogni gruppo."
 
-#: mintcare/gui_space.py:402
+#: mintcare/gui_space.py:403
 msgid "Move selected to Trash"
 msgstr "Sposta la selezione nel cestino"
 
-#: mintcare/gui_space.py:422
+#: mintcare/gui_space.py:423
 msgid "Add a folder to search"
 msgstr "Aggiungi una cartella in cui cercare"
 
-#: mintcare/gui_space.py:425
+#: mintcare/gui_space.py:426
 msgid "Add"
 msgstr "Aggiungi"
 
-#: mintcare/gui_space.py:442
+#: mintcare/gui_space.py:443
 msgid "Listing files…"
 msgstr "Elenco dei file…"
 
-#: mintcare/gui_space.py:453
+#: mintcare/gui_space.py:454
 msgid "Listing pictures… {0:,} found"
 msgstr "Elenco immagini… {0:,} trovate"
 
-#: mintcare/gui_space.py:456
+#: mintcare/gui_space.py:457
 msgid "Comparing pictures… {0:,} of {1:,}"
 msgstr "Confronto immagini… {0:,} di {1:,}"
 
-#: mintcare/gui_space.py:460
+#: mintcare/gui_space.py:461
 msgid "Listing files… {0:,} candidates"
 msgstr "Elenco dei file… {0:,} candidati"
 
-#: mintcare/gui_space.py:463
+#: mintcare/gui_space.py:464
 #, python-brace-format
 msgid "Comparing contents… {0} of up to {1}"
 msgstr "Confronto dei contenuti… {0} su un massimo di {1}"
 
-#: mintcare/gui_space.py:478
+#: mintcare/gui_space.py:479
 msgid "Found {0:,} groups of similar pictures — {1} could be freed."
 msgstr ""
 "Trovati {0:,} gruppi di immagini simili — {1} potrebbero essere liberati."
 
-#: mintcare/gui_space.py:479
+#: mintcare/gui_space.py:480
 msgid "Found {0:,} groups of identical files — {1} could be freed."
 msgstr "Trovati {0:,} gruppi di file identici — si potrebbero liberare {1}."
 
-#: mintcare/gui_space.py:481
+#: mintcare/gui_space.py:482
 msgid "No duplicate files found."
 msgstr "Nessun file duplicato trovato."
 
-#: mintcare/gui_space.py:491
+#: mintcare/gui_space.py:492
 msgid ""
 "Pictures are compared by how they look: rotated and mirrored copies match, "
 "but a heavily edited copy may not. The oldest copy in each group is kept by "
@@ -6105,21 +6167,21 @@ msgstr ""
 "corrispondono, ma una copia molto modificata potrebbe non corrispondere. Di "
 "ogni gruppo si conserva per impostazione predefinita la copia più vecchia."
 
-#: mintcare/gui_space.py:516
+#: mintcare/gui_space.py:517
 #, python-brace-format
 msgid "{0} copies · {1} each"
 msgstr "{0} copie · {1} ciascuna"
 
-#: mintcare/gui_space.py:517
+#: mintcare/gui_space.py:518
 #, python-brace-format
 msgid "{0} wasted"
 msgstr "{0} sprecati"
 
-#: mintcare/gui_space.py:541
+#: mintcare/gui_space.py:542
 msgid "oldest"
 msgstr "il più vecchio"
 
-#: mintcare/gui_space.py:547
+#: mintcare/gui_space.py:548
 msgid ""
 "Showing the {0} groups that waste the most space (of {1:,}). Trash these, "
 "then scan again for the rest."
@@ -6127,19 +6189,19 @@ msgstr ""
 "Sono mostrati i {0} gruppi che sprecano più spazio (su {1:,}). Spostali nel "
 "cestino, poi scansiona di nuovo per il resto."
 
-#: mintcare/gui_space.py:566
+#: mintcare/gui_space.py:567
 msgid "{0:,} files selected · {1}"
 msgstr "{0:,} file selezionati · {1}"
 
-#: mintcare/gui_space.py:578
+#: mintcare/gui_space.py:579
 msgid " (a group can't have every copy selected)"
 msgstr " (un gruppo non può avere tutte le copie selezionate)"
 
-#: mintcare/gui_space.py:578
+#: mintcare/gui_space.py:579
 msgid "Nothing selected"
 msgstr "Nulla selezionato"
 
-#: mintcare/gui_space.py:581
+#: mintcare/gui_space.py:582
 #, python-brace-format
 msgid ""
 "\n"
@@ -6150,46 +6212,118 @@ msgstr ""
 "\n"
 "{0} gruppo/i avevano tutte le copie spuntate e verranno saltati."
 
-#: mintcare/gui_space.py:582
+#: mintcare/gui_space.py:583
 msgid "Move {0:,} duplicate file(s) to the Trash?"
 msgstr "Spostare {0:,} file duplicato/i nel cestino?"
 
-#: mintcare/gui_space.py:583
+#: mintcare/gui_space.py:584
 #, python-brace-format
 msgid "Frees {0} once you empty the Trash. One copy of each file is kept."
 msgstr "Libera {0} quando svuoti il cestino. Di ogni file resta una copia."
 
-#: mintcare/gui_space.py:600
+#: mintcare/gui_space.py:601
 #, python-brace-format
 msgid "Moved duplicate to Trash: {0}"
 msgstr "Duplicato spostato nel cestino: {0}"
 
-#: mintcare/gui_space.py:602
+#: mintcare/gui_space.py:603
 msgid "Moved {0:,} duplicate file(s) to the Trash ({1})"
 msgstr "{0:,} file duplicato/i spostato/i nel cestino ({1})"
 
-#: mintcare/gui_space.py:604
+#: mintcare/gui_space.py:605
 #, python-brace-format
 msgid "Could not trash {0}"
 msgstr "Impossibile spostare {0} nel cestino"
 
-#: mintcare/gui_space.py:612
+#: mintcare/gui_space.py:613
 msgid "Moved {0:,} duplicates ({1}) to the Trash"
 msgstr "{0:,} duplicati ({1}) spostati nel cestino"
 
-#: mintcare/gui_space.py:616
+#: mintcare/gui_space.py:617
 msgid "Moving duplicates to the Trash…"
 msgstr "Spostamento dei duplicati nel cestino…"
 
-#: mintcare/gui_space.py:637
+#: mintcare/gui_space.py:639
+msgid ""
+"Shredding overwrites a file with random data before deleting it. That is not "
+"a guarantee: on SSDs, on Btrfs and ZFS, and in Timeshift snapshots, old "
+"copies can survive. Nothing here can be undone."
+msgstr "La distruzione sovrascrive un file con dati casuali prima di eliminarlo. Non è una garanzia: su SSD, con Btrfs e ZFS, e negli snapshot di Timeshift, le vecchie copie possono sopravvivere. Qui non si può annullare nulla."
+
+#: mintcare/gui_space.py:643
+msgid "Shred a file…"
+msgstr "Distruggi un file…"
+
+#: mintcare/gui_space.py:645
+msgid "Wipe free space…"
+msgstr "Cancella lo spazio libero…"
+
+#: mintcare/gui_space.py:651
+msgid "Choose a file to shred"
+msgstr "Scegli un file da distruggere"
+
+#: mintcare/gui_space.py:661
+msgid "Only a regular file can be shredded"
+msgstr "Si può distruggere solo un file normale"
+
+#: mintcare/gui_space.py:663
+#, python-brace-format
+msgid "Shred {0}?"
+msgstr "Distruggere {0}?"
+
+#: mintcare/gui_space.py:664
+#, python-brace-format
+msgid ""
+"<tt>{0}</tt> will be overwritten and deleted. It <b>cannot be recovered</b>. "
+"Copies in Timeshift snapshots are not removed."
+msgstr "<tt>{0}</tt> verrà sovrascritto ed eliminato. <b>Non può essere recuperato</b>. Le copie negli snapshot di Timeshift non vengono rimosse."
+
+#: mintcare/gui_space.py:667 mintcare/gui_space.py:668
+#: mintcare/gui_space.py:669
+#, python-brace-format
+msgid "Shred {0}"
+msgstr "Distruggi {0}"
+
+#: mintcare/gui_space.py:668
+#, python-brace-format
+msgid "Shredding {0}…"
+msgstr "Distruzione di {0}…"
+
+#: mintcare/gui_space.py:672
+msgid "Choose a folder on the disk to wipe"
+msgstr "Scegli una cartella del disco da cancellare"
+
+#: mintcare/gui_space.py:675
+msgid "Wipe the free space on this disk?"
+msgstr "Cancellare lo spazio libero di questo disco?"
+
+#: mintcare/gui_space.py:676
+#, python-brace-format
+msgid ""
+"This fills all free space on the disk that holds <tt>{0}</tt> with random "
+"data for a while, then deletes the filler. Other programs may fail while the "
+"disk is full, and a large disk can take hours. On SSDs, deleted data may "
+"still be recoverable."
+msgstr "Questo riempie tutto lo spazio libero del disco che contiene <tt>{0}</tt> con dati casuali per un po', poi elimina il riempimento. Altri programmi possono non funzionare mentre il disco è pieno, e un disco grande può richiedere ore. Sugli SSD, i dati eliminati potrebbero essere ancora recuperabili."
+
+#: mintcare/gui_space.py:681 mintcare/gui_space.py:682
+#: mintcare/gui_space.py:683
+msgid "Wipe free space"
+msgstr "Cancella spazio libero"
+
+#: mintcare/gui_space.py:682
+msgid "Wiping free space…"
+msgstr "Cancellazione dello spazio libero…"
+
+#: mintcare/gui_space.py:686
 msgid "Choose a folder to check"
 msgstr "Scegli una cartella da controllare"
 
-#: mintcare/gui_space.py:652
+#: mintcare/gui_space.py:701
 msgid "Nothing old and big in this folder."
 msgstr "Nessun file grande e vecchio in questa cartella."
 
-#: mintcare/gui_space.py:656
+#: mintcare/gui_space.py:705
 msgid ""
 "Big files you haven't opened or changed for 3 months. They go to the Trash, "
 "so you can still get them back."
@@ -6197,36 +6331,36 @@ msgstr ""
 "File grandi che non apri né modifichi da 3 mesi. Vanno nel Cestino, quindi "
 "puoi ancora recuperarli."
 
-#: mintcare/gui_space.py:657
+#: mintcare/gui_space.py:706
 #, python-brace-format
 msgid "{0} file, {1}."
 msgid_plural "{0} files, {1}."
 msgstr[0] "{0} file, {1}."
 msgstr[1] "{0} file, {1}."
 
-#: mintcare/gui_space.py:661
+#: mintcare/gui_space.py:710
 msgid "Space by type: "
 msgstr "Spazio per tipo: "
 
-#: mintcare/gui_space.py:667
+#: mintcare/gui_space.py:716
 #, python-brace-format
 msgid "Last used {0}"
 msgstr "Ultimo uso {0}"
 
-#: mintcare/gui_space.py:697
+#: mintcare/gui_space.py:746
 msgid "Delete selected"
 msgstr "Elimina selezionati"
 
-#: mintcare/gui_space.py:699
+#: mintcare/gui_space.py:748
 msgid "Select older MintCare snapshots"
 msgstr "Seleziona gli snapshot di MintCare più vecchi"
 
-#: mintcare/gui_space.py:704 mintcare/gui_space.py:815
-#: mintcare/gui_space.py:823
+#: mintcare/gui_space.py:753 mintcare/gui_space.py:864
+#: mintcare/gui_space.py:872
 msgid "Trust this drive"
 msgstr "Considerare attendibile questo disco"
 
-#: mintcare/gui_space.py:707
+#: mintcare/gui_space.py:756
 msgid ""
 "Snapshots share unchanged files, so deleting one frees only what changed "
 "around it. The newest snapshot is always kept. The select button only ticks "
@@ -6239,52 +6373,52 @@ msgstr ""
 "hai commentato tu. Non viene eliminato nulla finché non premi «Elimina "
 "selezionati»."
 
-#: mintcare/gui_space.py:728
+#: mintcare/gui_space.py:777
 msgid "Schedule: "
 msgstr "Pianificazione: "
 
-#: mintcare/gui_space.py:728
+#: mintcare/gui_space.py:777
 #, python-brace-format
 msgid "{0} (keeps {1})"
 msgstr "{0} (ne conserva {1})"
 
-#: mintcare/gui_space.py:731
+#: mintcare/gui_space.py:780
 msgid "No automatic schedule."
 msgstr "Nessuna pianificazione automatica."
 
-#: mintcare/gui_space.py:733
+#: mintcare/gui_space.py:782
 #, python-brace-format
 msgid "A full system copy is about {0}; later snapshots store only changes."
 msgstr ""
 "Una copia completa del sistema occupa circa {0}; gli snapshot successivi "
 "salvano solo le modifiche."
 
-#: mintcare/gui_space.py:743
+#: mintcare/gui_space.py:792
 msgid "No snapshots."
 msgstr "Nessuno snapshot."
 
-#: mintcare/gui_space.py:759
+#: mintcare/gui_space.py:808
 msgid "newest · kept"
 msgstr "il più recente · conservato"
 
-#: mintcare/gui_space.py:763
+#: mintcare/gui_space.py:812
 msgid "{0} · {1:,} files"
 msgstr "{0} · {1:,} file"
 
-#: mintcare/gui_space.py:765
+#: mintcare/gui_space.py:814
 #, python-brace-format
 msgid "about {0}"
 msgstr "circa {0}"
 
-#: mintcare/gui_space.py:768
+#: mintcare/gui_space.py:817
 msgid "Restore a file…"
 msgstr "Ripristina un file…"
 
-#: mintcare/gui_space.py:777
+#: mintcare/gui_space.py:826
 msgid "No older MintCare snapshots to select."
 msgstr "Nessuno snapshot di MintCare più vecchio da selezionare."
 
-#: mintcare/gui_space.py:781
+#: mintcare/gui_space.py:830
 #, python-brace-format
 msgid ""
 "Selected {0} older MintCare snapshot(s). Review them, then press Delete "
@@ -6293,19 +6427,19 @@ msgstr ""
 "Selezionati {0} snapshot di MintCare più vecchi. Controllali, poi premi "
 "«Elimina selezionati»."
 
-#: mintcare/gui_space.py:785
+#: mintcare/gui_space.py:834
 #, python-brace-format
 msgid "Restore from the {0} snapshot"
 msgstr "Ripristina dallo snapshot {0}"
 
-#: mintcare/gui_space.py:794
+#: mintcare/gui_space.py:843
 #, python-brace-format
 msgid "Restore {0} file?"
 msgid_plural "Restore {0} files?"
 msgstr[0] "Ripristinare {0} file?"
 msgstr[1] "Ripristinare {0} file?"
 
-#: mintcare/gui_space.py:796
+#: mintcare/gui_space.py:845
 msgid ""
 "Each file goes back to where it was. The current version is kept beside it "
 "as NAME.~1~, so you can switch back."
@@ -6313,27 +6447,27 @@ msgstr ""
 "Ogni file torna dov'era. La versione attuale resta accanto come NOME.~1~, "
 "così puoi tornare indietro."
 
-#: mintcare/gui_space.py:798
+#: mintcare/gui_space.py:847
 msgid "Restored files are owned by root and have no setuid or setgid bit."
 msgstr ""
 "I file ripristinati appartengono a root e non hanno il bit setuid né quello "
 "setgid."
 
-#: mintcare/gui_space.py:800
+#: mintcare/gui_space.py:849
 msgid "Restore files from Timeshift"
 msgstr "Ripristina file da Timeshift"
 
-#: mintcare/gui_space.py:801
+#: mintcare/gui_space.py:850
 #, python-brace-format
 msgid "Restored {0} from snapshot {1}"
 msgstr "{0} ripristinato dallo snapshot {1}"
 
-#: mintcare/gui_space.py:807
+#: mintcare/gui_space.py:856
 msgid "Mount the Timeshift backup drive first, then trust it."
 msgstr ""
 "Montare prima il disco di backup di Timeshift, poi considerarlo attendibile."
 
-#: mintcare/gui_space.py:816
+#: mintcare/gui_space.py:865
 #, python-brace-format
 msgid ""
 "Only the drive with serial {0} will be used for Timeshift file restores. "
@@ -6342,20 +6476,20 @@ msgstr ""
 "Per il ripristino di file da Timeshift verrà usato solo il disco con numero "
 "di serie {0}. Considerarlo attendibile?"
 
-#: mintcare/gui_space.py:822
+#: mintcare/gui_space.py:871
 msgid "This drive is now trusted for Timeshift file restores."
 msgstr "Questo disco è ora attendibile per il ripristino di file da Timeshift."
 
-#: mintcare/gui_space.py:828
+#: mintcare/gui_space.py:877
 msgid "Tick the snapshots you want to delete first"
 msgstr "Spunta prima gli snapshot da eliminare"
 
-#: mintcare/gui_space.py:835
+#: mintcare/gui_space.py:884
 #, python-brace-format
 msgid "Delete {0} Timeshift snapshot(s)?"
 msgstr "Eliminare {0} snapshot di Timeshift?"
 
-#: mintcare/gui_space.py:836
+#: mintcare/gui_space.py:885
 msgid ""
 "\n"
 "\n"
@@ -6365,21 +6499,21 @@ msgstr ""
 "\n"
 "Non si può annullare; non potrai più tornare a questi punti."
 
-#: mintcare/gui_space.py:839
+#: mintcare/gui_space.py:888
 #, python-brace-format
 msgid "Delete snapshot {0}"
 msgstr "Elimina lo snapshot {0}"
 
-#: mintcare/gui_space.py:844
+#: mintcare/gui_space.py:893
 msgid "Snapshot clean-up"
 msgstr "Pulizia degli snapshot"
 
-#: mintcare/gui_space.py:847
+#: mintcare/gui_space.py:896
 #, python-brace-format
 msgid "Deleted {0} snapshot(s), freed {1}"
 msgstr "{0} snapshot eliminato/i, {1} liberati"
 
-#: mintcare/gui_space.py:849
+#: mintcare/gui_space.py:898
 msgid "Deleting snapshots…"
 msgstr "Eliminazione degli snapshot…"
 
@@ -7589,39 +7723,39 @@ msgstr "Nessun errore registrato da questo avvio."
 msgid "Dismiss “{0}”"
 msgstr "Nascondi “{0}”"
 
-#: mintcare/maintenance.py:233
+#: mintcare/maintenance.py:236
 #, python-brace-format
 msgid "Re-enable boot service {0}"
 msgstr "Riattiva il servizio di avvio {0}"
 
-#: mintcare/maintenance.py:237
+#: mintcare/maintenance.py:240
 #, python-brace-format
 msgid "Re-enable startup app {0}"
 msgstr "Riattiva l'app all'avvio {0}"
 
-#: mintcare/maintenance.py:238
+#: mintcare/maintenance.py:241
 #, python-brace-format
 msgid "Disable startup app {0} again"
 msgstr "Disattiva di nuovo l'app all'avvio {0}"
 
-#: mintcare/maintenance.py:240
+#: mintcare/maintenance.py:243
 #, python-brace-format
 msgid "Reset Flatpak permissions of {0}"
 msgstr "Ripristina i permessi Flatpak di {0}"
 
-#: mintcare/maintenance.py:276
+#: mintcare/maintenance.py:279
 msgid "Timeshift is not installed."
 msgstr "Timeshift non è installato."
 
-#: mintcare/maintenance.py:280
+#: mintcare/maintenance.py:283
 msgid "Timeshift has no backup drive set up yet."
 msgstr "Timeshift non ha ancora un disco di backup configurato."
 
-#: mintcare/maintenance.py:282
+#: mintcare/maintenance.py:285
 msgid "The Timeshift backup drive isn't connected."
 msgstr "Il disco di backup di Timeshift non è collegato."
 
-#: mintcare/maintenance.py:285
+#: mintcare/maintenance.py:288
 #, python-brace-format
 msgid ""
 "Only {0} free on the Timeshift backup drive. A snapshot needs at least {1}. "
@@ -7630,34 +7764,34 @@ msgstr ""
 "Solo {0} liberi sul disco di backup di Timeshift. Uno snapshot richiede "
 "almeno {1}. Libera prima dello spazio."
 
-#: mintcare/maintenance.py:298
+#: mintcare/maintenance.py:301
 #, python-brace-format
 msgid "Timeshift snapshot ({0})"
 msgstr "Snapshot di Timeshift ({0})"
 
-#: mintcare/maintenance.py:380 mintcare/report.py:32
+#: mintcare/maintenance.py:383 mintcare/report.py:32
 msgid "Running checks…"
 msgstr "Controlli in corso…"
 
-#: mintcare/maintenance.py:408
+#: mintcare/maintenance.py:411
 msgid "Saving a health report…"
 msgstr "Salvataggio di un rapporto sullo stato…"
 
-#: mintcare/maintenance.py:415
+#: mintcare/maintenance.py:418
 #, python-brace-format
 msgid "Couldn't save the report: {0}"
 msgstr "Impossibile salvare il rapporto: {0}"
 
-#: mintcare/maintenance.py:422
+#: mintcare/maintenance.py:425
 msgid "all good"
 msgstr "tutto a posto"
 
-#: mintcare/maintenance.py:422
+#: mintcare/maintenance.py:425
 #, python-brace-format
 msgid "{0} thing(s) need attention"
 msgstr "{0} elemento/i richiedono attenzione"
 
-#: mintcare/maintenance.py:423
+#: mintcare/maintenance.py:426
 msgid "Your system passed every check."
 msgstr "Il tuo sistema ha superato tutti i controlli."
 
@@ -8760,7 +8894,24 @@ msgstr "Il Bluetooth è spento"
 msgid "{0} battery is low ({1}%)"
 msgstr "La batteria di {0} è scarica ({1}%)"
 
-#: mintcare/tweaks.py:319
+#: mintcare/tweaks.py:336
+#, python-brace-format
+msgid "Clear {0} cache at logoff"
+msgstr "Svuota la cache di {0} alla disconnessione"
+
+#: mintcare/tweaks.py:336 mintcare/tweaks.py:689 mintcare/tweaks.py:694
+#: mintcare/tweaks.py:698 mintcare/tweaks.py:703 mintcare/tweaks.py:737
+msgid "Privacy"
+msgstr "Privacy"
+
+#: mintcare/tweaks.py:337
+#, python-brace-format
+msgid ""
+"Empties {0}'s disk cache each time you log out. Browsing history, cookies "
+"and logins are kept. Skipped while the browser is still open."
+msgstr "Svuota la cache di {0} a ogni disconnessione. Cronologia, cookie e accessi restano. Saltato finché il browser è aperto."
+
+#: mintcare/tweaks.py:347
 msgid ""
 "Google's BBR algorithm with the fq qdisc. Higher throughput and lower "
 "latency on most connections, especially lossy Wi-Fi."
@@ -8768,22 +8919,22 @@ msgstr ""
 "L'algoritmo BBR di Google con la qdisc fq. Più banda e meno latenza sulla "
 "maggior parte delle connessioni, soprattutto con Wi-Fi instabile."
 
-#: mintcare/tweaks.py:328
+#: mintcare/tweaks.py:356
 msgid "Network stack tuning"
 msgstr "Ottimizzazione dello stack di rete"
 
-#: mintcare/tweaks.py:329
+#: mintcare/tweaks.py:357
 msgid ""
 "TCP Fast Open, MTU probing and larger socket buffers (16 MB) for fast links."
 msgstr ""
 "TCP Fast Open, rilevamento dell'MTU e buffer dei socket più grandi (16 MB) "
 "per connessioni veloci."
 
-#: mintcare/tweaks.py:339
+#: mintcare/tweaks.py:367
 msgid "Encrypted DNS (Cloudflare + Quad9)"
 msgstr "DNS cifrato (Cloudflare + Quad9)"
 
-#: mintcare/tweaks.py:340
+#: mintcare/tweaks.py:368
 msgid ""
 "Use 1.1.1.1 and 9.9.9.9 with opportunistic DNS-over-TLS through systemd-"
 "resolved. Faster lookups and more privacy than many ISP resolvers."
@@ -8792,11 +8943,11 @@ msgstr ""
 "resolved. Richieste più veloci e più privacy rispetto a molti DNS dei "
 "provider."
 
-#: mintcare/tweaks.py:357
+#: mintcare/tweaks.py:385
 msgid "Compressed RAM swap (zram)"
 msgstr "Swap compresso in RAM (zram)"
 
-#: mintcare/tweaks.py:359
+#: mintcare/tweaks.py:387
 #, no-python-format
 msgid ""
 "Adds a zstd-compressed swap device in RAM (50% of memory). Keeps the desktop "
@@ -8806,11 +8957,11 @@ msgstr ""
 "memoria). Mantiene il desktop reattivo quando la memoria scarseggia e riduce "
 "le scritture sull'SSD."
 
-#: mintcare/tweaks.py:375
+#: mintcare/tweaks.py:403
 msgid "Low swappiness (disk swap only)"
 msgstr "Swappiness bassa (solo swap su disco)"
 
-#: mintcare/tweaks.py:376
+#: mintcare/tweaks.py:404
 msgid ""
 "Prefer RAM over a swap file/partition (swappiness 10, cache pressure 50). "
 "Use this instead of zram if you keep plain disk swap."
@@ -8818,11 +8969,11 @@ msgstr ""
 "Preferisce la RAM al file o alla partizione di swap (swappiness 10, cache "
 "pressure 50). Usalo al posto di zram se tieni uno swap su disco tradizionale."
 
-#: mintcare/tweaks.py:381
+#: mintcare/tweaks.py:409
 msgid "Smoother disk writeback"
 msgstr "Scrittura su disco più fluida"
 
-#: mintcare/tweaks.py:382
+#: mintcare/tweaks.py:410
 msgid ""
 "Flush dirty pages earlier (64 MB background / 256 MB max) so large copies to "
 "USB sticks don't stall the desktop."
@@ -8830,33 +8981,33 @@ msgstr ""
 "Scrive prima le pagine modificate (64 MB in background / 256 MB al massimo) "
 "così le copie grandi su chiavette USB non bloccano il desktop."
 
-#: mintcare/tweaks.py:391
+#: mintcare/tweaks.py:419
 msgid "Weekly SSD TRIM"
 msgstr "TRIM settimanale dell'SSD"
 
-#: mintcare/tweaks.py:392
+#: mintcare/tweaks.py:420
 msgid ""
 "Enable fstrim.timer so SSDs are trimmed weekly, keeping write speeds up."
 msgstr ""
 "Attiva fstrim.timer così gli SSD ricevono il TRIM ogni settimana e "
 "mantengono la velocità di scrittura."
 
-#: mintcare/tweaks.py:398
+#: mintcare/tweaks.py:426
 msgid "Cap system logs at 200 MB"
 msgstr "Limita i log di sistema a 200 MB"
 
-#: mintcare/tweaks.py:399
+#: mintcare/tweaks.py:427
 msgid ""
 "Limit the systemd journal to 200 MB and 1 month so logs never fill the disk."
 msgstr ""
 "Limita il journal di systemd a 200 MB e 1 mese, così i log non riempiono mai "
 "il disco."
 
-#: mintcare/tweaks.py:413
+#: mintcare/tweaks.py:441
 msgid "Automatic old-kernel/orphan removal"
 msgstr "Rimozione automatica di kernel vecchi e pacchetti orfani"
 
-#: mintcare/tweaks.py:414
+#: mintcare/tweaks.py:442
 msgid ""
 "Turn on Mint Update's weekly automation that removes obsolete kernels and "
 "orphaned packages."
@@ -8864,25 +9015,25 @@ msgstr ""
 "Attiva l'automazione settimanale di Gestore aggiornamenti che rimuove kernel "
 "obsoleti e pacchetti orfani."
 
-#: mintcare/tweaks.py:423 mintcare/tweaks.py:436 mintcare/tweaks.py:508
+#: mintcare/tweaks.py:451 mintcare/tweaks.py:464 mintcare/tweaks.py:536
 msgid "Boot & Services"
 msgstr "Avvio e servizi"
 
-#: mintcare/tweaks.py:423
+#: mintcare/tweaks.py:451
 msgid "Faster shutdown"
 msgstr "Spegnimento più rapido"
 
-#: mintcare/tweaks.py:424
+#: mintcare/tweaks.py:452
 msgid ""
 "Wait at most 10 s (instead of 90 s) for hung services when shutting down."
 msgstr ""
 "Attende al massimo 10 s (invece di 90 s) i servizi bloccati allo spegnimento."
 
-#: mintcare/tweaks.py:436
+#: mintcare/tweaks.py:464
 msgid "Skip 'wait for network' at boot"
 msgstr "Non 'attendere la rete' all'avvio"
 
-#: mintcare/tweaks.py:437
+#: mintcare/tweaks.py:465
 msgid ""
 "Disable NetworkManager-wait-online, which can add several seconds to boot. "
 "Leave this off if you mount network shares (NFS/SMB) in /etc/fstab."
@@ -8891,17 +9042,17 @@ msgstr ""
 "all'avvio. Lascialo disattivato se monti condivisioni di rete (NFS/SMB) in /"
 "etc/fstab."
 
-#: mintcare/tweaks.py:446
+#: mintcare/tweaks.py:474
 msgid "Enable the firewall: block all incoming connections, allow outgoing."
 msgstr ""
 "Attiva il firewall: blocca tutte le connessioni in entrata, consente quelle "
 "in uscita."
 
-#: mintcare/tweaks.py:452
+#: mintcare/tweaks.py:480
 msgid "Automatic updates"
 msgstr "Aggiornamenti automatici"
 
-#: mintcare/tweaks.py:453
+#: mintcare/tweaks.py:481
 msgid ""
 "Let Mint Update install updates automatically in the background (Timeshift "
 "snapshot recommended)."
@@ -8909,22 +9060,22 @@ msgstr ""
 "Lascia che Gestore aggiornamenti installi automaticamente gli aggiornamenti "
 "in background (snapshot di Timeshift consigliato)."
 
-#: mintcare/tweaks.py:460
+#: mintcare/tweaks.py:488
 msgid "CPU microcode updates"
 msgstr "Aggiornamenti del microcodice della CPU"
 
-#: mintcare/tweaks.py:461
+#: mintcare/tweaks.py:489
 msgid ""
 "Install the vendor microcode package: fixes CPU bugs and security issues."
 msgstr ""
 "Installa il pacchetto di microcodice del produttore: corregge bug e falle di "
 "sicurezza della CPU."
 
-#: mintcare/tweaks.py:466
+#: mintcare/tweaks.py:494
 msgid "Kernel network and file hardening"
 msgstr "Rafforzamento del kernel per rete e file"
 
-#: mintcare/tweaks.py:467
+#: mintcare/tweaks.py:495
 msgid ""
 "Settings Lynis suggests that do not break VPNs, Docker or drivers: stop "
 "sending ICMP redirects, refuse source-routed packets, log impossible "
@@ -8939,11 +9090,11 @@ msgstr ""
 "core dump, impedire ai programmi con privilegi extra di scrivere core dump e "
 "nascondere gli indirizzi del kernel a tutti gli utenti."
 
-#: mintcare/tweaks.py:484
+#: mintcare/tweaks.py:512
 msgid "Best I/O scheduler per drive"
 msgstr "Miglior scheduler I/O per disco"
 
-#: mintcare/tweaks.py:485
+#: mintcare/tweaks.py:513
 msgid ""
 "NVMe: none · SATA SSD: mq-deadline · hard drives: BFQ. BFQ keeps the desktop "
 "responsive while a hard drive is busy copying or indexing."
@@ -8952,11 +9103,11 @@ msgstr ""
 "reattivo il desktop mentre un disco rigido è occupato a copiare o "
 "indicizzare."
 
-#: mintcare/tweaks.py:508
+#: mintcare/tweaks.py:536
 msgid "Faster boot menu (GRUB)"
 msgstr "Menu di avvio più rapido (GRUB)"
 
-#: mintcare/tweaks.py:509
+#: mintcare/tweaks.py:537
 msgid ""
 "After a crash or power cut Ubuntu-based systems show the GRUB menu for 30 s. "
 "This cuts that to 5 s and keeps the normal menu short (2 s, or 3 s when dual-"
@@ -8968,17 +9119,17 @@ msgstr ""
 "il menu normale (2 s, o 3 s in dual boot). Usa un file a parte; /etc/default/"
 "grub non viene modificato e prima si fa una copia di grub.cfg."
 
-#: mintcare/tweaks.py:520 mintcare/tweaks.py:525 mintcare/tweaks.py:535
-#: mintcare/tweaks.py:551 mintcare/tweaks.py:558 mintcare/tweaks.py:568
-#: mintcare/tweaks.py:682
+#: mintcare/tweaks.py:548 mintcare/tweaks.py:553 mintcare/tweaks.py:563
+#: mintcare/tweaks.py:579 mintcare/tweaks.py:586 mintcare/tweaks.py:596
+#: mintcare/tweaks.py:730
 msgid "Gaming"
 msgstr "Giochi"
 
-#: mintcare/tweaks.py:520
+#: mintcare/tweaks.py:548
 msgid "Raise vm.max_map_count"
 msgstr "Aumenta vm.max_map_count"
 
-#: mintcare/tweaks.py:521
+#: mintcare/tweaks.py:549
 msgid ""
 "Raise the memory-map limit to SteamOS's value. Prevents crashes in some "
 "Proton/Steam games (e.g. CS2, Hogwarts Legacy)."
@@ -8986,11 +9137,11 @@ msgstr ""
 "Porta il limite delle mappature di memoria al valore di SteamOS. Evita crash "
 "in alcuni giochi Proton/Steam (es. CS2, Hogwarts Legacy)."
 
-#: mintcare/tweaks.py:525
+#: mintcare/tweaks.py:553
 msgid "Feral GameMode"
 msgstr "Feral GameMode"
 
-#: mintcare/tweaks.py:526
+#: mintcare/tweaks.py:554
 msgid ""
 "Temporarily boosts CPU/GPU performance while a game runs. Also adds you to "
 "the 'gamemode' group, which GameMode needs to switch CPU governors (log out "
@@ -9001,11 +9152,11 @@ msgstr ""
 "per cambiare il governor della CPU (poi esci e rientra). Avvia i giochi con: "
 "gamemoderun %command%"
 
-#: mintcare/tweaks.py:535
+#: mintcare/tweaks.py:563
 msgid "GameMode performance profile"
 msgstr "Profilo prestazioni di GameMode"
 
-#: mintcare/tweaks.py:536
+#: mintcare/tweaks.py:564
 msgid ""
 "While gaming: performance CPU governor, higher process and I/O priority, "
 "screensaver blocked"
@@ -9013,15 +9164,15 @@ msgstr ""
 "In gioco: governor CPU performance, priorità di processo e I/O più alta, "
 "salvaschermo bloccato"
 
-#: mintcare/tweaks.py:537
+#: mintcare/tweaks.py:565
 msgid ", NVIDIA 'prefer maximum performance'"
 msgstr ", NVIDIA 'preferisci prestazioni massime'"
 
-#: mintcare/tweaks.py:551
+#: mintcare/tweaks.py:579
 msgid "MangoHud + GOverlay"
 msgstr "MangoHud + GOverlay"
 
-#: mintcare/tweaks.py:552
+#: mintcare/tweaks.py:580
 msgid ""
 "In-game overlay for FPS, frame times, temperatures and load, plus GOverlay "
 "to configure it. Launch games with: mangohud %command%"
@@ -9029,11 +9180,11 @@ msgstr ""
 "Overlay in gioco con FPS, tempi dei fotogrammi, temperature e carico, più "
 "GOverlay per configurarlo. Avvia i giochi con: mangohud %command%"
 
-#: mintcare/tweaks.py:558
+#: mintcare/tweaks.py:586
 msgid "Steam (with Proton)"
 msgstr "Steam (con Proton)"
 
-#: mintcare/tweaks.py:559
+#: mintcare/tweaks.py:587
 msgid ""
 "Installs Steam from Flathub plus controller udev rules (steam-devices). "
 "Proton lets Steam run most Windows games; Steam asks you to accept its "
@@ -9043,11 +9194,11 @@ msgstr ""
 "devices). Proton permette a Steam di eseguire la maggior parte dei giochi "
 "Windows; Steam chiede di accettare la licenza al primo avvio."
 
-#: mintcare/tweaks.py:568
+#: mintcare/tweaks.py:596
 msgid "ProtonUp-Qt (Proton-GE manager)"
 msgstr "ProtonUp-Qt (gestore di Proton-GE)"
 
-#: mintcare/tweaks.py:569
+#: mintcare/tweaks.py:597
 msgid ""
 "Installs and updates community Proton builds such as Proton-GE, which fix "
 "videos and compatibility in many games."
@@ -9055,16 +9206,16 @@ msgstr ""
 "Installa e aggiorna versioni comunitarie di Proton come Proton-GE, che "
 "correggono video e compatibilità in molti giochi."
 
-#: mintcare/tweaks.py:578 mintcare/tweaks.py:583 mintcare/tweaks.py:590
-#: mintcare/tweaks.py:689
+#: mintcare/tweaks.py:606 mintcare/tweaks.py:611 mintcare/tweaks.py:618
+#: mintcare/tweaks.py:741
 msgid "Developer"
 msgstr "Sviluppo"
 
-#: mintcare/tweaks.py:578
+#: mintcare/tweaks.py:606
 msgid "More file watchers"
 msgstr "Più monitoraggi di file"
 
-#: mintcare/tweaks.py:579
+#: mintcare/tweaks.py:607
 msgid ""
 "Raise inotify limits so VS Code, IDEs and dev servers can watch large "
 "projects."
@@ -9072,11 +9223,11 @@ msgstr ""
 "Aumenta i limiti di inotify così VS Code, gli IDE e i server di sviluppo "
 "possono monitorare progetti grandi."
 
-#: mintcare/tweaks.py:583
+#: mintcare/tweaks.py:611
 msgid "Install Nala (faster apt front-end)"
 msgstr "Installa Nala (interfaccia di apt più veloce)"
 
-#: mintcare/tweaks.py:584
+#: mintcare/tweaks.py:612
 msgid ""
 "Nala downloads packages in parallel and shows clearer output. Use 'nala' "
 "anywhere you would type 'apt'."
@@ -9084,27 +9235,27 @@ msgstr ""
 "Nala scarica i pacchetti in parallelo e mostra un output più chiaro. Usa "
 "'nala' ovunque scriveresti 'apt'."
 
-#: mintcare/tweaks.py:590
+#: mintcare/tweaks.py:618
 msgid "Install essential tools"
 msgstr "Installa strumenti essenziali"
 
-#: mintcare/tweaks.py:591
+#: mintcare/tweaks.py:619
 msgid ""
 "build-essential, curl, git, htop, btop, unzip and fastfetch (where "
 "available)."
 msgstr ""
 "build-essential, curl, git, htop, btop, unzip e fastfetch (se disponibile)."
 
-#: mintcare/tweaks.py:599 mintcare/tweaks.py:607 mintcare/tweaks.py:624
-#: mintcare/tweaks.py:637
+#: mintcare/tweaks.py:627 mintcare/tweaks.py:635 mintcare/tweaks.py:652
+#: mintcare/tweaks.py:665
 msgid "Laptop"
 msgstr "Portatile"
 
-#: mintcare/tweaks.py:599
+#: mintcare/tweaks.py:627
 msgid "Remove TLP / power-profiles conflict"
 msgstr "Rimuovi il conflitto TLP / power-profiles"
 
-#: mintcare/tweaks.py:600
+#: mintcare/tweaks.py:628
 msgid ""
 "Having both TLP and power-profiles-daemon running causes erratic power "
 "management. This removes TLP and keeps Mint's power-profiles-daemon."
@@ -9113,11 +9264,11 @@ msgstr ""
 "energetica irregolare. Questo rimuove TLP e mantiene power-profiles-daemon "
 "di Mint."
 
-#: mintcare/tweaks.py:607
+#: mintcare/tweaks.py:635
 msgid "Battery charge limit"
 msgstr "Limite di carica della batteria"
 
-#: mintcare/tweaks.py:608
+#: mintcare/tweaks.py:636
 msgid ""
 "Stop charging at the level in the box to help the battery last longer when "
 "the laptop lives on the charger. Switch the tweak off and on again after "
@@ -9127,11 +9278,11 @@ msgstr ""
 "quando il portatile è collegato. Disattiva e riattiva l'opzione dopo aver "
 "cambiato il livello. Compare solo se il firmware della batteria lo supporta."
 
-#: mintcare/tweaks.py:624
+#: mintcare/tweaks.py:652
 msgid "Power saver on battery"
 msgstr "Risparmio energetico a batteria"
 
-#: mintcare/tweaks.py:625
+#: mintcare/tweaks.py:653
 msgid ""
 "Switch to the power-saver profile when you unplug and back to balanced when "
 "you plug in (power-profiles-daemon)."
@@ -9139,11 +9290,11 @@ msgstr ""
 "Passa al profilo risparmio energetico quando scolleghi e torna a bilanciato "
 "quando ricolleghi (power-profiles-daemon)."
 
-#: mintcare/tweaks.py:637
+#: mintcare/tweaks.py:665
 msgid "PCIe power saving (ASPM)"
 msgstr "Risparmio energetico PCIe (ASPM)"
 
-#: mintcare/tweaks.py:638
+#: mintcare/tweaks.py:666
 msgid ""
 "Let PCIe devices (Wi-Fi, NVMe, GPU links) drop into low-power states when "
 "idle. Typically saves 0.5–2 W. If a device misbehaves, switch this off."
@@ -9152,11 +9303,11 @@ msgstr ""
 "stati a basso consumo quando inattivi. Di solito fa risparmiare 0,5–2 W. Se "
 "un dispositivo dà problemi, disattivalo."
 
-#: mintcare/tweaks.py:649
+#: mintcare/tweaks.py:677
 msgid "Turn off desktop effects"
 msgstr "Disattiva gli effetti del desktop"
 
-#: mintcare/tweaks.py:650
+#: mintcare/tweaks.py:678
 msgid ""
 "Windows open, close, minimise and switch workspaces instantly instead of "
 "animating. Snappier on older or busy PCs. Applies to your account straight "
@@ -9166,11 +9317,11 @@ msgstr ""
 "all'istante invece di animarsi. Più scattante su PC datati o carichi. Vale "
 "subito per il tuo account, senza password."
 
-#: mintcare/tweaks.py:655
+#: mintcare/tweaks.py:683
 msgid "Full-screen games skip the compositor"
 msgstr "I giochi a schermo intero saltano il compositor"
 
-#: mintcare/tweaks.py:656
+#: mintcare/tweaks.py:684
 msgid ""
 "Lets full-screen games and videos draw straight to the screen, which raises "
 "frame rates and cuts input lag. Some videos may tear slightly."
@@ -9179,18 +9330,57 @@ msgstr ""
 "schermo, aumentando i fotogrammi al secondo e riducendo la latenza. Alcuni "
 "video possono mostrare un leggero tearing."
 
-#: mintcare/tweaks.py:680
+#: mintcare/tweaks.py:689
+msgid "Don't remember recent files"
+msgstr "Non ricordare i file recenti"
+
+#: mintcare/tweaks.py:690
+msgid ""
+"Stops the desktop keeping a list of files you opened recently. The list you "
+"already have stays; undo restores this setting."
+msgstr "Impedisce al desktop di conservare un elenco dei file aperti di recente. L'elenco esistente resta; annulla ripristina questa impostazione."
+
+#: mintcare/tweaks.py:694
+msgid "Don't record which apps you use"
+msgstr "Non registrare le app usate"
+
+#: mintcare/tweaks.py:695
+msgid ""
+"Stops the desktop recording how often you open each app, where the desktop "
+"reads this setting."
+msgstr "Impedisce al desktop di registrare quante volte apri ogni app, dove il desktop legge questa impostazione."
+
+#: mintcare/tweaks.py:698
+msgid "Don't send problem reports"
+msgstr "Non inviare segnalazioni di problemi"
+
+#: mintcare/tweaks.py:699
+msgid ""
+"Stops the desktop sending technical problem reports where it can. Nothing is "
+"sent without asking anyway, so this only makes sure."
+msgstr "Impedisce al desktop di inviare segnalazioni tecniche di problemi dove può. Comunque non si invia nulla senza chiedere; questo lo assicura soltanto."
+
+#: mintcare/tweaks.py:703
+msgid "Don't send software usage statistics"
+msgstr "Non inviare statistiche di utilizzo del software"
+
+#: mintcare/tweaks.py:704
+msgid ""
+"Stops the desktop sending anonymous software usage statistics where it can."
+msgstr "Impedisce al desktop di inviare statistiche anonime di utilizzo del software dove può."
+
+#: mintcare/tweaks.py:728
 msgid "Everyday desktop"
 msgstr "Desktop quotidiano"
 
-#: mintcare/tweaks.py:681
+#: mintcare/tweaks.py:729
 msgid ""
 "Faster networking, zram, SSD care, firewall, tidy logs and a quick boot menu."
 msgstr ""
 "Rete più veloce, zram, cura dell'SSD, firewall, log ordinati e menu di avvio "
 "rapido."
 
-#: mintcare/tweaks.py:683
+#: mintcare/tweaks.py:731
 msgid ""
 "Everyday tweaks plus GameMode, MangoHud, Steam with Proton and the SteamOS "
 "memory-map limit."
@@ -9198,11 +9388,11 @@ msgstr ""
 "Ottimizzazioni quotidiane più GameMode, MangoHud, Steam con Proton e il "
 "limite delle mappature di memoria di SteamOS."
 
-#: mintcare/tweaks.py:686
+#: mintcare/tweaks.py:734
 msgid "Laptop battery"
 msgstr "Batteria del portatile"
 
-#: mintcare/tweaks.py:687
+#: mintcare/tweaks.py:735
 msgid ""
 "Everyday tweaks plus charge limiting, power saver on battery and PCIe power "
 "saving."
@@ -9210,7 +9400,13 @@ msgstr ""
 "Ottimizzazioni quotidiane più limite di carica, risparmio energetico a "
 "batteria e risparmio energetico PCIe."
 
-#: mintcare/tweaks.py:690
+#: mintcare/tweaks.py:738
+msgid ""
+"Stops the desktop keeping recent-file and app-usage history and sending "
+"problem reports or usage statistics. Each step can be undone."
+msgstr "Impedisce al desktop di conservare la cronologia dei file recenti e dell'uso delle app, e di inviare segnalazioni di problemi o statistiche di utilizzo. Ogni passo può essere annullato."
+
+#: mintcare/tweaks.py:742
 msgid "Everyday tweaks plus large file-watcher limits, Nala and build tools."
 msgstr ""
 "Ottimizzazioni quotidiane più limiti alti di monitoraggio dei file, Nala e "
