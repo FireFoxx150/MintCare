@@ -174,6 +174,22 @@ class TimeshiftRestore(TempDirTest):
             rc = subprocess.run(["sh", "-c", f"{space.NOLINKS_FN}; nolinks {args}"]).returncode
             self.assertEqual(rc == 0, allowed, dest)
 
+    def test_a_link_at_the_destination_is_moved_aside_not_written_through(self):
+        """cp --backup renames the link itself, so a file the link points at is never overwritten."""
+        victim = os.path.join(self.tmp, "victim")
+        with open(victim, "w") as f:
+            f.write("original")
+        src = os.path.join(self.tmp, "src")
+        with open(src, "w") as f:
+            f.write("restored")
+        dest = os.path.join(self.tmp, "dest")
+        os.symlink(victim, dest)
+        subprocess.run(["cp", "--no-preserve=ownership", "--backup=numbered", "--", src, dest], check=True)
+        with open(victim) as f:
+            self.assertEqual(f.read(), "original")
+        self.assertFalse(os.path.islink(dest))
+        self.assertTrue(os.path.islink(dest + ".~1~"))
+
     def test_the_script_checks_for_links_before_each_copy(self):
         script = space.restore_file_script("snap1", [self.snap_file("etc/fstab")], base=self.tmp)
         self.assertIn(space.NOLINKS_FN, script)
