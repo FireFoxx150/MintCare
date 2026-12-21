@@ -5,8 +5,8 @@ import time
 
 from gi.repository import GLib, Gtk, Pango
 
-from .i18n import _
-from . import maintenance, selfupdate, sources, __version__
+from .i18n import _, ngettext
+from . import drivers, maintenance, selfupdate, snap_packages, sources, __version__
 from .runner import run_steps
 from .widgets import show_or_hide
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
@@ -49,6 +49,16 @@ class SoftwarePage:
         page.pack_start(self.src_note, False, False, 0)
         self.src_card, self.src_list = list_card()
         page.pack_start(self.src_card, False, False, 0)
+
+        self.snap_head = label(_("SNAP PACKAGES"), ("kicker",))
+        page.pack_start(self.snap_head, False, False, 8)
+        self.snap_card, self.snap_list = list_card()
+        page.pack_start(self.snap_card, False, False, 0)
+
+        self.drv_head = label(_("DRIVERS"), ("kicker",))
+        page.pack_start(self.drv_head, False, False, 8)
+        self.drv_card, self.drv_list = list_card()
+        page.pack_start(self.drv_card, False, False, 0)
         return scrolled(page)
 
     def _render_mintcare_card(self):
@@ -74,6 +84,48 @@ class SoftwarePage:
         if self.update_info is None:
             self.check_mintcare_update()
         self.bg(sources.analyse, self._render_sources)
+        self.bg(lambda: (snap_packages.old_revisions(), drivers.pending()), self._render_snaps_drivers)
+
+    def _render_snaps_drivers(self, res):
+        revs, pend = res
+        has_snap = snap_packages.available()
+        for w in (self.snap_head, self.snap_card):
+            show_or_hide(w, has_snap)
+        for w in (self.drv_head, self.drv_card):
+            show_or_hide(w, drivers.available())
+        self._clear(self.snap_list, "sw_snap")
+        if has_snap:
+            if not revs:
+                self.snap_list.add(self._row(_("No old snap versions to remove")))
+            else:
+                self.snap_list.add(self._row(
+                    ngettext("{0} old version is kept by snapd after updates", "{0} old versions are kept by snapd "
+                             "after updates", len(revs)).format(len(revs)),
+                    ", ".join(f"{n} {v}" for n, _r, v in revs[:6]),
+                    "", None, [], [self._btn(_("Remove old versions"), lambda: self._remove_old_snaps(revs),
+                                             primary=True, tag="sw_snap")]))
+        self.snap_list.show_all()
+        self._clear(self.drv_list, "sw_drv")
+        if drivers.available():
+            if not pend:
+                self.drv_list.add(self._row(_("Every device has its recommended driver installed")))
+            else:
+                for model, driver in pend:
+                    self.drv_list.add(self._row(
+                        _("{0} can use {1}").format(model or _("A device"), driver),
+                        _("Not installed yet"), "", None, [], []))
+                self.drv_list.add(self._row("", "", "", None, [], [self._btn(
+                    _("Open Driver Manager"), lambda: self._launch("mintdrivers"), primary=True, tag="sw_drv")]))
+        self.drv_list.show_all()
+
+    def _remove_old_snaps(self, revs):
+        if not self.confirm(ngettext("Remove {0} old snap version?", "Remove {0} old snap versions?", len(revs))
+                            .format(len(revs)),
+                            _("These are disabled copies that snapd keeps after updates. Removing them frees space; "
+                              "they can't be restored from here.")):
+            return
+        steps = [snap_packages.removal_step(n, r) for n, r, _v in revs]
+        self._root_job(_("Removing old snap versions…"), steps, "Software", lambda res: self.load_software())
 
     def _render_sources(self, srcs):
         self._action_buttons = [b for b in self._action_buttons if not getattr(b, "src_row", False)]
