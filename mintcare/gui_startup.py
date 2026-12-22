@@ -285,7 +285,7 @@ class StartupPage:
             return
 
         def done(results):
-            self.notify_done(results or {}, f"{verb} {r['unit']}")
+            self.notify_done(results, f"{verb} {r['unit']}")
             self.load_boot()
             self.run_diagnose()
         self.in_thread((_('Disabling {0}…') if disabling else _('Enabling {0}…')).format(r['unit']), lambda: self.execute(steps, [], "Boot services", snap), done)
@@ -353,7 +353,7 @@ class StartupPage:
             return self.execute(root, user_steps, "Undo", snap) if root or user_steps else {}
 
         def done(results):
-            self.notify_done(results or {}, _("Undo"))
+            self.notify_done(results, _("Undo"))
             self._refresh_tweaks()
             self.refresh_maintenance()
             self.run_diagnose()

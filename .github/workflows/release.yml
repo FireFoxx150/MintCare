@@ -2,16 +2,19 @@ name: Release
 on:
   push:
     tags: ["v*"]
-permissions:
-  contents: write
-  id-token: write        # keyless Sigstore signing of the build provenance
-  attestations: write
+permissions: {}              # nothing by default; the release job asks for what it needs
 jobs:
   release:
     runs-on: ubuntu-24.04
     environment: release       # holds the MINTCARE_RELEASE_KEY secret; see RELEASING.md
+    permissions:
+      contents: write        # publish the release
+      id-token: write        # keyless Sigstore signing of the build provenance
+      attestations: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
       - name: Install dependencies
         run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gettext xvfb fakeroot lintian rsync
       - name: Check the tag matches the version
@@ -38,7 +41,7 @@ jobs:
           rm -f "$key"
           openssl pkeyutl -verify -pubin -inkey packaging/release-signing.pub -rawin -in dist/SHA256SUMS -sigfile dist/SHA256SUMS.sig
       - name: Sign build provenance
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4
         with:
           subject-path: dist/*.deb
       - name: Publish GitHub release

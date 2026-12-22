@@ -328,7 +328,7 @@ class DiagnosePage:
         before = dict(self.check_results)
 
         def done(results):
-            self.notify_done(results or {}, _("Repair"))
+            self.notify_done(results, _("Repair"))
             self._refresh_tweaks()
             self.run_diagnose(on_done=lambda after: self._show_before_after(before, after))
         self.in_thread(_("Fixing…"), lambda: self.execute(root, user, "Repair", snap), done)

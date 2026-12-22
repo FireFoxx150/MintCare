@@ -268,7 +268,7 @@ class HardwarePage:
 
     def refresh_firmware(self):
         def done(results):
-            self.notify_done(results or {}, _("Firmware check"))
+            self.notify_done(results, _("Firmware check"))
             self.load_firmware()
         self.in_thread(_("Checking for firmware updates…"),
                        lambda: self.execute([firmware.refresh_step()], [], "Firmware"), done)
@@ -289,7 +289,7 @@ class HardwarePage:
             return
 
         def done(results):
-            self.notify_done(results or {}, _("Firmware update"))
+            self.notify_done(results, _("Firmware update"))
             self.load_firmware()
             if reboot and results and all(rc == 0 for rc in results.values()):
                 self.set_status(_("Firmware staged — restart the computer to finish installing it"))
@@ -488,7 +488,7 @@ class HardwarePage:
                   f"smartctl -x {q(d['device'])} || true") for i, d in enumerate(ds)]
 
         def done(results):
-            self.notify_done(results or {}, _("SMART report"))
+            self.notify_done(results, _("SMART report"))
             self.goto("log")
         self.in_thread(_("Reading full SMART reports…"), lambda: self.execute(steps, [], "SMART report"), done)
 
@@ -503,7 +503,7 @@ class HardwarePage:
             return
 
         def done(results):
-            self.notify_done(results or {}, _("SMART self-test"))
+            self.notify_done(results, _("SMART self-test"))
             self.load_drives()
         self.in_thread(_("Starting SMART self-tests…"),
                        lambda: self.execute(steps, [], _("SMART self-test")), done)

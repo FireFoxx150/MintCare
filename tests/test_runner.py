@@ -3,6 +3,7 @@ and root steps reach the helper as a sealed batch."""
 import fcntl
 import hashlib
 import os
+import re
 import subprocess
 import unittest
 from pathlib import Path
@@ -101,7 +102,9 @@ class SealedBatch(unittest.TestCase):
                 mock.patch.object(runner.os, "access", return_value=True):
             run_steps(steps, root=True, on_line=lambda _l: None)
         self.assertEqual(seen["cmd"], [runner.PKEXEC, runner.HELPER])
-        self.assertEqual(seen["batch"].decode(), runner._script(steps))
+        batch = seen["batch"].decode()
+        token = re.search(r"@@MINTCARE-BEGIN (\w+) a", batch).group(1)     # each run has its own token
+        self.assertEqual(batch, runner._script(steps, token))
 
     def test_without_the_installed_helper_the_same_logic_runs_under_pkexec_bash(self):
         seen = {}
@@ -184,6 +187,13 @@ class ChainThroughHelper(TempDirTest):
     def test_an_update_reaches_apt_as_the_copy_that_was_checked(self):
         data = os.urandom(5000)
         record = os.path.join(self.tmp, "installed.deb")
+        deb = os.path.join(self.bin, "dpkg-deb")          # the package checks read its fields
+        with open(deb, "w") as f:
+            f.write('#!/bin/sh\ncase "$3" in Package) echo mintcare;; Architecture) echo all;; Version) echo 9.9.9;; esac\n')
+        os.chmod(deb, 0o755)
+        with open(os.path.join(self.bin, "dpkg-query"), "w") as f:
+            f.write("#!/bin/sh\nexit 1\n")
+        os.chmod(os.path.join(self.bin, "dpkg-query"), 0o755)
         step = selfupdate.install_step(data, hashlib.sha256(data).hexdigest(), "9.9.9")
         self.assertEqual(self._run_as_root([step], RECORD=record), {"selfupdate": 0})
         with open(record, "rb") as f:

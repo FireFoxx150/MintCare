@@ -323,7 +323,7 @@ class MaintenancePage:
         step = maintenance.snapshot_step(_("a manual MintCare snapshot"))
 
         def done(results):
-            self.notify_done(results or {}, _("Snapshot"))
+            self.notify_done(results, _("Snapshot"))
             self.load_snapshots()
         self.in_thread(_("Taking a Timeshift snapshot…"), lambda: self.execute([step], [], "Snapshot"), done)
 

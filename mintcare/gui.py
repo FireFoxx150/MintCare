@@ -1107,6 +1107,9 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         return resp == Gtk.ResponseType.OK, on
 
     def notify_done(self, results, what):
+        if results is None:             # the job raised; in_thread has already logged the error
+            self.set_status(_('{0} failed — see Activity log').format(_(what)), bad=True)
+            return
         failed = [k for k, rc in results.items() if rc != 0]
         if failed:
             self.set_status(_('{0} step(s) failed — see Activity log').format(len(failed)), bad=True)
@@ -1158,7 +1161,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
                 steps = [("on-" + t.id, "Apply: " + t.title, t.apply_script())]
                 self.in_thread(_("Applying…"), lambda: self.execute([] if t.user else steps, steps if t.user else [],
                                                                     "Optimise"),
-                               lambda r: (self.notify_done(r or {}, t.title), self._refresh_tweaks(),
+                               lambda r: (self.notify_done(r, t.title), self._refresh_tweaks(),
                                           self.run_diagnose()))
 
     def _tabs(self, page, tabs):
@@ -1217,7 +1220,7 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
             return
 
         def done(results):
-            self.notify_done(results or {}, heading)
+            self.notify_done(results, heading)
             if done_cb:
                 done_cb(results or {})
         self.in_thread(status, lambda: self.execute(steps, list(user_steps), heading, snap), done)

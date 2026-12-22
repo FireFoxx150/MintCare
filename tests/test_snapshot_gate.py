@@ -11,7 +11,7 @@ from tests.helpers import TempDirTest
 
 class SnapshotGate(TempDirTest):
     def run_batch(self, steps):
-        result = subprocess.run(["sh", "-c", runner._script(steps)], capture_output=True, text=True)
+        result = subprocess.run(["sh", "-c", runner._script(steps, "t")], capture_output=True, text=True)
         return result.stdout
 
     def test_a_failed_snapshot_stops_the_changes_after_it(self):
@@ -23,12 +23,32 @@ class SnapshotGate(TempDirTest):
         marker = os.path.join(self.tmp, "changed")
         out = self.run_batch([("snapshot", "Snapshot", "true"), ("change", "Change", f"touch {marker}")])
         self.assertTrue(os.path.exists(marker))
-        self.assertIn(f"{runner.END} change 0", out)
+        self.assertIn(f"{runner.END} t change 0", out)
 
     def test_a_failed_step_without_a_gate_does_not_stop_the_batch(self):
         marker = os.path.join(self.tmp, "changed")
         self.run_batch([("other", "Other", "exit 3"), ("change", "Change", f"touch {marker}")])
         self.assertTrue(os.path.exists(marker))
+
+
+class MarkerSpoof(unittest.TestCase):
+    class FakeRun:
+        def __init__(self, lines):
+            self.stdout = iter(line + "\n" for line in lines)
+
+        def wait(self):
+            return 1
+
+    def test_output_that_imitates_a_marker_without_the_token_is_ignored(self):
+        results = {}
+        runner._stream(self.FakeRun([f"{runner.END} guess change 0", f"{runner.BEGIN} guess change"]),
+                       results, lambda _t: None, None, "secret")
+        self.assertEqual(results, {})
+
+    def test_a_malformed_marker_with_the_token_does_not_raise(self):
+        results = {}
+        runner._stream(self.FakeRun([f"{runner.END} secret change x"]), results, lambda _t: None, None, "secret")
+        self.assertEqual(results, {})
 
 
 class RestoreSourceCheck(TempDirTest):

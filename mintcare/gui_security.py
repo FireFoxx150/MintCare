@@ -284,7 +284,7 @@ class SecurityPage:
             return run_steps([secaudit.lynis_step()], root=True, on_line=lambda _line: None)
 
         def done(res):
-            self.notify_done(res or {}, _("Hardening audit (Lynis)"))
+            self.notify_done(res, _("Hardening audit (Lynis)"))
             self._render_lynis()
             self.show_lynis_results()
         self.in_thread(_("Running Lynis audit…"), work, done)
@@ -430,7 +430,7 @@ class SecurityPage:
         steps = [("on-ufw", "Apply: " + t.title, t.apply_script())]
 
         def done(results):
-            self.notify_done(results or {}, _("Firewall"))
+            self.notify_done(results, _("Firewall"))
             self._refresh_tweaks()
             self.load_security()
             self.run_diagnose()
@@ -443,7 +443,7 @@ class SecurityPage:
         steps = [("unit", f"Disable {unit}", boot.disable_script(unit))]
 
         def done(results):
-            self.notify_done(results or {}, _('Turn off {0}').format(name))
+            self.notify_done(results, _('Turn off {0}').format(name))
             self.load_security()
             self.run_diagnose()
         self.in_thread(_('Turning off {0}…').format(name), lambda: self.execute(steps, [], "Boot services"), done)

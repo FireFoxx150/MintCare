@@ -208,6 +208,11 @@ class SelfUpdate(TempDirTest):
         apt = bindir / "apt-get"
         apt.write_text('#!/bin/sh\ncp "$3" "$RECORD"\n')
         apt.chmod(0o755)
+        deb = bindir / "dpkg-deb"                 # the checks read the package's fields: a stand-in package
+        deb.write_text('#!/bin/sh\ncase "$3" in Package) echo mintcare;; Architecture) echo all;; Version) echo 9.9.9;; esac\n')
+        deb.chmod(0o755)
+        (bindir / "dpkg-query").write_text("#!/bin/sh\nexit 1\n")   # nothing installed yet
+        (bindir / "dpkg-query").chmod(0o755)
         record = Path(self.tmp) / "installed.deb"
         env = dict(os.environ, PATH=f"{bindir}:{os.environ['PATH']}", RECORD=str(record))
         done = subprocess.run(["bash", "-c", body], env=env, capture_output=True, text=True)

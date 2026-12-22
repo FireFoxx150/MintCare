@@ -227,7 +227,7 @@ class CleanPage:
 
         def done(results):
             freed = shutil.disk_usage("/").free - before
-            self.notify_done(results or {}, _("Clean-up"))
+            self.notify_done(results, _("Clean-up"))
             if freed > 0:
                 self.set_status(_('Freed {0}').format(human(freed)))
                 self.log(_('Freed {0} on /').format(human(freed)))

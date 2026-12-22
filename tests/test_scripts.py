@@ -28,7 +28,7 @@ class ScriptSyntax(unittest.TestCase):
 
     def test_combined_batch_parses(self):
         steps = [(t.id, t.title, t.apply_script()) for t in tweaks.TWEAKS]
-        ok, err = bash_syntax_ok(_script(steps))
+        ok, err = bash_syntax_ok(_script(steps, "t"))
         self.assertTrue(ok, err)
 
     def test_check_fix_scripts_parse(self):
@@ -86,7 +86,7 @@ class TestUntrustedText(unittest.TestCase):
             sid, title, body = secaudit.quarantine_step([os.path.join(d, name)], home=d)
             body = body.replace("/var/lib/mintcare/quarantine", os.path.join(d, "q"))
             kill = processes.end_step(999999, f"$(touch {mark})`touch {mark}`")
-            out = subprocess.run(["bash", "-c", _script([(sid, title, body), kill])],
+            out = subprocess.run(["bash", "-c", _script([(sid, title, body), kill], "t")],
                                  capture_output=True, text=True, cwd=d).stdout
             self.assertFalse(os.path.exists(mark), out)
             self.assertIn(f"==> End $(touch {mark})", out)

@@ -4,6 +4,8 @@ plus export/import of MintCare settings. Runs as you; no root needed.
 Layout: <destination>/MintCare-backups/<computer>/<YYYY-MM-DD_HH-MM>/<folders…>
 """
 
+import contextlib
+import fcntl
 import fnmatch
 import json
 import os
@@ -120,6 +122,33 @@ def _skipped(path, folder, excludes):
     return False
 
 
+SOURCES_FILE = ".mintcare-sources.json"      # written into each snapshot: the folder each stored key came from
+
+
+def _within(path, root):
+    """True if path is root or inside it, by its text (so /home/matthew2 is not inside /home/matthew). Keys and
+    snapshot records use this, so a symlinked folder keeps the key it was recorded under."""
+    p, r = os.path.abspath(path), os.path.abspath(root)
+    return p == r or p.startswith(r.rstrip(os.sep) + os.sep)
+
+
+def _under(path, root):
+    """As _within, but with real paths: a link can't make a folder look outside a backup it is in."""
+    return _within(os.path.realpath(path), os.path.realpath(root))
+
+
+@contextlib.contextmanager
+def _backup_lock(r):
+    """An exclusive lock on the destination for the whole backup. Yields False if another backup holds it."""
+    with open(r / ".lock", "w") as fh:
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            yield False
+            return
+        yield True
+
+
 def run_backup(b=None, progress=lambda pct, text: None, cancel=lambda: False):
     """Make one snapshot. Returns {'ok', 'snapshot', 'transferred', 'files', 'error'}, and 'skipped' and 'warning'
     when rsync could not copy some files."""
@@ -130,12 +159,23 @@ def run_backup(b=None, progress=lambda pct, text: None, cancel=lambda: False):
     folders = [f for f in b["folders"] if os.path.isdir(f)]
     if not folders:
         return {"ok": False, "error": _("None of the chosen folders exist")}
+    if any(_under(b["dest"], f) for f in folders):          # a backup that copies itself grows without end
+        return {"ok": False, "error": _("The backup drive is inside a folder being backed up. Choose another drive.")}
     r = root(b["dest"])
     r.mkdir(parents=True, exist_ok=True)
+    with _backup_lock(r) as free:
+        if not free:
+            return {"ok": False, "error": _("Another backup to this drive is already running")}
+        return _backup_once(b, folders, r, progress, cancel)
+
+
+def _backup_once(b, folders, r, progress, cancel):
     prev = snapshots(b["dest"])
     name = time.strftime("%Y-%m-%d_%H-%M")
     target = r / name
     partial = r / (name + ".partial")
+    if target.exists() or partial.exists() or (r / (name + ".incomplete")).exists():
+        return {"ok": False, "error": _("A backup was already made this minute. Try again in a minute.")}
     fs = fstype(b["dest"])
     args = ["rsync", "-rlt" if fs in NO_HARDLINKS | {"ntfs", "ntfs3", "fuseblk"} else "-a", "--relative",
             "--delete", "--info=progress2", "--no-inc-recursive", "--stats", "--human-readable"]
@@ -144,7 +184,7 @@ def run_backup(b=None, progress=lambda pct, text: None, cancel=lambda: False):
     for ex in b.get("excludes", DEFAULT_EXCLUDES):
         args.append(f"--exclude={ex}")
     # "/home/you/./Documents" makes --relative keep just "Documents/…" inside the snapshot
-    args += [f"{HOME}/./{os.path.relpath(f, HOME)}" if f.startswith(str(HOME)) else f for f in folders]
+    args += [f"{HOME}/./{os.path.relpath(f, HOME)}" if _within(f, HOME) else f for f in folders]
     args.append(str(partial) + "/")
     proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
     stats, tail, skipped = {}, [], []
@@ -190,6 +230,7 @@ def run_backup(b=None, progress=lambda pct, text: None, cancel=lambda: False):
         # list, so it cannot displace the last complete snapshot: nothing is pruned and latest is left alone.
         target = r / (name + ".incomplete")
         partial.rename(target)
+    (target / SOURCES_FILE).write_text(json.dumps({_key(f): f for f in folders}))   # where each key came from
     result = {"ok": rc == 0, "snapshot": str(target), "files": stats.get("files", "?"),
               "transferred": stats.get("transferred", "?"), "ts": time.time()}
     if rc != 0:
@@ -215,16 +256,27 @@ def run_backup(b=None, progress=lambda pct, text: None, cancel=lambda: False):
 def _key(folder):
     """How a backed-up folder is stored inside a snapshot: relative to home, or its full path without
     the leading slash for folders elsewhere."""
-    return os.path.relpath(folder, HOME) if folder.startswith(str(HOME) + os.sep) else folder.lstrip("/")
+    return os.path.relpath(folder, HOME) if _within(folder, HOME) else folder.lstrip("/")
 
 
-def _origin(rel, folders):
-    """Where a path inside a snapshot came from."""
-    for f in sorted(folders, key=len, reverse=True):
-        key = _key(f)
+def _sources(snapshot):
+    """The {key: folder} record a snapshot wrote when it was made, or None for snapshots made before it existed."""
+    try:
+        data = json.loads((Path(snapshot) / SOURCES_FILE).read_text())
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) and all(isinstance(v, str) for v in data.values()) else None
+
+
+def _origin(rel, folders, sources=None):
+    """Where a path inside a snapshot came from. The snapshot's own record is used when it has one; otherwise
+    the folders chosen now. A path that matches neither raises ValueError rather than being guessed."""
+    mapping = sources if sources is not None else {_key(f): f for f in folders}
+    for key in sorted(mapping, key=len, reverse=True):
         if rel == key or rel.startswith(key + os.sep):
-            return str(HOME / rel) if f.startswith(str(HOME) + os.sep) else "/" + rel
-    return str(HOME / rel)
+            rest = rel[len(key):].lstrip(os.sep)
+            return os.path.join(mapping[key], rest) if rest else mapping[key]
+    raise ValueError(rel)
 
 
 def _via_symlink(dest):
@@ -246,23 +298,30 @@ def restore(snapshot, paths, folders=None):
     overwritten are kept beside them as NAME.before-restore. Returns [(path, ok, message)]."""
     snapshot = os.path.realpath(snapshot)
     folders = folders if folders is not None else config()["folders"]
+    sources = _sources(snapshot)
+    suffix = ".before-restore-" + time.strftime("%Y%m%d-%H%M%S")   # a new name each time, so an older copy survives
     results = []
     for p in paths:
         src = os.path.realpath(p)
         if src == snapshot:                                  # the whole snapshot: each backed-up folder in it
-            inside = [os.path.join(snapshot, _key(f)) for f in folders]
+            keys = sources if sources is not None else {_key(f): f for f in folders}
+            inside = [os.path.join(snapshot, key) for key in keys]
             results += restore(snapshot, [d for d in inside if os.path.exists(d)], folders)
             continue
         if not src.startswith(snapshot + os.sep):
-            results.append((p, False, "not inside this snapshot"))
+            results.append((p, False, _("not inside this snapshot")))
             continue
-        dest = _origin(os.path.relpath(src, snapshot), folders)
+        try:
+            dest = _origin(os.path.relpath(src, snapshot), folders, sources)
+        except ValueError:
+            results.append((p, False, _("This backup doesn't record where that came from, so nothing was written")))
+            continue
         if _via_symlink(dest):
             results.append((dest, False, _("the path goes through a symlink, so nothing was written")))
             continue
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         # --no-links: a symlink on the snapshot media is skipped, never recreated under HOME
-        args = ["rsync", "-a", "--no-links", "--backup", "--suffix=.before-restore"]
+        args = ["rsync", "-a", "--no-links", "--backup", "--suffix=" + suffix]
         args += [src + "/", dest + "/"] if os.path.isdir(src) else [src, dest]
         rc, o = run(args, timeout=3600)
         results.append((dest, rc == 0, o.strip()[-200:]))

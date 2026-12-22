@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 08:33+0000\n"
+"POT-Creation-Date: 2026-12-22 08:49+0000\n"
 "PO-Revision-Date: 2026-10-14 12:00+0000\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: Spanish\n"
@@ -37,21 +37,21 @@ msgstr "La batería está al {0}% y no se carga"
 msgid "{0} is running hot: {1:.0f}°C"
 msgstr "{0} está muy caliente: {1:.0f} °C"
 
-#: mintcare/backup.py:84
+#: mintcare/backup.py:86
 msgid "No backup destination chosen yet"
 msgstr "Aún no se ha elegido un destino para las copias"
 
-#: mintcare/backup.py:87
+#: mintcare/backup.py:89
 #, python-brace-format
 msgid "{0} isn't available — is the drive connected and mounted?"
 msgstr "{0} no está disponible — ¿está el disco conectado y montado?"
 
-#: mintcare/backup.py:89
+#: mintcare/backup.py:91
 #, python-brace-format
 msgid "You can't write to {0}"
 msgstr "No puedes escribir en {0}"
 
-#: mintcare/backup.py:92
+#: mintcare/backup.py:94
 msgid ""
 "This folder is on the same drive as your home folder — if that drive fails, "
 "the backup goes with it. Choose another drive."
@@ -59,7 +59,7 @@ msgstr ""
 "Esta carpeta está en el mismo disco que tu carpeta personal — si ese disco "
 "falla, la copia se pierde con él. Elige otro disco."
 
-#: mintcare/backup.py:98
+#: mintcare/backup.py:100
 #, python-brace-format
 msgid ""
 "The drive uses {0}, which can't hard-link files, so every snapshot is a full "
@@ -68,25 +68,38 @@ msgstr ""
 "El disco usa {0}, que no admite enlaces duros, así que cada instantánea es "
 "una copia completa. ext4 o NTFS ahorran mucho espacio."
 
-#: mintcare/backup.py:100
+#: mintcare/backup.py:102
 msgid "unknown filesystem"
 msgstr "sistema de archivos desconocido"
 
-#: mintcare/backup.py:100
+#: mintcare/backup.py:102
 #, python-brace-format
 msgid "{0} free on the destination ({1})"
 msgstr "{0} libres en el destino ({1})"
 
-#: mintcare/backup.py:132 mintcare/backup.py:319
+#: mintcare/backup.py:161 mintcare/backup.py:378
 msgid "None of the chosen folders exist"
 msgstr "No existe ninguna de las carpetas elegidas"
 
-#: mintcare/backup.py:172
+#: mintcare/backup.py:163
+msgid ""
+"The backup drive is inside a folder being backed up. Choose another drive."
+msgstr "La unidad de copias está dentro de una carpeta que se copia. Elige otra unidad."
+
+#: mintcare/backup.py:168
+msgid "Another backup to this drive is already running"
+msgstr "Ya hay otra copia de seguridad en curso en esta unidad"
+
+#: mintcare/backup.py:178
+msgid "A backup was already made this minute. Try again in a minute."
+msgstr "Ya se hizo una copia de seguridad en este minuto. Vuelve a intentarlo en un minuto."
+
+#: mintcare/backup.py:212
 #, python-brace-format
 msgid "rsync failed (exit {0}): "
 msgstr "rsync falló (salida {0}): "
 
-#: mintcare/backup.py:197
+#: mintcare/backup.py:238
 #, python-brace-format
 msgid ""
 "{0} file could not be copied, so this backup is incomplete. The last "
@@ -94,42 +107,57 @@ msgid ""
 msgid_plural ""
 "{0} files could not be copied, so this backup is incomplete. The last "
 "complete backup was kept."
-msgstr[0] "{0} archivo no se pudo copiar, así que esta copia de seguridad está incompleta. Se conservó la última copia completa."
-msgstr[1] "{0} archivos no se pudieron copiar, así que esta copia de seguridad está incompleta. Se conservó la última copia completa."
+msgstr[0] ""
+"{0} archivo no se pudo copiar, así que esta copia de seguridad está "
+"incompleta. Se conservó la última copia completa."
+msgstr[1] ""
+"{0} archivos no se pudieron copiar, así que esta copia de seguridad está "
+"incompleta. Se conservó la última copia completa."
 
-#: mintcare/backup.py:202
+#: mintcare/backup.py:243
 msgid ""
 "Files changed or disappeared during the backup, so it is incomplete. The "
 "last complete backup was kept."
-msgstr "Durante la copia de seguridad hubo archivos modificados o que desaparecieron, así que está incompleta. Se conservó la última copia completa."
+msgstr ""
+"Durante la copia de seguridad hubo archivos modificados o que "
+"desaparecieron, así que está incompleta. Se conservó la última copia "
+"completa."
 
-#: mintcare/backup.py:210
+#: mintcare/backup.py:251
 #, python-brace-format
 msgid "Backed up {0} folder(s) to {1}"
 msgstr "Copiadas {0} carpeta(s) en {1}"
 
-#: mintcare/backup.py:211
+#: mintcare/backup.py:252
 #, python-brace-format
 msgid "{0} files changed"
 msgstr "{0} archivos cambiados"
 
-#: mintcare/backup.py:261
+#: mintcare/backup.py:312
+msgid "not inside this snapshot"
+msgstr "no está dentro de esta copia"
+
+#: mintcare/backup.py:317
+msgid "This backup doesn't record where that came from, so nothing was written"
+msgstr "Esta copia no registra de dónde viene eso, así que no se escribió nada"
+
+#: mintcare/backup.py:320
 msgid "the path goes through a symlink, so nothing was written"
 msgstr "la ruta pasa por un enlace simbólico, así que no se escribió nada"
 
-#: mintcare/backup.py:290
+#: mintcare/backup.py:349
 msgid "Choose a folder or repository first"
 msgstr "Elige primero una carpeta o un repositorio"
 
-#: mintcare/backup.py:299
+#: mintcare/backup.py:358
 msgid "Type a password first"
 msgstr "Escribe primero una contraseña"
 
-#: mintcare/backup.py:392
+#: mintcare/backup.py:451
 msgid "This isn't a MintCare settings file"
 msgstr "Esto no es un archivo de configuración de MintCare"
 
-#: mintcare/backup.py:448
+#: mintcare/backup.py:507
 #, python-brace-format
 msgid "rsync could not finish comparing {0} (exit {1})"
 msgstr "rsync no pudo terminar la comparación de {0} (código {1})"
@@ -1770,7 +1798,7 @@ msgstr ""
 "Por favor, déjalo como está. Desactivar los señuelos en la página Seguridad "
 "lo elimina.\n"
 
-#: mintcare/guard.py:123
+#: mintcare/guard.py:126
 #, python-brace-format
 msgid ""
 "Possible malware in Downloads: {0}. Keep it closed and check it on the "
@@ -1779,7 +1807,7 @@ msgstr ""
 "Posible malware en Descargas: {0}. Ciérralo y revísalo en la página "
 "Seguridad."
 
-#: mintcare/guard.py:127
+#: mintcare/guard.py:130
 #, python-brace-format
 msgid ""
 "MintCare could not check {0} for malware, so it is not known to be safe. "
@@ -1788,7 +1816,7 @@ msgstr ""
 "MintCare no pudo comprobar {0} en busca de malware, así que no se sabe si es "
 "seguro. Compruébelo antes de abrirlo."
 
-#: mintcare/guard.py:181
+#: mintcare/guard.py:184
 #, python-brace-format
 msgid ""
 "A decoy file in Documents was deleted or renamed: {0}. Something may be "
@@ -1797,7 +1825,7 @@ msgstr ""
 "Un archivo señuelo de Documentos fue borrado o renombrado: {0}. Algo puede "
 "estar modificando tus archivos."
 
-#: mintcare/guard.py:184
+#: mintcare/guard.py:187
 #, python-brace-format
 msgid ""
 "A decoy file in Documents was changed: {0}. Something may be changing your "
@@ -1806,7 +1834,7 @@ msgstr ""
 "Un archivo señuelo de Documentos cambió: {0}. Algo puede estar modificando "
 "tus archivos."
 
-#: mintcare/guard.py:235
+#: mintcare/guard.py:238
 msgid "ClamAV isn't installed (clamscan not found)"
 msgstr "ClamAV no está instalado (no se encuentra clamscan)"
 
@@ -2171,7 +2199,7 @@ msgstr "Página siguiente"
 msgid "Previous page"
 msgstr "Página anterior"
 
-#: mintcare/gui.py:819 mintcare/gui.py:1386
+#: mintcare/gui.py:819 mintcare/gui.py:1389
 msgid "Export health report"
 msgstr "Exportar informe de salud"
 
@@ -2247,8 +2275,8 @@ msgstr ""
 msgid "Remember my choice"
 msgstr "Recordar mi elección"
 
-#: mintcare/gui.py:1061 mintcare/gui.py:1272 mintcare/gui.py:1287
-#: mintcare/gui.py:1389 mintcare/gui.py:1443 mintcare/gui_backup.py:124
+#: mintcare/gui.py:1061 mintcare/gui.py:1275 mintcare/gui.py:1290
+#: mintcare/gui.py:1392 mintcare/gui.py:1446 mintcare/gui_backup.py:124
 #: mintcare/gui_backup.py:405 mintcare/gui_backup.py:418
 #: mintcare/gui_log.py:147 mintcare/gui_processes.py:225
 #: mintcare/gui_processes.py:261 mintcare/gui_space.py:98
@@ -2279,227 +2307,232 @@ msgstr "Carpetas de estos programas en la carpeta personal:"
 msgid "Also move these folders to the Trash"
 msgstr "Mover también estas carpetas a la papelera"
 
-#: mintcare/gui.py:1112
+#: mintcare/gui.py:1111
+#, python-brace-format
+msgid "{0} failed — see Activity log"
+msgstr "{0} falló — consulta el registro de actividad"
+
+#: mintcare/gui.py:1115
 #, python-brace-format
 msgid "{0} step(s) failed — see Activity log"
 msgstr "{0} paso(s) fallaron — mira el Registro de actividad"
 
-#: mintcare/gui.py:1114
+#: mintcare/gui.py:1117
 #, python-brace-format
 msgid "{0} complete"
 msgstr "{0} completado"
 
-#: mintcare/gui.py:1146
+#: mintcare/gui.py:1149
 msgid "Nothing to fix there right now"
 msgstr "Ahora mismo no hay nada que corregir ahí"
 
-#: mintcare/gui.py:1159
+#: mintcare/gui.py:1162
 msgid "Applying…"
 msgstr "Aplicando…"
 
-#: mintcare/gui.py:1231 mintcare/gui_diagnose.py:314
+#: mintcare/gui.py:1234 mintcare/gui_diagnose.py:314
 #, python-brace-format
 msgid "Could not start {0}: {1}"
 msgstr "No se pudo iniciar {0}: {1}"
 
-#: mintcare/gui.py:1237
+#: mintcare/gui.py:1240
 #, python-brace-format
 msgid "Could not open {0}: {1}"
 msgstr "No se pudo abrir {0}: {1}"
 
-#: mintcare/gui.py:1275
+#: mintcare/gui.py:1278
 msgid "Restore selected"
 msgstr "Restaurar lo seleccionado"
 
-#: mintcare/gui.py:1287 mintcare/gui_space.py:654
+#: mintcare/gui.py:1290 mintcare/gui_space.py:654
 msgid "Choose"
 msgstr "Elegir"
 
-#: mintcare/gui.py:1303
+#: mintcare/gui.py:1306
 msgid "System tray icon needs the XApp library (gir1.2-xapp-1.0)."
 msgstr "El icono de bandeja necesita la biblioteca XApp (gir1.2-xapp-1.0)."
 
-#: mintcare/gui.py:1304
+#: mintcare/gui.py:1307
 msgid "Tray icon not available on this desktop"
 msgstr "El icono de bandeja no está disponible en este escritorio"
 
-#: mintcare/gui.py:1312
+#: mintcare/gui.py:1315
 msgid "Open MintCare"
 msgstr "Abrir MintCare"
 
-#: mintcare/gui.py:1312 mintcare/gui_maintenance.py:90
+#: mintcare/gui.py:1315 mintcare/gui_maintenance.py:90
 msgid "Run check-up now"
 msgstr "Hacer la revisión ahora"
 
-#: mintcare/gui.py:1313 mintcare/gui_dashboard.py:96
+#: mintcare/gui.py:1316 mintcare/gui_dashboard.py:96
 #: mintcare/gui_dashboard.py:194
 msgid "Quick clean"
 msgstr "Limpieza rápida"
 
-#: mintcare/gui.py:1334
+#: mintcare/gui.py:1337
 msgid "MintCare — scanning…"
 msgstr "MintCare — analizando…"
 
-#: mintcare/gui.py:1338
+#: mintcare/gui.py:1341
 #, python-brace-format
 msgid "MintCare — health {0}/100"
 msgstr "MintCare — salud {0}/100"
 
-#: mintcare/gui.py:1339
+#: mintcare/gui.py:1342
 msgid ", all good"
 msgstr ", todo bien"
 
-#: mintcare/gui.py:1339
+#: mintcare/gui.py:1342
 #, python-brace-format
 msgid ", {0} issue(s) to look at"
 msgstr ", {0} problema(s) que revisar"
 
-#: mintcare/gui.py:1379
+#: mintcare/gui.py:1382
 msgid "MintCare will start in the tray when you log in"
 msgstr "MintCare se iniciará en la bandeja al entrar en la sesión"
 
-#: mintcare/gui.py:1382
+#: mintcare/gui.py:1385
 msgid "MintCare won't start at login"
 msgstr "MintCare no se iniciará al entrar en la sesión"
 
-#: mintcare/gui.py:1383
+#: mintcare/gui.py:1386
 msgid "Start in tray at login: off"
 msgstr "Iniciar en la bandeja al entrar: desactivado"
 
-#: mintcare/gui.py:1383
+#: mintcare/gui.py:1386
 msgid "Start in tray at login: on"
 msgstr "Iniciar en la bandeja al entrar: activado"
 
-#: mintcare/gui.py:1389 mintcare/gui_backup.py:405 mintcare/gui_log.py:147
+#: mintcare/gui.py:1392 mintcare/gui_backup.py:405 mintcare/gui_log.py:147
 #: mintcare/gui_startup.py:84
 msgid "Export"
 msgstr "Exportar"
 
-#: mintcare/gui.py:1396
+#: mintcare/gui.py:1399
 msgid "Format:"
 msgstr "Formato:"
 
-#: mintcare/gui.py:1397 mintcare/gui_maintenance.py:79
+#: mintcare/gui.py:1400 mintcare/gui_maintenance.py:79
 msgid "PDF"
 msgstr "PDF"
 
-#: mintcare/gui.py:1398
+#: mintcare/gui.py:1401
 msgid "Web page (HTML)"
 msgstr "Página web (HTML)"
 
-#: mintcare/gui.py:1408
+#: mintcare/gui.py:1411
 msgid ""
 "Leave out personal details (computer name, user name, drive serial numbers)"
 msgstr ""
 "Omitir datos personales (nombre del equipo, de usuario y números de serie de "
 "los discos)"
 
-#: mintcare/gui.py:1429
+#: mintcare/gui.py:1432
 msgid "Could not build the report"
 msgstr "No se pudo generar el informe"
 
-#: mintcare/gui.py:1436
+#: mintcare/gui.py:1439
 msgid "Building health report…"
 msgstr "Generando el informe de salud…"
 
-#: mintcare/gui.py:1440
+#: mintcare/gui.py:1443
 msgid "Save support bundle"
 msgstr "Guardar paquete de soporte"
 
-#: mintcare/gui.py:1443
+#: mintcare/gui.py:1446
 msgid "Save"
 msgstr "Guardar"
 
-#: mintcare/gui.py:1460 mintcare/gui.py:1461
+#: mintcare/gui.py:1463 mintcare/gui.py:1464
 #, python-brace-format
 msgid "Support bundle saved to {0}"
 msgstr "Paquete de soporte guardado en {0}"
 
-#: mintcare/gui.py:1463
+#: mintcare/gui.py:1466
 msgid "Could not write the support bundle"
 msgstr "No se pudo escribir el paquete de soporte"
 
-#: mintcare/gui.py:1464
+#: mintcare/gui.py:1467
 msgid "Building support bundle…"
 msgstr "Creando paquete de soporte…"
 
-#: mintcare/gui.py:1473
+#: mintcare/gui.py:1476
 msgid ""
 "WebKit is not available for PDF output; saved the report as HTML instead."
 msgstr ""
 "WebKit no está disponible para generar PDF; el informe se guardó en HTML."
 
-#: mintcare/gui.py:1491
+#: mintcare/gui.py:1494
 #, python-brace-format
 msgid "PDF export failed: {0}"
 msgstr "Falló la exportación a PDF: {0}"
 
-#: mintcare/gui.py:1492
+#: mintcare/gui.py:1495
 msgid "PDF export failed"
 msgstr "Falló la exportación a PDF"
 
-#: mintcare/gui.py:1513
+#: mintcare/gui.py:1516
 #, python-brace-format
 msgid "Exported health report ({0})"
 msgstr "Informe de salud exportado ({0})"
 
-#: mintcare/gui.py:1514
+#: mintcare/gui.py:1517
 #, python-brace-format
 msgid "Health report saved: {0}"
 msgstr "Informe de salud guardado: {0}"
 
-#: mintcare/gui.py:1515 mintcare/maintenance.py:416
+#: mintcare/gui.py:1518 mintcare/maintenance.py:416
 #, python-brace-format
 msgid "Report saved: {0}"
 msgstr "Informe guardado: {0}"
 
-#: mintcare/gui.py:1523
+#: mintcare/gui.py:1526
 msgid "Clean, optimise and repair Linux Mint."
 msgstr "Limpia, optimiza y repara Linux Mint."
 
-#: mintcare/gui.py:1547 mintcare/gui.py:1553
+#: mintcare/gui.py:1550 mintcare/gui.py:1556
 #, python-brace-format
 msgid "MintCare {0} is available"
 msgstr "MintCare {0} está disponible"
 
-#: mintcare/gui.py:1548
+#: mintcare/gui.py:1551
 #, python-brace-format
 msgid "You have {0}. "
 msgstr "Tienes {0}. "
 
-#: mintcare/gui.py:1549
+#: mintcare/gui.py:1552
 msgid "Update installs the verified package from GitHub."
 msgstr "Actualizar instala el paquete verificado desde GitHub."
 
-#: mintcare/gui.py:1550
+#: mintcare/gui.py:1553
 msgid "You're running from source — update with 'git pull'."
 msgstr "Lo estás ejecutando desde el código fuente — actualiza con 'git pull'."
 
-#: mintcare/gui.py:1554
+#: mintcare/gui.py:1557
 #, python-brace-format
 msgid "MintCare {0} is up to date"
 msgstr "MintCare {0} está al día"
 
-#: mintcare/gui.py:1555 mintcare/gui.py:1582 mintcare/gui.py:1589
+#: mintcare/gui.py:1558 mintcare/gui.py:1585 mintcare/gui.py:1592
 msgid "Couldn't reach GitHub to check for updates"
 msgstr "No se pudo contactar con GitHub para buscar actualizaciones"
 
-#: mintcare/gui.py:1564
+#: mintcare/gui.py:1567
 msgid "No newer MintCare version found"
 msgstr "No hay una versión más nueva de MintCare"
 
-#: mintcare/gui.py:1567
+#: mintcare/gui.py:1570
 msgid "Running from source: update with 'git pull' in the project folder"
 msgstr ""
 "Ejecutando desde el código fuente: actualiza con 'git pull' en la carpeta "
 "del proyecto"
 
-#: mintcare/gui.py:1569
+#: mintcare/gui.py:1572
 #, python-brace-format
 msgid "Update MintCare to {0}?"
 msgstr "¿Actualizar MintCare a {0}?"
 
-#: mintcare/gui.py:1570
+#: mintcare/gui.py:1573
 #, python-brace-format
 msgid ""
 "Downloads <tt>{0}</tt> ({1}) from GitHub, checks its SHA-256 checksum, then "
@@ -2508,11 +2541,11 @@ msgstr ""
 "Descarga <tt>{0}</tt> ({1}) de GitHub, comprueba su suma SHA-256 y lo "
 "instala. Después MintCare se reinicia."
 
-#: mintcare/gui.py:1572
+#: mintcare/gui.py:1575
 msgid "a MintCare update"
 msgstr "una actualización de MintCare"
 
-#: mintcare/gui.py:1577
+#: mintcare/gui.py:1580
 #, python-brace-format
 msgid ""
 "\n"
@@ -2521,35 +2554,35 @@ msgstr ""
 "\n"
 "━━━ Actualizando MintCare a {0} ━━━"
 
-#: mintcare/gui.py:1584
+#: mintcare/gui.py:1587
 msgid "The latest MintCare release has changed. Check for updates again."
 msgstr ""
 "La última versión de MintCare ha cambiado. Vuelve a buscar actualizaciones."
 
-#: mintcare/gui.py:1592
+#: mintcare/gui.py:1595
 #, python-brace-format
 msgid "Downloaded and verified {0} (sha256 {1}…)"
 msgstr "Descargado y verificado {0} (sha256 {1}…)"
 
-#: mintcare/gui.py:1597
+#: mintcare/gui.py:1600
 msgid "The update didn't install — see Activity log"
 msgstr "La actualización no se instaló — mira el Registro de actividad"
 
-#: mintcare/gui.py:1599
+#: mintcare/gui.py:1602
 #, python-brace-format
 msgid "Updated MintCare to {0}"
 msgstr "MintCare actualizado a {0}"
 
-#: mintcare/gui.py:1600
+#: mintcare/gui.py:1603
 #, python-brace-format
 msgid "MintCare {0} is installed"
 msgstr "MintCare {0} está instalado"
 
-#: mintcare/gui.py:1600
+#: mintcare/gui.py:1603
 msgid "Restart MintCare now to use it?"
 msgstr "¿Reiniciar MintCare ahora para usarlo?"
 
-#: mintcare/gui.py:1603
+#: mintcare/gui.py:1606
 msgid "Updating MintCare…"
 msgstr "Actualizando MintCare…"
 
@@ -6342,7 +6375,9 @@ msgstr "Elige una carpeta del disco que quieres borrar"
 msgid ""
 "That disk holds the system. Choose a folder on another disk to wipe its free "
 "space."
-msgstr "Este disco contiene el sistema. Elige una carpeta en otro disco para borrar su espacio libre."
+msgstr ""
+"Este disco contiene el sistema. Elige una carpeta en otro disco para borrar "
+"su espacio libre."
 
 #: mintcare/gui_space.py:679
 msgid "Wipe the free space on this disk?"
@@ -6355,7 +6390,12 @@ msgid ""
 "data for a while, then deletes the filler. About 1 GB is left free. Other "
 "programs may fail while the disk is full, and a large disk can take hours. "
 "On SSDs, deleted data may still be recoverable."
-msgstr "Esto llena el espacio libre del disco que contiene <tt>{0}</tt> con datos aleatorios durante un rato y luego borra el archivo de relleno. Quedan libres unos 1 GB. Otros programas pueden fallar mientras el disco esté lleno, y un disco grande puede tardar horas. En los SSD, los datos borrados aún podrían recuperarse."
+msgstr ""
+"Esto llena el espacio libre del disco que contiene <tt>{0}</tt> con datos "
+"aleatorios durante un rato y luego borra el archivo de relleno. Quedan "
+"libres unos 1 GB. Otros programas pueden fallar mientras el disco esté "
+"lleno, y un disco grande puede tardar horas. En los SSD, los datos borrados "
+"aún podrían recuperarse."
 
 #: mintcare/gui_space.py:685 mintcare/gui_space.py:686
 #: mintcare/gui_space.py:687
@@ -8520,11 +8560,11 @@ msgstr "Cambios recientes de MintCare"
 msgid "Created with MintCare — clean, optimise and repair Linux Mint."
 msgstr "Creado con MintCare — limpia, optimiza y repara Linux Mint."
 
-#: mintcare/runner.py:92
+#: mintcare/runner.py:94
 msgid "The snapshot failed, so the changes after it were not made."
 msgstr "La instantánea falló, así que los cambios posteriores no se hicieron."
 
-#: mintcare/runner.py:94
+#: mintcare/runner.py:96
 msgid "Authentication was cancelled or failed."
 msgstr "Se canceló o falló la autenticación."
 
@@ -8718,17 +8758,33 @@ msgstr "Esta versión no tiene ningún .deb adjunto"
 msgid "The download is bigger than the release says — not installing it"
 msgstr "La descarga es más grande de lo que indica la versión — no se instala"
 
-#: mintcare/selfupdate.py:192
+#: mintcare/selfupdate.py:193
 msgid "Downloaded file does not match the release checksum — not installing it"
 msgstr ""
 "El archivo descargado no coincide con la suma de verificación de la versión "
 "— no se instala"
 
-#: mintcare/selfupdate.py:194
+#: mintcare/selfupdate.py:195
 msgid "The release has no checksum to verify against — not installing it"
 msgstr ""
 "La versión no tiene suma de verificación con la que comprobarla — no se "
 "instala"
+
+#: mintcare/selfupdate.py:215
+msgid "Not a MintCare package"
+msgstr "No es un paquete de MintCare"
+
+#: mintcare/selfupdate.py:216
+msgid "Wrong architecture"
+msgstr "Arquitectura incorrecta"
+
+#: mintcare/selfupdate.py:217
+msgid "The package is not the release it claims to be"
+msgstr "El paquete no es la versión que dice ser"
+
+#: mintcare/selfupdate.py:220
+msgid "Refusing to install an older version"
+msgstr "No se instala una versión anterior"
 
 #: mintcare/shred.py:39
 msgid "Could not create the filler file"
@@ -8842,7 +8898,9 @@ msgstr ""
 msgid ""
 "{0} is no longer a plain file without special privileges, so it is not "
 "restored."
-msgstr "{0} ya no es un archivo normal sin privilegios especiales, así que no se restaura."
+msgstr ""
+"{0} ya no es un archivo normal sin privilegios especiales, así que no se "
+"restaura."
 
 #: mintcare/startup_list.py:11
 #, python-brace-format

@@ -3,6 +3,7 @@
 import collections
 import fcntl
 import os
+import secrets
 import shlex
 from .i18n import _
 import subprocess
@@ -25,12 +26,12 @@ ROOT_RUN = (
 GATE_IDS = {"snapshot"}
 
 
-def _script(steps):
+def _script(steps, token):
     parts = ["#!/bin/bash", "export DEBIAN_FRONTEND=noninteractive LC_ALL=C"]
     for sid, title, body in steps:
-        parts.append(f'echo "{BEGIN} {sid}"\necho {shlex.quote("==> " + title)}\n'
+        parts.append(f'echo "{BEGIN} {token} {sid}"\necho {shlex.quote("==> " + title)}\n'
                      f"(\n{body}\n) </dev/null 2>&1\n"
-                     f'rc=$?\necho "{END} {sid} $rc"')
+                     f'rc=$?\necho "{END} {token} {sid} $rc"')
         if sid in GATE_IDS:
             parts.append('[ "$rc" -eq 0 ] || exit 1')
     return "\n".join(parts) + "\n"
@@ -70,7 +71,8 @@ def run_steps(steps, root, on_line=print, tails=None):
     """
     if not steps:
         return {}
-    batch = _sealed(_script(steps))
+    token = secrets.token_hex(16)          # unknown to the steps' output, so it can't forge a result
+    batch = _sealed(_script(steps, token))
     if root and os.geteuid() != 0:
         # The .deb ships a helper with its own polkit action, so the prompt
         # names MintCare; running from source falls back to plain bash.
@@ -82,7 +84,7 @@ def run_steps(steps, root, on_line=print, tails=None):
         # Root output can hold bytes that are not UTF-8; they show as U+FFFD rather than stop the batch.
         with subprocess.Popen(cmd, stdin=batch, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                               text=True, errors="replace", bufsize=1) as p:
-            prc = _stream(p, results, on_line, tails)
+            prc = _stream(p, results, on_line, tails, token)
     finally:
         os.close(batch)
     for sid, _t, _b in steps:
@@ -95,17 +97,17 @@ def run_steps(steps, root, on_line=print, tails=None):
     return results
 
 
-def _stream(p, results, on_line, tails=None):
+def _stream(p, results, on_line, tails=None, token=""):
     current = None
     for line in p.stdout:
         line = line.rstrip("\n")
-        if line.startswith(BEGIN):
-            current = line.split()[1] if len(line.split()) > 1 else None
+        parts = line.split()
+        if len(parts) == 3 and parts[0] == BEGIN and parts[1] == token:
+            current = parts[2]
             continue
-        if line.startswith(END):
-            _x, sid, rc = line.split()
-            results[sid] = int(rc)
-            on_line("    ✔ done" if rc == "0" else f"    ✖ failed (exit {rc})")
+        if len(parts) == 4 and parts[0] == END and parts[1] == token and parts[3].isdigit():
+            results[parts[2]] = int(parts[3])
+            on_line("    ✔ done" if parts[3] == "0" else f"    ✖ failed (exit {parts[3]})")
             continue
         if line.startswith("(Reading database ...") and "files and directories" not in line:
             continue  # dpkg progress spam

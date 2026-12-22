@@ -355,9 +355,8 @@ def write_support_bundle(path, progress=lambda _s: None):
     page = render_html(collect(True, progress))
     hw = "\n".join(f"{kind:9} {name}" + (f"  ({detail})" if detail else "")
                    for kind, name, detail in hardware.inventory())
-    activity = "\n".join(f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(ev.get('ts', 0)))}  {ev.get('kind', '')}  "
-                         f"{'ok' if ev.get('ok', True) else 'failed'}  {ev.get('title', '')}"
-                         for ev in maintenance.history(limit=300)) or "No activity recorded yet."
+    # the same privacy rule as every other export: trash entries left out, names and paths scrubbed
+    activity = activity_text(maintenance.history(limit=300), True) or "No activity recorded yet.\n"
     journal = _scrub(out(["journalctl", "-b", "-p", "warning", "--no-pager", "-n", "300"], timeout=30), True)
     readme = ("MintCare support bundle\n"
               "Send this file when asking for help. Computer name, user name, home folder paths and drive\n"
@@ -370,7 +369,7 @@ def write_support_bundle(path, progress=lambda _s: None):
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("MintCare-report.html", _scrub(page, True))
         z.writestr("hardware.txt", _scrub(hw, True))
-        z.writestr("activity.txt", _scrub(activity, True))
+        z.writestr("activity.txt", activity)
         z.writestr("journal.txt", journal or "No warnings or errors recorded in this start-up.")
         z.writestr("README.txt", readme)
     return path
