@@ -493,7 +493,8 @@ def verify(snapshot, sample=300):
 def compare_with_originals(snapshot, folders, excludes=DEFAULT_EXCLUDES):
     """Compare every file in a snapshot with its original, by checksum. Returns (files checked, paths that differ).
 
-    A file changed since the backup counts as different. Every file is read twice, so this can take a long time.
+    A file changed since the backup, or deleted from the original since then, counts as different. Every file
+    is read twice, so this can take a long time.
     """
     checked, differ = 0, []
     for folder in folders:
@@ -501,7 +502,8 @@ def compare_with_originals(snapshot, folders, excludes=DEFAULT_EXCLUDES):
         if not copy.is_dir():
             differ.append(folder)
             continue
-        args = ["rsync", "-rcn", "--stats", "--out-format=%i %n"] + [f"--exclude={ex}" for ex in excludes]
+        # --delete makes rsync list files that exist only in the snapshot ("*deleting"); -n changes nothing
+        args = ["rsync", "-rcn", "--delete", "--stats", "--out-format=%i %n"] + [f"--exclude={ex}" for ex in excludes]
         rc, text = run(args + [folder.rstrip("/") + "/", str(copy) + "/"], timeout=24 * 3600)
         if rc != 0:                    # an unfinished comparison proves nothing, so it counts as a failure
             differ.append(_("rsync could not finish comparing {0} (exit {1})").format(folder, rc))
@@ -513,8 +515,9 @@ def compare_with_originals(snapshot, folders, excludes=DEFAULT_EXCLUDES):
 
 
 def differing_files(listing):
-    """Files rsync's dry run would copy (new, missing or different), from a listing made with --out-format='%i %n'."""
-    return [line[12:] for line in listing.splitlines() if line.startswith(">f")]
+    """Files rsync's dry run would copy (new, missing or different) or delete (only in the snapshot), from a
+    listing made with --out-format='%i %n'. Both kinds put the name at column 12."""
+    return [line[12:] for line in listing.splitlines() if line.startswith((">f", "*deleting"))]
 
 
 def keep_plan(names, daily=7, weekly=4, monthly=12):

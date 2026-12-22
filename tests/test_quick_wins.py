@@ -193,6 +193,11 @@ class ChecksumComparison(unittest.TestCase):
         listing = ">f+++++++++ Docs/new.txt\n>f.st...... Docs/changed.txt\ncd+++++++++ Docs/\n"
         self.assertEqual(backup.differing_files(listing), ["Docs/new.txt", "Docs/changed.txt"])
 
+    def test_files_only_in_the_snapshot_are_listed_as_deleted(self):
+        listing = "*deleting   Docs/removed.txt\n*deleting   Docs/with space.txt\n>f+++++++++ Docs/new.txt\n"
+        self.assertEqual(backup.differing_files(listing),
+                         ["Docs/removed.txt", "Docs/with space.txt", "Docs/new.txt"])
+
     @unittest.skipUnless(shutil.which("rsync"), "needs rsync")
     def test_changed_and_missing_files_are_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -204,8 +209,11 @@ class ChecksumComparison(unittest.TestCase):
             write(os.path.join(src, "changed.txt"), b"new")
             write(os.path.join(copy, "changed.txt"), b"old")
             write(os.path.join(src, "missing.txt"), b"m")
+            write(os.path.join(copy, "deleted.txt"), b"gone")       # deleted from the original since the backup
+            write(os.path.join(copy, ".cache", "x"), b"x")          # excluded by default, so not a difference
             checked, differ = backup.compare_with_originals(copy_root, [src])
-            self.assertEqual(sorted(os.path.basename(p) for p in differ), ["changed.txt", "missing.txt"])
+            self.assertEqual(sorted(os.path.basename(p) for p in differ),
+                             ["changed.txt", "deleted.txt", "missing.txt"])
             self.assertGreaterEqual(checked, 3)
 
 

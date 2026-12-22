@@ -108,6 +108,13 @@ def undo_candidates(entry, pk=None):
     return [p["pkg"] for p in entry["install"] if not p["auto"] and p["pkg"] in pk and not protected(p["pkg"], pk[p["pkg"]])]
 
 
+def protected_among(names, pk=None):
+    """The system packages in names. A removal that would take any of them is refused, even when they came in
+    only as dependencies of the package the user chose."""
+    pk = installed() if pk is None else pk
+    return [n for n in names if n in pk and protected(n, pk[n])]
+
+
 def simulate_remove(names):
     """What apt would remove (names) — shown before anything is done."""
     rc, o = run(["apt-get", "-s", "-o", "Debug::NoLocking=1", "remove", *names], timeout=60)

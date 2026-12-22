@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 08:49+0000\n"
+"POT-Creation-Date: 2026-12-22 09:25+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: French\n"
@@ -85,7 +85,9 @@ msgstr "Aucun des dossiers choisis n'existe"
 #: mintcare/backup.py:163
 msgid ""
 "The backup drive is inside a folder being backed up. Choose another drive."
-msgstr "Le disque de sauvegarde se trouve dans un dossier sauvegardé. Choisissez un autre disque."
+msgstr ""
+"Le disque de sauvegarde se trouve dans un dossier sauvegardé. Choisissez un "
+"autre disque."
 
 #: mintcare/backup.py:168
 msgid "Another backup to this drive is already running"
@@ -93,7 +95,8 @@ msgstr "Une autre sauvegarde est déjà en cours sur ce disque"
 
 #: mintcare/backup.py:178
 msgid "A backup was already made this minute. Try again in a minute."
-msgstr "Une sauvegarde a déjà été faite cette minute. Réessayez dans une minute."
+msgstr ""
+"Une sauvegarde a déjà été faite cette minute. Réessayez dans une minute."
 
 #: mintcare/backup.py:212
 #, python-brace-format
@@ -139,7 +142,9 @@ msgstr "pas dans cette sauvegarde"
 
 #: mintcare/backup.py:317
 msgid "This backup doesn't record where that came from, so nothing was written"
-msgstr "Cette sauvegarde n'enregistre pas l'origine de cet élément, rien n'a donc été écrit"
+msgstr ""
+"Cette sauvegarde n'enregistre pas l'origine de cet élément, rien n'a donc "
+"été écrit"
 
 #: mintcare/backup.py:320
 msgid "the path goes through a symlink, so nothing was written"
@@ -157,7 +162,7 @@ msgstr "Saisissez d'abord un mot de passe"
 msgid "This isn't a MintCare settings file"
 msgstr "Ce n'est pas un fichier de réglages MintCare"
 
-#: mintcare/backup.py:507
+#: mintcare/backup.py:509
 #, python-brace-format
 msgid "rsync could not finish comparing {0} (exit {1})"
 msgstr "rsync n'a pas pu terminer la comparaison de {0} (code {1})"
@@ -1791,7 +1796,7 @@ msgstr "Réparer l'installation Flatpak du système"
 msgid "Repair your Flatpak installation"
 msgstr "Réparer votre installation Flatpak"
 
-#: mintcare/guard.py:27
+#: mintcare/guard.py:31
 msgid ""
 "This is a MintCare decoy file. If it changes or disappears, MintCare warns "
 "you.\n"
@@ -1802,7 +1807,7 @@ msgstr ""
 "Merci de le laisser tel quel. Désactiver les leurres sur la page Sécurité le "
 "supprime.\n"
 
-#: mintcare/guard.py:126
+#: mintcare/guard.py:132
 #, python-brace-format
 msgid ""
 "Possible malware in Downloads: {0}. Keep it closed and check it on the "
@@ -1811,7 +1816,7 @@ msgstr ""
 "Logiciel malveillant possible dans Téléchargements : {0}. Ne l'ouvrez pas et "
 "vérifiez-le sur la page Sécurité."
 
-#: mintcare/guard.py:130
+#: mintcare/guard.py:136
 #, python-brace-format
 msgid ""
 "MintCare could not check {0} for malware, so it is not known to be safe. "
@@ -1820,7 +1825,12 @@ msgstr ""
 "MintCare n'a pas pu vérifier {0} pour détecter les logiciels malveillants : "
 "il n'est donc pas connu comme sûr. Vérifiez-le avant de l'ouvrir."
 
-#: mintcare/guard.py:184
+#: mintcare/guard.py:166
+#, python-brace-format
+msgid "Too many downloads to check at once: {0} was not checked for malware."
+msgstr "Trop de téléchargements à vérifier en même temps : {0} n'a pas été vérifié contre les logiciels malveillants."
+
+#: mintcare/guard.py:219
 #, python-brace-format
 msgid ""
 "A decoy file in Documents was deleted or renamed: {0}. Something may be "
@@ -1829,7 +1839,7 @@ msgstr ""
 "Un fichier leurre dans Documents a été supprimé ou renommé : {0}. Quelque "
 "chose modifie peut-être vos fichiers."
 
-#: mintcare/guard.py:187
+#: mintcare/guard.py:222
 #, python-brace-format
 msgid ""
 "A decoy file in Documents was changed: {0}. Something may be changing your "
@@ -1838,7 +1848,7 @@ msgstr ""
 "Un fichier leurre dans Documents a été modifié : {0}. Quelque chose modifie "
 "peut-être vos fichiers."
 
-#: mintcare/guard.py:238
+#: mintcare/guard.py:273
 msgid "ClamAV isn't installed (clamscan not found)"
 msgstr "ClamAV n'est pas installé (clamscan introuvable)"
 
@@ -2842,7 +2852,7 @@ msgstr "Échec de la copie chiffrée : {0}"
 msgid "(not chosen)"
 msgstr "(non choisi)"
 
-#: mintcare/gui_backup.py:271 mintcare/gui_packages.py:200
+#: mintcare/gui_backup.py:271 mintcare/gui_packages.py:206
 msgid "Remove"
 msgstr "Supprimer"
 
@@ -4443,7 +4453,7 @@ msgstr ""
 msgid "Undo MintCare changes"
 msgstr "Annuler les changements de MintCare"
 
-#: mintcare/gui_maintenance.py:143 mintcare/gui_packages.py:187
+#: mintcare/gui_maintenance.py:143 mintcare/gui_packages.py:193
 msgid "Undo…"
 msgstr "Annuler…"
 
@@ -4888,55 +4898,64 @@ msgstr "apt ne peut pas supprimer cela proprement — voir le journal d'activit�
 msgid "apt-get -s remove {0} failed or would remove nothing"
 msgstr "apt-get -s remove {0} a échoué ou ne supprimerait rien"
 
-#: mintcare/gui_packages.py:158
+#: mintcare/gui_packages.py:159
+msgid "That would also remove system software — not doing it"
+msgstr "Cela supprimerait aussi des logiciels système — non effectué"
+
+#: mintcare/gui_packages.py:160
+#, python-brace-format
+msgid "Not removing {0}: it would also remove {1}"
+msgstr "{0} n'est pas supprimé : cela supprimerait aussi {1}"
+
+#: mintcare/gui_packages.py:164
 msgid "This removes:"
 msgstr "Ceci supprime :"
 
-#: mintcare/gui_packages.py:161
+#: mintcare/gui_packages.py:167
 #, python-brace-format
 msgid "{0} other package(s) depend on it and go too."
 msgstr "{0} autre(s) paquet(s) en dépendent et partent aussi."
 
-#: mintcare/gui_packages.py:163
+#: mintcare/gui_packages.py:169
 #, python-brace-format
 msgid "Remove {0} package(s)?"
 msgstr "Supprimer {0} paquet(s) ?"
 
-#: mintcare/gui_packages.py:166 mintcare/gui_packages.py:174
+#: mintcare/gui_packages.py:172 mintcare/gui_packages.py:180
 msgid "Move leftover folders to the Trash"
 msgstr "Déplacer les dossiers restants dans la corbeille"
 
-#: mintcare/gui_packages.py:176
+#: mintcare/gui_packages.py:182
 msgid "Removing packages…"
 msgstr "Suppression des paquets…"
 
-#: mintcare/gui_packages.py:177
+#: mintcare/gui_packages.py:183
 msgid "removing packages"
 msgstr "la suppression de paquets"
 
-#: mintcare/gui_packages.py:189
+#: mintcare/gui_packages.py:195
 msgid "no changes"
 msgstr "aucune modification"
 
-#: mintcare/gui_packages.py:196
+#: mintcare/gui_packages.py:202
 msgid "running"
 msgstr "actif"
 
-#: mintcare/gui_packages.py:198
+#: mintcare/gui_packages.py:204
 msgid "newest"
 msgstr "le plus récent"
 
-#: mintcare/gui_packages.py:201
+#: mintcare/gui_packages.py:207
 #, python-brace-format
 msgid "Linux {0}"
 msgstr "Linux {0}"
 
-#: mintcare/gui_packages.py:206
+#: mintcare/gui_packages.py:212
 #, python-brace-format
 msgid "Remove kernel {0}?"
 msgstr "Supprimer le noyau {0} ?"
 
-#: mintcare/gui_packages.py:207
+#: mintcare/gui_packages.py:213
 msgid ""
 "You keep the running and newest kernels to boot from. The boot menu is "
 "updated."
@@ -4944,57 +4963,57 @@ msgstr ""
 "Vous gardez le noyau en cours et le plus récent pour démarrer. Le menu de "
 "démarrage est mis à jour."
 
-#: mintcare/gui_packages.py:208
+#: mintcare/gui_packages.py:214
 msgid "Removing kernel…"
 msgstr "Suppression du noyau…"
 
-#: mintcare/gui_packages.py:209
+#: mintcare/gui_packages.py:215
 msgid "removing a kernel"
 msgstr "la suppression d'un noyau"
 
-#: mintcare/gui_packages.py:213
+#: mintcare/gui_packages.py:219
 msgid "Testing mirrors…"
 msgstr "Test des miroirs…"
 
-#: mintcare/gui_packages.py:226
+#: mintcare/gui_packages.py:232
 #, python-brace-format
 msgid "{0} mirrors"
 msgstr "Miroirs {0}"
 
-#: mintcare/gui_packages.py:228 mintcare/gui_troubleshoot.py:231
+#: mintcare/gui_packages.py:234 mintcare/gui_troubleshoot.py:231
 msgid "no answer"
 msgstr "pas de réponse"
 
-#: mintcare/gui_packages.py:231
+#: mintcare/gui_packages.py:237
 msgid "current"
 msgstr "actuel"
 
-#: mintcare/gui_packages.py:233
+#: mintcare/gui_packages.py:239
 msgid "out of date"
 msgstr "pas à jour"
 
-#: mintcare/gui_packages.py:237
+#: mintcare/gui_packages.py:243
 #, python-brace-format
 msgid "Tested mirrors in {0}. "
 msgstr "Miroirs testés : {0}. "
 
-#: mintcare/gui_packages.py:237
+#: mintcare/gui_packages.py:243
 msgid "your area"
 msgstr "votre région"
 
-#: mintcare/gui_packages.py:238
+#: mintcare/gui_packages.py:244
 msgid "A faster mirror is available."
 msgstr "Un miroir plus rapide est disponible."
 
-#: mintcare/gui_packages.py:238
+#: mintcare/gui_packages.py:244
 msgid "You're already on the fastest."
 msgstr "Vous utilisez déjà le plus rapide."
 
-#: mintcare/gui_packages.py:249
+#: mintcare/gui_packages.py:255
 msgid "Switch to the fastest mirrors?"
 msgstr "Passer aux miroirs les plus rapides ?"
 
-#: mintcare/gui_packages.py:250
+#: mintcare/gui_packages.py:256
 #, python-brace-format
 msgid ""
 "Linux Mint: <tt>{0}</tt>\n"
@@ -5007,23 +5026,23 @@ msgstr ""
 "\n"
 "La liste d'origine est sauvegardée et peut être restaurée ici."
 
-#: mintcare/gui_packages.py:252
+#: mintcare/gui_packages.py:258
 msgid "Switching mirrors…"
 msgstr "Changement de miroirs…"
 
-#: mintcare/gui_packages.py:254
+#: mintcare/gui_packages.py:260
 msgid "switching mirrors"
 msgstr "le changement de miroirs"
 
-#: mintcare/gui_packages.py:257
+#: mintcare/gui_packages.py:263
 msgid "Restoring mirrors…"
 msgstr "Restauration des miroirs…"
 
-#: mintcare/gui_packages.py:261 mintcare/gui_troubleshoot.py:59
+#: mintcare/gui_packages.py:267 mintcare/gui_troubleshoot.py:59
 msgid "Checking…"
 msgstr "Vérification…"
 
-#: mintcare/gui_packages.py:267
+#: mintcare/gui_packages.py:273
 #, python-brace-format
 msgid ""
 "<b>Linux Mint {0} “{1}” is available.</b> Check the list below, then start "
@@ -5032,7 +5051,7 @@ msgstr ""
 "<b>Linux Mint {0} « {1} » est disponible.</b> Vérifiez la liste ci-dessous, "
 "puis lancez l'outil de mise à niveau."
 
-#: mintcare/gui_packages.py:269
+#: mintcare/gui_packages.py:275
 msgid ""
 "No newer Linux Mint release yet. Point releases also appear in Update "
 "Manager › Edit › Upgrade."
@@ -5041,19 +5060,19 @@ msgstr ""
 "apparaissent aussi dans Gestionnaire de mises à jour › Édition › Mettre à "
 "niveau."
 
-#: mintcare/gui_packages.py:277
+#: mintcare/gui_packages.py:283
 msgid "Start the upgrade tool"
 msgstr "Lancer l'outil de mise à niveau"
 
-#: mintcare/gui_packages.py:286
+#: mintcare/gui_packages.py:292
 msgid "Installing Mint's upgrade tool…"
 msgstr "Installation de l'outil de mise à niveau de Mint…"
 
-#: mintcare/gui_packages.py:287
+#: mintcare/gui_packages.py:293
 msgid "Install mintupgrade"
 msgstr "Installer mintupgrade"
 
-#: mintcare/gui_packages.py:289
+#: mintcare/gui_packages.py:295
 msgid "installing Mint's upgrade tool"
 msgstr "l'installation de l'outil de mise à niveau de Mint"
 
@@ -7933,46 +7952,46 @@ msgstr "{0} point(s) demandent votre attention"
 msgid "Your system passed every check."
 msgstr "Votre système a réussi toutes les vérifications."
 
-#: mintcare/packages.py:146
+#: mintcare/packages.py:153
 #, python-brace-format
 msgid "Remove kernel {0}"
 msgstr "Supprimer le noyau {0}"
 
-#: mintcare/packages.py:257
+#: mintcare/packages.py:264
 msgid "Switch to the fastest mirrors"
 msgstr "Passer aux miroirs les plus rapides"
 
-#: mintcare/packages.py:261
+#: mintcare/packages.py:268
 msgid "Restore the original mirrors"
 msgstr "Restaurer les miroirs d'origine"
 
-#: mintcare/packages.py:345
+#: mintcare/packages.py:352
 #, python-brace-format
 msgid "{0} GB free on / (need about 15 GB)"
 msgstr "{0} Go libres sur / (environ 15 Go nécessaires)"
 
-#: mintcare/packages.py:348
+#: mintcare/packages.py:355
 msgid "Recent Timeshift snapshot"
 msgstr "Instantané Timeshift récent"
 
-#: mintcare/packages.py:349
+#: mintcare/packages.py:356
 msgid "No Timeshift snapshot in the last 3 days — take one first"
 msgstr "Aucun instantané Timeshift ces 3 derniers jours — prenez-en un d'abord"
 
-#: mintcare/packages.py:352
+#: mintcare/packages.py:359
 msgid "All updates installed"
 msgstr "Toutes les mises à jour sont installées"
 
-#: mintcare/packages.py:353
+#: mintcare/packages.py:360
 #, python-brace-format
 msgid "{0} updates pending — install them first"
 msgstr "{0} mises à jour en attente — installez-les d'abord"
 
-#: mintcare/packages.py:356
+#: mintcare/packages.py:363
 msgid "No PPAs or third-party sources"
 msgstr "Aucun PPA ni source tierce"
 
-#: mintcare/packages.py:357
+#: mintcare/packages.py:364
 #, python-brace-format
 msgid ""
 "{0} PPA/third-party source(s) — the upgrade tool disables them temporarily"
@@ -7980,11 +7999,11 @@ msgstr ""
 "{0} PPA/source(s) tierce(s) — l'outil de mise à niveau les désactive "
 "temporairement"
 
-#: mintcare/packages.py:359
+#: mintcare/packages.py:366
 msgid "No held packages"
 msgstr "Aucun paquet retenu"
 
-#: mintcare/packages.py:360
+#: mintcare/packages.py:367
 #, python-brace-format
 msgid ""
 "Held packages block the upgrade — release them on the Held back tab: {0}"
@@ -7992,18 +8011,18 @@ msgstr ""
 "Les paquets retenus bloquent la mise à niveau — libérez-les dans l'onglet "
 "Retenus : {0}"
 
-#: mintcare/packages.py:362
+#: mintcare/packages.py:369
 msgid "No half-installed packages"
 msgstr "Aucun paquet à moitié installé"
 
-#: mintcare/packages.py:363
+#: mintcare/packages.py:370
 msgid ""
 "Some packages are half-installed — run Diagnose & Fix › Repair packages first"
 msgstr ""
 "Des paquets sont à moitié installés — lancez d'abord Diagnostic et "
 "réparation › Réparer les paquets"
 
-#: mintcare/packages.py:366
+#: mintcare/packages.py:373
 #, python-brace-format
 msgid ""
 "Drivers built for each kernel ({0}) are rebuilt during the upgrade; if the "
@@ -8013,19 +8032,19 @@ msgstr ""
 "à niveau ; si l'écran ou le Wi-Fi pose problème ensuite, réinstallez-les "
 "depuis le Gestionnaire de pilotes"
 
-#: mintcare/packages.py:372
+#: mintcare/packages.py:379
 msgid "Plugged in to power"
 msgstr "Branché sur secteur"
 
-#: mintcare/packages.py:373
+#: mintcare/packages.py:380
 msgid "Running on battery — plug in before upgrading"
 msgstr "Sur batterie — branchez l'ordinateur avant la mise à niveau"
 
-#: mintcare/packages.py:391
+#: mintcare/packages.py:398
 msgid "Held, and no newer version is available from your sources."
 msgstr "Bloqué, et vos sources n'ont pas de version plus récente."
 
-#: mintcare/packages.py:393
+#: mintcare/packages.py:400
 #, python-brace-format
 msgid ""
 "Held at {0}; the newest version is already installed, so the hold has no "
@@ -8034,7 +8053,7 @@ msgstr ""
 "Bloqué à {0} ; la version la plus récente est déjà installée, donc le "
 "blocage n'a pas encore d'effet."
 
-#: mintcare/packages.py:394
+#: mintcare/packages.py:401
 #, python-brace-format
 msgid "Held at {0}; {1} is available. Releasing the hold lets it update."
 msgstr ""
@@ -8783,7 +8802,7 @@ msgstr ""
 "Non mis en quarantaine, sur un autre disque que le dossier de quarantaine : "
 "{0}"
 
-#: mintcare/selfupdate.py:141
+#: mintcare/selfupdate.py:143
 msgid ""
 "The release is not signed, or its signature doesn't check out — not "
 "installing it"
@@ -8791,47 +8810,47 @@ msgstr ""
 "La version n'est pas signée, ou sa signature n'est pas valide — elle n'est "
 "pas installée"
 
-#: mintcare/selfupdate.py:145 mintcare/selfupdate.py:156
+#: mintcare/selfupdate.py:147 mintcare/selfupdate.py:158
 msgid ""
 "The release signature can't be checked on this install — not installing it"
 msgstr ""
 "La signature de la version ne peut pas être vérifiée sur cette installation "
 "— elle n'est pas installée"
 
-#: mintcare/selfupdate.py:169
+#: mintcare/selfupdate.py:171
 msgid "This release has no .deb attached"
 msgstr "Cette version n'a pas de .deb joint"
 
-#: mintcare/selfupdate.py:170
+#: mintcare/selfupdate.py:172
 msgid "The download is bigger than the release says — not installing it"
 msgstr ""
 "Le fichier téléchargé est plus gros que ne l'indique la version — "
 "installation annulée"
 
-#: mintcare/selfupdate.py:193
+#: mintcare/selfupdate.py:195
 msgid "Downloaded file does not match the release checksum — not installing it"
 msgstr ""
 "Le fichier téléchargé ne correspond pas à la somme de contrôle de la version "
 "— installation annulée"
 
-#: mintcare/selfupdate.py:195
+#: mintcare/selfupdate.py:197
 msgid "The release has no checksum to verify against — not installing it"
 msgstr ""
 "La version n'a pas de somme de contrôle pour vérifier — installation annulée"
 
-#: mintcare/selfupdate.py:215
+#: mintcare/selfupdate.py:217
 msgid "Not a MintCare package"
 msgstr "Ce n'est pas un paquet MintCare"
 
-#: mintcare/selfupdate.py:216
+#: mintcare/selfupdate.py:218
 msgid "Wrong architecture"
 msgstr "Mauvaise architecture"
 
-#: mintcare/selfupdate.py:217
+#: mintcare/selfupdate.py:219
 msgid "The package is not the release it claims to be"
 msgstr "Le paquet n'est pas la version annoncée"
 
-#: mintcare/selfupdate.py:220
+#: mintcare/selfupdate.py:222
 msgid "Refusing to install an older version"
 msgstr "Refus d'installer une version plus ancienne"
 

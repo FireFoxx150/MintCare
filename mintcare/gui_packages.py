@@ -154,6 +154,12 @@ class PackagesPage:
             self.set_status(_("apt can't remove that cleanly — see the Activity log"), bad=True)
             self.log(_('apt-get -s remove {0} failed or would remove nothing').format(' '.join(names)))
             return
+        system = packages.protected_among(removed)
+        if system:
+            self.set_status(_("That would also remove system software — not doing it"), bad=True)
+            self.log(_("Not removing {0}: it would also remove {1}").format(
+                ' '.join(names), ', '.join(system)))
+            return
         extra = [r for r in removed if r not in names]
         body = (_("This removes:") + "\n<tt>" + GLib.markup_escape_text(", ".join(removed[:40])) +
                 ("…" if len(removed) > 40 else "") + "</tt>")

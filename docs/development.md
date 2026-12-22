@@ -22,6 +22,23 @@
 - Run `./run-tests.sh` and `./build-deb.sh`, then commit and tag `vX.Y.Z`.
 - Pushing the tag runs `.github/workflows/release.yml`, which publishes the `.deb`, `SHA256SUMS` and a provenance attestation.
 
+## Root helper policy
+
+- Root work goes through `packaging/mintcare-root`, which runs a sealed batch of shell steps built by
+  `mintcare/runner.py`. That is generic: the helper will run any step the batch contains, so the safety rests
+  on the steps. Every value that comes from outside MintCare (process, file, package or Flatpak names, serials)
+  is quoted with `shlex.quote` / `q()`, or kept out of the script.
+- Narrowing the helper to a fixed list of named actions is the long-term fix and is not done. Until then, a new
+  root step needs the same review as any shell in the app.
+
+## Release jobs
+
+- `release.yml` has three jobs. `build` runs the tests and builds and lints the `.deb` with no secrets.
+  `sign` alone has the `release` environment and the `MINTCARE_RELEASE_KEY` secret. `publish` alone can write
+  to the repository, and it also sits behind the `release` environment, so a second reviewer approves it.
+- Actions are pinned to commit SHAs. When you bump one, look up the commit it points to (for an annotated tag,
+  dereference the tag object) and update the `# vX` comment beside it.
+
 ## Repository layout
 
 - `mintcare/`: application code. `gui.py` is the GTK interface, `cli.py` the command line, `checks.py` the health checks, `tweaks.py` the optimisation tweaks, `runner.py` the root-step runner, `hardware.py` the hardware and SMART data, `report.py` the health report, `assistant.py` the AI assistant.
