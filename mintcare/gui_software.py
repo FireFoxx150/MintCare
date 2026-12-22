@@ -183,7 +183,7 @@ class SoftwarePage:
                   sources.toggle_script(src, enable))]
 
         def done(results):
-            self.notify_done(results or {}, _("Software source"))
+            self.notify_done(results, _("Software source"))
             self.load_software()
             self.run_diagnose()
         self.in_thread(_("Updating software sources…"), lambda: self.execute(steps, [], "Sources"), done)

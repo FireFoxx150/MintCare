@@ -267,7 +267,7 @@ class OptimisePage:
             return
 
         def done(results):
-            self.notify_done(results or {}, _("Optimisation"))
+            self.notify_done(results, _("Optimisation"))
             self._refresh_tweaks()
             self.run_diagnose()
         self.in_thread(_("Applying tweaks…"), lambda: self.execute(root, user, "Optimise", snap), done)

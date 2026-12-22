@@ -197,7 +197,7 @@ class FlatpakPage:
         user = list(user) + ([trash] if trash else [])
 
         def done(results):
-            self.notify_done(results or {}, _('Uninstall {0}').format(a['name']))
+            self.notify_done(results, _('Uninstall {0}').format(a['name']))
             self.load_flatpaks(check_updates=True)
             self.run_clean_scan()
         self.in_thread(_('Uninstalling {0}…').format(a['name']), lambda: self.execute(root, user, "Flatpak"), done)
@@ -206,7 +206,7 @@ class FlatpakPage:
         root, user = flatpaks.update_steps()
 
         def done(results):
-            self.notify_done(results or {}, "Flatpak update")
+            self.notify_done(results, "Flatpak update")
             self.load_flatpaks(check_updates=True)
             self.run_diagnose(fresh=True)            # the update changed the count the Diagnose page shows
         self.in_thread(_("Updating Flatpaks…"), lambda: self.execute(root, user, "Flatpak update"), done)
@@ -215,7 +215,7 @@ class FlatpakPage:
         root, user = flatpaks.repair_steps()
 
         def done(results):
-            self.notify_done(results or {}, "Flatpak repair")
+            self.notify_done(results, "Flatpak repair")
             self.load_flatpaks()
             self.run_clean_scan()
         self.in_thread(_("Repairing Flatpak…"), lambda: self.execute(root, user, "Flatpak repair"), done)

@@ -29,7 +29,8 @@ class Restore(TempDirTest):
         res = self.restore([self.snap / "Documents" / "a.txt"])
         self.assertTrue(res[0][1], res)
         self.assertEqual((self.home / "Documents" / "a.txt").read_text(), "from backup")
-        self.assertEqual((self.home / "Documents" / "a.txt.before-restore").read_text(), "changed since")
+        kept = list((self.home / "Documents").glob("a.txt.before-restore-*"))
+        self.assertEqual([k.read_text() for k in kept], ["changed since"])
 
     def test_whole_snapshot_and_outside_home(self):
         res = self.restore([self.snap])

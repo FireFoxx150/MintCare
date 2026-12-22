@@ -666,7 +666,7 @@ class SpacePage:
             return
         steps = [("shred", _("Shred {0}").format(name), shred.shred_script(path))]
         self.in_thread(_("Shredding {0}…").format(name), lambda: self.execute([], steps, _("Shred {0}").format(name)),
-                       lambda res: self.notify_done(res or {}, _("Shred {0}").format(name)))
+                       lambda res: self.notify_done(res, _("Shred {0}").format(name)))
 
     def _wipe_free(self):
         path = self._pick_folder(_("Choose a folder on the disk to wipe"))
@@ -684,7 +684,7 @@ class SpacePage:
             return
         steps = [("wipe", _("Wipe free space"), shred.wipe_free_script(path))]
         self.in_thread(_("Wiping free space…"), lambda: self.execute([], steps, _("Wipe free space")),
-                       lambda res: self.notify_done(res or {}, _("Wipe free space")))
+                       lambda res: self.notify_done(res, _("Wipe free space")))
 
     def _choose_old_folder(self):
         path = self._pick_folder(_("Choose a folder to check"), self.olddl_folder)
@@ -894,7 +894,7 @@ class SpacePage:
 
         def done(results):
             freed = shutil.disk_usage("/").free - before
-            self.notify_done(results or {}, _("Snapshot clean-up"))
+            self.notify_done(results, _("Snapshot clean-up"))
             if freed > 0:
                 self.log(_('Freed {0} on /').format(human(freed)))
                 self.set_status(_('Deleted {0} snapshot(s), freed {1}').format(len(names), human(freed)))

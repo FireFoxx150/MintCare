@@ -50,7 +50,7 @@ class TroubleshootPage:
     def _run_upkeep(self, tid, title, runs, command):
         step = [(tid, title, command)]
         work = (lambda: self.execute(step, [], title)) if runs == "root" else (lambda: self.execute([], step, title))
-        self.in_thread(title, work, lambda res: self.notify_done(res or {}, title))
+        self.in_thread(title, work, lambda res: self.notify_done(res, title))
 
     def load_troubleshoot(self):
         key = self.ts_tabs.get_visible_child_name()
@@ -130,7 +130,7 @@ class TroubleshootPage:
 
     def _user_fix(self, script, tab):
         def done(res):
-            self.notify_done(res or {}, _("Fix"))
+            self.notify_done(res, _("Fix"))
             GLib.timeout_add(1500, lambda: self.load_troubleshoot() and False)
         self.in_thread(_("Working…"), lambda: self.execute([], [("fix", script.split(";")[0][:60], script)],
                                                            "Troubleshoot"), done)

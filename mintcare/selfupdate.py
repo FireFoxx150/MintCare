@@ -168,7 +168,8 @@ def download(info, progress=lambda done, total: None):
     if not info.get("asset"):
         raise RuntimeError(_("This release has no .deb attached"))
     too_big = _("The download is bigger than the release says — not installing it")
-    limit = int(info["size"]) + (1 << 20) if info.get("size") else MAX_PACKAGE
+    # the release's size may allow more than the cap, never less: MAX_PACKAGE holds whatever it says
+    limit = min(int(info["size"]) + (1 << 20), MAX_PACKAGE) if info.get("size") else MAX_PACKAGE
     h = hashlib.sha256()
     chunks = []
     req = urllib.request.Request(info["asset"], headers={"User-Agent": f"MintCare/{__version__}"})
@@ -210,6 +211,13 @@ def install_step(data, sha256, version):
         base64.encodebytes(data).decode().rstrip("\n"),
         "MINTCARE_DEB",
         f"printf '%s  %s\\n' {q(sha256)} \"$d/mintcare.deb\" | sha256sum -c - || exit 1",
+        # the checksum says which file this is, not what it is: check the package itself before installing it
+        f'[ "$(dpkg-deb -f "$d/mintcare.deb" Package)" = mintcare ] || {{ echo {q(_("Not a MintCare package"))} >&2; exit 1; }}',
+        f'[ "$(dpkg-deb -f "$d/mintcare.deb" Architecture)" = all ] || {{ echo {q(_("Wrong architecture"))} >&2; exit 1; }}',
+        f'[ "$(dpkg-deb -f "$d/mintcare.deb" Version)" = {q(version)} ] || {{ echo {q(_("The package is not the release it claims to be"))} >&2; exit 1; }}',
+        'installed=$(dpkg-query -W -f=\'${Version}\' mintcare 2>/dev/null || true)',
+        f'[ -z "$installed" ] || ! dpkg --compare-versions {q(version)} lt "$installed" || '
+        f'{{ echo {q(_("Refusing to install an older version"))} >&2; exit 1; }}',
         'DEBIAN_FRONTEND=noninteractive apt-get install -y "$d/mintcare.deb"',
     ])
     return ("selfupdate", f"Install MintCare {version}", body)

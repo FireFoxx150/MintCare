@@ -64,10 +64,13 @@ def make_decoys(folder, path=None):
     st["folder"] = folder
     for name in DECOY_NAMES:
         p = os.path.join(folder, name)
-        if not os.path.exists(p):
-            Path(p).write_text(DECOY_TEXT)
-        if os.path.exists(p) and name not in st["hashes"]:
-            st["hashes"][name] = _digest(p)
+        try:   # exclusive: a file that is already there is someone's own, so it is never adopted or trashed later
+            fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o644)
+        except FileExistsError:
+            continue
+        with os.fdopen(fd, "w") as f:
+            f.write(DECOY_TEXT)
+        st["hashes"][name] = _digest(p)
     _save(st, path)
     return st
 
