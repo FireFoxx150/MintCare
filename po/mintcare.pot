@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.13.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 00:40+0000\n"
+"POT-Creation-Date: 2026-12-22 08:33+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,7 +77,7 @@ msgstr ""
 msgid "{0} free on the destination ({1})"
 msgstr ""
 
-#: mintcare/backup.py:132 mintcare/backup.py:309
+#: mintcare/backup.py:132 mintcare/backup.py:319
 msgid "None of the chosen folders exist"
 msgstr ""
 
@@ -86,37 +86,52 @@ msgstr ""
 msgid "rsync failed (exit {0}): "
 msgstr ""
 
-#: mintcare/backup.py:191
+#: mintcare/backup.py:197
 #, python-brace-format
-msgid "{0} file could not be copied, so it is not in this backup"
-msgid_plural "{0} files could not be copied, so they are not in this backup"
+msgid ""
+"{0} file could not be copied, so this backup is incomplete. The last "
+"complete backup was kept."
+msgid_plural ""
+"{0} files could not be copied, so this backup is incomplete. The last "
+"complete backup was kept."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mintcare/backup.py:200
+#: mintcare/backup.py:202
+msgid ""
+"Files changed or disappeared during the backup, so it is incomplete. The "
+"last complete backup was kept."
+msgstr ""
+
+#: mintcare/backup.py:210
 #, python-brace-format
 msgid "Backed up {0} folder(s) to {1}"
 msgstr ""
 
-#: mintcare/backup.py:201
+#: mintcare/backup.py:211
 #, python-brace-format
 msgid "{0} files changed"
 msgstr ""
 
-#: mintcare/backup.py:251
+#: mintcare/backup.py:261
 msgid "the path goes through a symlink, so nothing was written"
 msgstr ""
 
-#: mintcare/backup.py:280
+#: mintcare/backup.py:290
 msgid "Choose a folder or repository first"
 msgstr ""
 
-#: mintcare/backup.py:289
+#: mintcare/backup.py:299
 msgid "Type a password first"
 msgstr ""
 
-#: mintcare/backup.py:382
+#: mintcare/backup.py:392
 msgid "This isn't a MintCare settings file"
+msgstr ""
+
+#: mintcare/backup.py:448
+#, python-brace-format
+msgid "rsync could not finish comparing {0} (exit {1})"
 msgstr ""
 
 #: mintcare/boot.py:11
@@ -215,8 +230,8 @@ msgstr ""
 
 #: mintcare/boot.py:36
 msgid ""
-"A drive mounted from /etc/fstab. Adding the options 'nofail,x-systemd."
-"automount' mounts it on first access instead of during boot."
+"A drive mounted from /etc/fstab. Adding the options 'nofail,x-"
+"systemd.automount' mounts it on first access instead of during boot."
 msgstr ""
 
 #: mintcare/boot.py:107
@@ -503,7 +518,7 @@ msgstr ""
 msgid "Timeshift is configured but no automatic schedule is set"
 msgstr ""
 
-#: mintcare/checks.py:303 mintcare/gui_space.py:750
+#: mintcare/checks.py:303 mintcare/gui_space.py:754
 msgid "Open Timeshift"
 msgstr ""
 
@@ -1142,7 +1157,7 @@ msgstr ""
 
 #: mintcare/checks.py:711 mintcare/checks.py:712 mintcare/checks.py:713
 #: mintcare/checks.py:714 mintcare/checks.py:715 mintcare/checks.py:716
-#: mintcare/checks.py:717 mintcare/gui.py:97
+#: mintcare/checks.py:717 mintcare/gui.py:97 mintcare/report.py:171
 msgid "Hardware"
 msgstr ""
 
@@ -1205,7 +1220,7 @@ msgstr ""
 #: mintcare/checks.py:723 mintcare/checks.py:724 mintcare/checks.py:725
 #: mintcare/checks.py:726 mintcare/checks.py:727 mintcare/checks.py:728
 #: mintcare/checks.py:729 mintcare/checks.py:730 mintcare/checks.py:731
-#: mintcare/checks.py:732
+#: mintcare/checks.py:732 mintcare/report.py:166
 msgid "System"
 msgstr ""
 
@@ -2052,7 +2067,7 @@ msgstr ""
 msgid "Previous page"
 msgstr ""
 
-#: mintcare/gui.py:819 mintcare/gui.py:1383
+#: mintcare/gui.py:819 mintcare/gui.py:1386
 msgid "Export health report"
 msgstr ""
 
@@ -2092,28 +2107,36 @@ msgstr ""
 msgid "Finished: {0}/{1} succeeded."
 msgstr ""
 
+#: mintcare/gui.py:1045
+msgid "Continue without a snapshot?"
+msgstr ""
+
 #: mintcare/gui.py:1046
+msgid "Timeshift isn't ready"
+msgstr ""
+
+#: mintcare/gui.py:1049
 msgid ""
 "A Timeshift snapshot was taken in the last 30 minutes; not taking another."
 msgstr ""
 
-#: mintcare/gui.py:1051
+#: mintcare/gui.py:1054
 msgid "Take a Timeshift snapshot first?"
 msgstr ""
 
-#: mintcare/gui.py:1053
+#: mintcare/gui.py:1056
 #, python-brace-format
 msgid ""
 "You're about to apply {0}. A snapshot lets you roll the whole system back if "
 "anything goes wrong. It usually takes a minute or two."
 msgstr ""
 
-#: mintcare/gui.py:1054
+#: mintcare/gui.py:1057
 msgid "Remember my choice"
 msgstr ""
 
-#: mintcare/gui.py:1058 mintcare/gui.py:1269 mintcare/gui.py:1284
-#: mintcare/gui.py:1386 mintcare/gui.py:1440 mintcare/gui_backup.py:124
+#: mintcare/gui.py:1061 mintcare/gui.py:1272 mintcare/gui.py:1287
+#: mintcare/gui.py:1389 mintcare/gui.py:1443 mintcare/gui_backup.py:124
 #: mintcare/gui_backup.py:405 mintcare/gui_backup.py:418
 #: mintcare/gui_log.py:147 mintcare/gui_processes.py:225
 #: mintcare/gui_processes.py:261 mintcare/gui_space.py:98
@@ -2123,288 +2146,288 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: mintcare/gui.py:1058
+#: mintcare/gui.py:1061
 msgid "Continue without"
 msgstr ""
 
-#: mintcare/gui.py:1059
+#: mintcare/gui.py:1062
 msgid "Snapshot first"
 msgstr ""
 
-#: mintcare/gui.py:1095
+#: mintcare/gui.py:1098
 #, python-brace-format
 msgid "…and {0} more"
 msgstr ""
 
-#: mintcare/gui.py:1096
+#: mintcare/gui.py:1099
 msgid "Folders from these programs in your home folder:"
 msgstr ""
 
-#: mintcare/gui.py:1097
+#: mintcare/gui.py:1100
 msgid "Also move these folders to the Trash"
 msgstr ""
 
-#: mintcare/gui.py:1109
+#: mintcare/gui.py:1112
 #, python-brace-format
 msgid "{0} step(s) failed — see Activity log"
 msgstr ""
 
-#: mintcare/gui.py:1111
+#: mintcare/gui.py:1114
 #, python-brace-format
 msgid "{0} complete"
 msgstr ""
 
-#: mintcare/gui.py:1143
+#: mintcare/gui.py:1146
 msgid "Nothing to fix there right now"
 msgstr ""
 
-#: mintcare/gui.py:1156
+#: mintcare/gui.py:1159
 msgid "Applying…"
 msgstr ""
 
-#: mintcare/gui.py:1228 mintcare/gui_diagnose.py:314
+#: mintcare/gui.py:1231 mintcare/gui_diagnose.py:314
 #, python-brace-format
 msgid "Could not start {0}: {1}"
 msgstr ""
 
-#: mintcare/gui.py:1234
+#: mintcare/gui.py:1237
 #, python-brace-format
 msgid "Could not open {0}: {1}"
 msgstr ""
 
-#: mintcare/gui.py:1272
+#: mintcare/gui.py:1275
 msgid "Restore selected"
 msgstr ""
 
-#: mintcare/gui.py:1284 mintcare/gui_space.py:654
+#: mintcare/gui.py:1287 mintcare/gui_space.py:654
 msgid "Choose"
 msgstr ""
 
-#: mintcare/gui.py:1300
+#: mintcare/gui.py:1303
 msgid "System tray icon needs the XApp library (gir1.2-xapp-1.0)."
 msgstr ""
 
-#: mintcare/gui.py:1301
+#: mintcare/gui.py:1304
 msgid "Tray icon not available on this desktop"
 msgstr ""
 
-#: mintcare/gui.py:1309
+#: mintcare/gui.py:1312
 msgid "Open MintCare"
 msgstr ""
 
-#: mintcare/gui.py:1309 mintcare/gui_maintenance.py:90
+#: mintcare/gui.py:1312 mintcare/gui_maintenance.py:90
 msgid "Run check-up now"
 msgstr ""
 
-#: mintcare/gui.py:1310 mintcare/gui_dashboard.py:96
+#: mintcare/gui.py:1313 mintcare/gui_dashboard.py:96
 #: mintcare/gui_dashboard.py:194
 msgid "Quick clean"
 msgstr ""
 
-#: mintcare/gui.py:1331
+#: mintcare/gui.py:1334
 msgid "MintCare — scanning…"
 msgstr ""
 
-#: mintcare/gui.py:1335
+#: mintcare/gui.py:1338
 #, python-brace-format
 msgid "MintCare — health {0}/100"
 msgstr ""
 
-#: mintcare/gui.py:1336
+#: mintcare/gui.py:1339
 msgid ", all good"
 msgstr ""
 
-#: mintcare/gui.py:1336
+#: mintcare/gui.py:1339
 #, python-brace-format
 msgid ", {0} issue(s) to look at"
 msgstr ""
 
-#: mintcare/gui.py:1376
+#: mintcare/gui.py:1379
 msgid "MintCare will start in the tray when you log in"
 msgstr ""
 
-#: mintcare/gui.py:1379
+#: mintcare/gui.py:1382
 msgid "MintCare won't start at login"
 msgstr ""
 
-#: mintcare/gui.py:1380
+#: mintcare/gui.py:1383
 msgid "Start in tray at login: off"
 msgstr ""
 
-#: mintcare/gui.py:1380
+#: mintcare/gui.py:1383
 msgid "Start in tray at login: on"
 msgstr ""
 
-#: mintcare/gui.py:1386 mintcare/gui_backup.py:405 mintcare/gui_log.py:147
+#: mintcare/gui.py:1389 mintcare/gui_backup.py:405 mintcare/gui_log.py:147
 #: mintcare/gui_startup.py:84
 msgid "Export"
 msgstr ""
 
-#: mintcare/gui.py:1393
+#: mintcare/gui.py:1396
 msgid "Format:"
 msgstr ""
 
-#: mintcare/gui.py:1394 mintcare/gui_maintenance.py:79
+#: mintcare/gui.py:1397 mintcare/gui_maintenance.py:79
 msgid "PDF"
 msgstr ""
 
-#: mintcare/gui.py:1395
+#: mintcare/gui.py:1398
 msgid "Web page (HTML)"
 msgstr ""
 
-#: mintcare/gui.py:1405
+#: mintcare/gui.py:1408
 msgid ""
 "Leave out personal details (computer name, user name, drive serial numbers)"
 msgstr ""
 
-#: mintcare/gui.py:1426
+#: mintcare/gui.py:1429
 msgid "Could not build the report"
 msgstr ""
 
-#: mintcare/gui.py:1433
+#: mintcare/gui.py:1436
 msgid "Building health report…"
 msgstr ""
 
-#: mintcare/gui.py:1437
+#: mintcare/gui.py:1440
 msgid "Save support bundle"
 msgstr ""
 
-#: mintcare/gui.py:1440
+#: mintcare/gui.py:1443
 msgid "Save"
 msgstr ""
 
-#: mintcare/gui.py:1457 mintcare/gui.py:1458
+#: mintcare/gui.py:1460 mintcare/gui.py:1461
 #, python-brace-format
 msgid "Support bundle saved to {0}"
 msgstr ""
 
-#: mintcare/gui.py:1460
+#: mintcare/gui.py:1463
 msgid "Could not write the support bundle"
 msgstr ""
 
-#: mintcare/gui.py:1461
+#: mintcare/gui.py:1464
 msgid "Building support bundle…"
 msgstr ""
 
-#: mintcare/gui.py:1470
+#: mintcare/gui.py:1473
 msgid ""
 "WebKit is not available for PDF output; saved the report as HTML instead."
 msgstr ""
 
-#: mintcare/gui.py:1488
+#: mintcare/gui.py:1491
 #, python-brace-format
 msgid "PDF export failed: {0}"
 msgstr ""
 
-#: mintcare/gui.py:1489
+#: mintcare/gui.py:1492
 msgid "PDF export failed"
 msgstr ""
 
-#: mintcare/gui.py:1510
+#: mintcare/gui.py:1513
 #, python-brace-format
 msgid "Exported health report ({0})"
 msgstr ""
 
-#: mintcare/gui.py:1511
+#: mintcare/gui.py:1514
 #, python-brace-format
 msgid "Health report saved: {0}"
 msgstr ""
 
-#: mintcare/gui.py:1512 mintcare/maintenance.py:416
+#: mintcare/gui.py:1515 mintcare/maintenance.py:416
 #, python-brace-format
 msgid "Report saved: {0}"
 msgstr ""
 
-#: mintcare/gui.py:1520
+#: mintcare/gui.py:1523
 msgid "Clean, optimise and repair Linux Mint."
 msgstr ""
 
-#: mintcare/gui.py:1544 mintcare/gui.py:1550
+#: mintcare/gui.py:1547 mintcare/gui.py:1553
 #, python-brace-format
 msgid "MintCare {0} is available"
 msgstr ""
 
-#: mintcare/gui.py:1545
+#: mintcare/gui.py:1548
 #, python-brace-format
 msgid "You have {0}. "
 msgstr ""
 
-#: mintcare/gui.py:1546
+#: mintcare/gui.py:1549
 msgid "Update installs the verified package from GitHub."
 msgstr ""
 
-#: mintcare/gui.py:1547
+#: mintcare/gui.py:1550
 msgid "You're running from source — update with 'git pull'."
 msgstr ""
 
-#: mintcare/gui.py:1551
+#: mintcare/gui.py:1554
 #, python-brace-format
 msgid "MintCare {0} is up to date"
 msgstr ""
 
-#: mintcare/gui.py:1552 mintcare/gui.py:1579 mintcare/gui.py:1586
+#: mintcare/gui.py:1555 mintcare/gui.py:1582 mintcare/gui.py:1589
 msgid "Couldn't reach GitHub to check for updates"
 msgstr ""
 
-#: mintcare/gui.py:1561
+#: mintcare/gui.py:1564
 msgid "No newer MintCare version found"
 msgstr ""
 
-#: mintcare/gui.py:1564
+#: mintcare/gui.py:1567
 msgid "Running from source: update with 'git pull' in the project folder"
 msgstr ""
 
-#: mintcare/gui.py:1566
+#: mintcare/gui.py:1569
 #, python-brace-format
 msgid "Update MintCare to {0}?"
 msgstr ""
 
-#: mintcare/gui.py:1567
+#: mintcare/gui.py:1570
 #, python-brace-format
 msgid ""
 "Downloads <tt>{0}</tt> ({1}) from GitHub, checks its SHA-256 checksum, then "
 "installs it. MintCare restarts afterwards."
 msgstr ""
 
-#: mintcare/gui.py:1569
+#: mintcare/gui.py:1572
 msgid "a MintCare update"
 msgstr ""
 
-#: mintcare/gui.py:1574
+#: mintcare/gui.py:1577
 #, python-brace-format
 msgid ""
 "\n"
 "━━━ Updating MintCare to {0} ━━━"
 msgstr ""
 
-#: mintcare/gui.py:1581
+#: mintcare/gui.py:1584
 msgid "The latest MintCare release has changed. Check for updates again."
 msgstr ""
 
-#: mintcare/gui.py:1589
+#: mintcare/gui.py:1592
 #, python-brace-format
 msgid "Downloaded and verified {0} (sha256 {1}…)"
 msgstr ""
 
-#: mintcare/gui.py:1594
+#: mintcare/gui.py:1597
 msgid "The update didn't install — see Activity log"
 msgstr ""
 
-#: mintcare/gui.py:1596
+#: mintcare/gui.py:1599
 #, python-brace-format
 msgid "Updated MintCare to {0}"
 msgstr ""
 
-#: mintcare/gui.py:1597
+#: mintcare/gui.py:1600
 #, python-brace-format
 msgid "MintCare {0} is installed"
 msgstr ""
 
-#: mintcare/gui.py:1597
+#: mintcare/gui.py:1600
 msgid "Restart MintCare now to use it?"
 msgstr ""
 
-#: mintcare/gui.py:1600
+#: mintcare/gui.py:1603
 msgid "Updating MintCare…"
 msgstr ""
 
@@ -2510,7 +2533,7 @@ msgid ""
 "Keep daily, weekly and monthly copies (7 days, 4 weeks, 12 months) instead"
 msgstr ""
 
-#: mintcare/gui_backup.py:140 mintcare/gui_space.py:739
+#: mintcare/gui_backup.py:140 mintcare/gui_space.py:743
 msgid "SNAPSHOTS"
 msgstr ""
 
@@ -2635,7 +2658,7 @@ msgstr ""
 msgid "(not chosen)"
 msgstr ""
 
-#: mintcare/gui_backup.py:271 mintcare/gui_packages.py:192
+#: mintcare/gui_backup.py:271 mintcare/gui_packages.py:200
 msgid "Remove"
 msgstr ""
 
@@ -2742,7 +2765,7 @@ msgstr ""
 msgid "Restore finished"
 msgstr ""
 
-#: mintcare/gui_backup.py:318 mintcare/gui_space.py:849
+#: mintcare/gui_backup.py:318 mintcare/gui_space.py:853
 msgid "Restoring…"
 msgstr ""
 
@@ -2951,7 +2974,7 @@ msgstr ""
 msgid "Freed {0}"
 msgstr ""
 
-#: mintcare/gui_clean.py:233 mintcare/gui_space.py:895
+#: mintcare/gui_clean.py:233 mintcare/gui_space.py:899
 #, python-brace-format
 msgid "Freed {0} on /"
 msgstr ""
@@ -3241,15 +3264,15 @@ msgstr ""
 msgid "Week: "
 msgstr ""
 
-#: mintcare/gui_dashboard.py:468 mintcare/report.py:185
+#: mintcare/gui_dashboard.py:468 mintcare/report.py:163 mintcare/report.py:185
 msgid "healthy"
 msgstr ""
 
-#: mintcare/gui_dashboard.py:469
+#: mintcare/gui_dashboard.py:469 mintcare/report.py:163
 msgid "at risk"
 msgstr ""
 
-#: mintcare/gui_dashboard.py:469
+#: mintcare/gui_dashboard.py:469 mintcare/report.py:163
 msgid "needs care"
 msgstr ""
 
@@ -4174,7 +4197,7 @@ msgstr ""
 msgid "Undo MintCare changes"
 msgstr ""
 
-#: mintcare/gui_maintenance.py:143 mintcare/gui_packages.py:179
+#: mintcare/gui_maintenance.py:143 mintcare/gui_packages.py:187
 msgid "Undo…"
 msgstr ""
 
@@ -4573,7 +4596,7 @@ msgstr ""
 msgid "Remove…"
 msgstr ""
 
-#: mintcare/gui_packages.py:143
+#: mintcare/gui_packages.py:143 mintcare/report.py:221
 msgid "system"
 msgstr ""
 
@@ -4612,93 +4635,97 @@ msgstr ""
 msgid "Remove {0} package(s)?"
 msgstr ""
 
-#: mintcare/gui_packages.py:166
+#: mintcare/gui_packages.py:166 mintcare/gui_packages.py:174
 msgid "Move leftover folders to the Trash"
 msgstr ""
 
-#: mintcare/gui_packages.py:167
+#: mintcare/gui_packages.py:176
 msgid "Removing packages…"
 msgstr ""
 
-#: mintcare/gui_packages.py:168
+#: mintcare/gui_packages.py:177
 msgid "removing packages"
 msgstr ""
 
-#: mintcare/gui_packages.py:188
+#: mintcare/gui_packages.py:189
+msgid "no changes"
+msgstr ""
+
+#: mintcare/gui_packages.py:196
 msgid "running"
 msgstr ""
 
-#: mintcare/gui_packages.py:190
+#: mintcare/gui_packages.py:198
 msgid "newest"
 msgstr ""
 
-#: mintcare/gui_packages.py:193
+#: mintcare/gui_packages.py:201
 #, python-brace-format
 msgid "Linux {0}"
 msgstr ""
 
-#: mintcare/gui_packages.py:198
+#: mintcare/gui_packages.py:206
 #, python-brace-format
 msgid "Remove kernel {0}?"
 msgstr ""
 
-#: mintcare/gui_packages.py:199
+#: mintcare/gui_packages.py:207
 msgid ""
 "You keep the running and newest kernels to boot from. The boot menu is "
 "updated."
 msgstr ""
 
-#: mintcare/gui_packages.py:200
+#: mintcare/gui_packages.py:208
 msgid "Removing kernel…"
 msgstr ""
 
-#: mintcare/gui_packages.py:201
+#: mintcare/gui_packages.py:209
 msgid "removing a kernel"
 msgstr ""
 
-#: mintcare/gui_packages.py:205
+#: mintcare/gui_packages.py:213
 msgid "Testing mirrors…"
 msgstr ""
 
-#: mintcare/gui_packages.py:218
+#: mintcare/gui_packages.py:226
 #, python-brace-format
 msgid "{0} mirrors"
 msgstr ""
 
-#: mintcare/gui_packages.py:220 mintcare/gui_troubleshoot.py:231
+#: mintcare/gui_packages.py:228 mintcare/gui_troubleshoot.py:231
 msgid "no answer"
 msgstr ""
 
-#: mintcare/gui_packages.py:223
+#: mintcare/gui_packages.py:231
 msgid "current"
 msgstr ""
 
-#: mintcare/gui_packages.py:225
+#: mintcare/gui_packages.py:233
 msgid "out of date"
 msgstr ""
 
-#: mintcare/gui_packages.py:229
+#: mintcare/gui_packages.py:237
 #, python-brace-format
 msgid "Tested mirrors in {0}. "
 msgstr ""
 
-#: mintcare/gui_packages.py:229
+#: mintcare/gui_packages.py:237
 msgid "your area"
 msgstr ""
 
-#: mintcare/gui_packages.py:230
+#: mintcare/gui_packages.py:238
 msgid "A faster mirror is available."
 msgstr ""
 
-#: mintcare/gui_packages.py:230
+#: mintcare/gui_packages.py:238
 msgid "You're already on the fastest."
 msgstr ""
 
-#: mintcare/gui_packages.py:241
+#: mintcare/gui_packages.py:249
 msgid "Switch to the fastest mirrors?"
 msgstr ""
 
-#: mintcare/gui_packages.py:242
+#: mintcare/gui_packages.py:250
 #, python-brace-format
 msgid ""
 "Linux Mint: <tt>{0}</tt>\n"
@@ -4707,48 +4734,48 @@ msgid ""
 "The original list is backed up and can be restored here."
 msgstr ""
 
-#: mintcare/gui_packages.py:244
+#: mintcare/gui_packages.py:252
 msgid "Switching mirrors…"
 msgstr ""
 
-#: mintcare/gui_packages.py:246
+#: mintcare/gui_packages.py:254
 msgid "switching mirrors"
 msgstr ""
 
-#: mintcare/gui_packages.py:249
+#: mintcare/gui_packages.py:257
 msgid "Restoring mirrors…"
 msgstr ""
 
-#: mintcare/gui_packages.py:253 mintcare/gui_troubleshoot.py:59
+#: mintcare/gui_packages.py:261 mintcare/gui_troubleshoot.py:59
 msgid "Checking…"
 msgstr ""
 
-#: mintcare/gui_packages.py:259
+#: mintcare/gui_packages.py:267
 #, python-brace-format
 msgid ""
 "<b>Linux Mint {0} “{1}” is available.</b> Check the list below, then start "
 "the upgrade tool."
 msgstr ""
 
-#: mintcare/gui_packages.py:261
+#: mintcare/gui_packages.py:269
 msgid ""
 "No newer Linux Mint release yet. Point releases also appear in Update "
 "Manager › Edit › Upgrade."
 msgstr ""
 
-#: mintcare/gui_packages.py:269
+#: mintcare/gui_packages.py:277
 msgid "Start the upgrade tool"
 msgstr ""
 
-#: mintcare/gui_packages.py:278
+#: mintcare/gui_packages.py:286
 msgid "Installing Mint's upgrade tool…"
 msgstr ""
 
-#: mintcare/gui_packages.py:279
+#: mintcare/gui_packages.py:287
 msgid "Install mintupgrade"
 msgstr ""
 
-#: mintcare/gui_packages.py:281
+#: mintcare/gui_packages.py:289
 msgid "installing Mint's upgrade tool"
 msgstr ""
 
@@ -5600,27 +5627,27 @@ msgstr ""
 msgid "All types"
 msgstr ""
 
-#: mintcare/gui_space.py:80 mintcare/gui_space.py:708
+#: mintcare/gui_space.py:80 mintcare/gui_space.py:712
 msgid "Pictures"
 msgstr ""
 
-#: mintcare/gui_space.py:80 mintcare/gui_space.py:708
+#: mintcare/gui_space.py:80 mintcare/gui_space.py:712
 msgid "Videos"
 msgstr ""
 
-#: mintcare/gui_space.py:81 mintcare/gui_space.py:708
+#: mintcare/gui_space.py:81 mintcare/gui_space.py:712
 msgid "Archives"
 msgstr ""
 
-#: mintcare/gui_space.py:81 mintcare/gui_space.py:709
+#: mintcare/gui_space.py:81 mintcare/gui_space.py:713
 msgid "Disk images"
 msgstr ""
 
-#: mintcare/gui_space.py:81 mintcare/gui_space.py:708
+#: mintcare/gui_space.py:81 mintcare/gui_space.py:712
 msgid "Music"
 msgstr ""
 
-#: mintcare/gui_space.py:82 mintcare/gui_space.py:709
+#: mintcare/gui_space.py:82 mintcare/gui_space.py:713
 msgid "Other"
 msgstr ""
 
@@ -5679,19 +5706,19 @@ msgstr ""
 msgid "Modified {0} · {1}"
 msgstr ""
 
-#: mintcare/gui_space.py:187 mintcare/gui_space.py:715
+#: mintcare/gui_space.py:187 mintcare/gui_space.py:719
 msgid "Trash"
 msgstr ""
 
-#: mintcare/gui_space.py:189 mintcare/gui_space.py:714
+#: mintcare/gui_space.py:189 mintcare/gui_space.py:718
 msgid "Show"
 msgstr ""
 
-#: mintcare/gui_space.py:199 mintcare/gui_space.py:721
+#: mintcare/gui_space.py:199 mintcare/gui_space.py:725
 msgid "Move to Trash?"
 msgstr ""
 
-#: mintcare/gui_space.py:200 mintcare/gui_space.py:721
+#: mintcare/gui_space.py:200 mintcare/gui_space.py:725
 #, python-brace-format
 msgid ""
 "<tt>{0}</tt>\n"
@@ -5700,12 +5727,12 @@ msgid ""
 msgstr ""
 
 #: mintcare/gui_space.py:205 mintcare/gui_space.py:333
-#: mintcare/gui_space.py:727
+#: mintcare/gui_space.py:731
 #, python-brace-format
 msgid "Could not trash {0}: {1}"
 msgstr ""
 
-#: mintcare/gui_space.py:206 mintcare/gui_space.py:728
+#: mintcare/gui_space.py:206 mintcare/gui_space.py:732
 msgid "Could not move to Trash"
 msgstr ""
 
@@ -5714,8 +5741,8 @@ msgstr ""
 msgid "Moved to Trash: {0} ({1})"
 msgstr ""
 
-#: mintcare/gui_space.py:210 mintcare/gui_space.py:730
-#: mintcare/gui_space.py:731
+#: mintcare/gui_space.py:210 mintcare/gui_space.py:734
+#: mintcare/gui_space.py:735
 #, python-brace-format
 msgid "Moved {0} to the Trash"
 msgstr ""
@@ -6001,72 +6028,78 @@ msgstr ""
 msgid "Choose a folder on the disk to wipe"
 msgstr ""
 
-#: mintcare/gui_space.py:675
+#: mintcare/gui_space.py:676
+msgid ""
+"That disk holds the system. Choose a folder on another disk to wipe its free "
+"space."
+msgstr ""
+
+#: mintcare/gui_space.py:679
 msgid "Wipe the free space on this disk?"
 msgstr ""
 
-#: mintcare/gui_space.py:676
+#: mintcare/gui_space.py:680
 #, python-brace-format
 msgid ""
-"This fills all free space on the disk that holds <tt>{0}</tt> with random "
-"data for a while, then deletes the filler. Other programs may fail while the "
-"disk is full, and a large disk can take hours. On SSDs, deleted data may "
-"still be recoverable."
+"This fills the free space on the disk that holds <tt>{0}</tt> with random "
+"data for a while, then deletes the filler. About 1 GB is left free. Other "
+"programs may fail while the disk is full, and a large disk can take hours. "
+"On SSDs, deleted data may still be recoverable."
 msgstr ""
 
-#: mintcare/gui_space.py:681 mintcare/gui_space.py:682
-#: mintcare/gui_space.py:683
+#: mintcare/gui_space.py:685 mintcare/gui_space.py:686
+#: mintcare/gui_space.py:687
 msgid "Wipe free space"
 msgstr ""
 
-#: mintcare/gui_space.py:682
+#: mintcare/gui_space.py:686
 msgid "Wiping free space…"
 msgstr ""
 
-#: mintcare/gui_space.py:686
+#: mintcare/gui_space.py:690
 msgid "Choose a folder to check"
 msgstr ""
 
-#: mintcare/gui_space.py:701
+#: mintcare/gui_space.py:705
 msgid "Nothing old and big in this folder."
 msgstr ""
 
-#: mintcare/gui_space.py:705
+#: mintcare/gui_space.py:709
 msgid ""
 "Big files you haven't opened or changed for 3 months. They go to the Trash, "
 "so you can still get them back."
 msgstr ""
 
-#: mintcare/gui_space.py:706
+#: mintcare/gui_space.py:710
 #, python-brace-format
 msgid "{0} file, {1}."
 msgid_plural "{0} files, {1}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mintcare/gui_space.py:710
+#: mintcare/gui_space.py:714
 msgid "Space by type: "
 msgstr ""
 
-#: mintcare/gui_space.py:716
+#: mintcare/gui_space.py:720
 #, python-brace-format
 msgid "Last used {0}"
 msgstr ""
 
-#: mintcare/gui_space.py:746
+#: mintcare/gui_space.py:750
 msgid "Delete selected"
 msgstr ""
 
-#: mintcare/gui_space.py:748
+#: mintcare/gui_space.py:752
 msgid "Select older MintCare snapshots"
 msgstr ""
 
-#: mintcare/gui_space.py:753 mintcare/gui_space.py:864
-#: mintcare/gui_space.py:872
+#: mintcare/gui_space.py:757 mintcare/gui_space.py:868
+#: mintcare/gui_space.py:876
 msgid "Trust this drive"
 msgstr ""
 
-#: mintcare/gui_space.py:756
+#: mintcare/gui_space.py:760
 msgid ""
 "Snapshots share unchanged files, so deleting one frees only what changed "
 "around it. The newest snapshot is always kept. The select button only ticks "
@@ -6074,133 +6107,133 @@ msgid ""
 "deleted until you press Delete selected."
 msgstr ""
 
-#: mintcare/gui_space.py:777
+#: mintcare/gui_space.py:781
 msgid "Schedule: "
 msgstr ""
 
-#: mintcare/gui_space.py:777
+#: mintcare/gui_space.py:781
 #, python-brace-format
 msgid "{0} (keeps {1})"
 msgstr ""
 
-#: mintcare/gui_space.py:780
+#: mintcare/gui_space.py:784
 msgid "No automatic schedule."
 msgstr ""
 
-#: mintcare/gui_space.py:782
+#: mintcare/gui_space.py:786
 #, python-brace-format
 msgid "A full system copy is about {0}; later snapshots store only changes."
 msgstr ""
 
-#: mintcare/gui_space.py:792
+#: mintcare/gui_space.py:796
 msgid "No snapshots."
 msgstr ""
 
-#: mintcare/gui_space.py:808
+#: mintcare/gui_space.py:812
 msgid "newest · kept"
 msgstr ""
 
-#: mintcare/gui_space.py:812
+#: mintcare/gui_space.py:816
 msgid "{0} · {1:,} files"
 msgstr ""
 
-#: mintcare/gui_space.py:814
+#: mintcare/gui_space.py:818
 #, python-brace-format
 msgid "about {0}"
 msgstr ""
 
-#: mintcare/gui_space.py:817
+#: mintcare/gui_space.py:821
 msgid "Restore a file…"
 msgstr ""
 
-#: mintcare/gui_space.py:826
+#: mintcare/gui_space.py:830
 msgid "No older MintCare snapshots to select."
 msgstr ""
 
-#: mintcare/gui_space.py:830
+#: mintcare/gui_space.py:834
 #, python-brace-format
 msgid ""
 "Selected {0} older MintCare snapshot(s). Review them, then press Delete "
 "selected."
 msgstr ""
 
-#: mintcare/gui_space.py:834
+#: mintcare/gui_space.py:838
 #, python-brace-format
 msgid "Restore from the {0} snapshot"
 msgstr ""
 
-#: mintcare/gui_space.py:843
+#: mintcare/gui_space.py:847
 #, python-brace-format
 msgid "Restore {0} file?"
 msgid_plural "Restore {0} files?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: mintcare/gui_space.py:845
+#: mintcare/gui_space.py:849
 msgid ""
 "Each file goes back to where it was. The current version is kept beside it "
 "as NAME.~1~, so you can switch back."
 msgstr ""
 
-#: mintcare/gui_space.py:847
+#: mintcare/gui_space.py:851
 msgid "Restored files are owned by root and have no setuid or setgid bit."
 msgstr ""
 
-#: mintcare/gui_space.py:849
+#: mintcare/gui_space.py:853
 msgid "Restore files from Timeshift"
 msgstr ""
 
-#: mintcare/gui_space.py:850
+#: mintcare/gui_space.py:854
 #, python-brace-format
 msgid "Restored {0} from snapshot {1}"
 msgstr ""
 
-#: mintcare/gui_space.py:856
+#: mintcare/gui_space.py:860
 msgid "Mount the Timeshift backup drive first, then trust it."
 msgstr ""
 
-#: mintcare/gui_space.py:865
+#: mintcare/gui_space.py:869
 #, python-brace-format
 msgid ""
 "Only the drive with serial {0} will be used for Timeshift file restores. "
 "Trust it?"
 msgstr ""
 
-#: mintcare/gui_space.py:871
+#: mintcare/gui_space.py:875
 msgid "This drive is now trusted for Timeshift file restores."
 msgstr ""
 
-#: mintcare/gui_space.py:877
+#: mintcare/gui_space.py:881
 msgid "Tick the snapshots you want to delete first"
 msgstr ""
 
-#: mintcare/gui_space.py:884
+#: mintcare/gui_space.py:888
 #, python-brace-format
 msgid "Delete {0} Timeshift snapshot(s)?"
 msgstr ""
 
-#: mintcare/gui_space.py:885
+#: mintcare/gui_space.py:889
 msgid ""
 "\n"
 "\n"
 "This can't be undone; you won't be able to roll back to these points."
 msgstr ""
 
-#: mintcare/gui_space.py:888
+#: mintcare/gui_space.py:892
 #, python-brace-format
 msgid "Delete snapshot {0}"
 msgstr ""
 
-#: mintcare/gui_space.py:893
+#: mintcare/gui_space.py:897
 msgid "Snapshot clean-up"
 msgstr ""
 
-#: mintcare/gui_space.py:896
+#: mintcare/gui_space.py:900
 #, python-brace-format
 msgid "Deleted {0} snapshot(s), freed {1}"
 msgstr ""
 
-#: mintcare/gui_space.py:898
+#: mintcare/gui_space.py:902
 msgid "Deleting snapshots…"
 msgstr ""
 
@@ -6335,7 +6368,8 @@ msgstr ""
 msgid "Boot looks lean — nothing obvious to trim."
 msgstr ""
 
-#: mintcare/gui_startup.py:173 mintcare/startup_list.py:19
+#: mintcare/gui_startup.py:173 mintcare/report.py:216
+#: mintcare/startup_list.py:19
 msgid "blocks boot"
 msgstr ""
 
@@ -7934,8 +7968,46 @@ msgstr ""
 msgid "{0}d {1}h {2}m"
 msgstr ""
 
+#: mintcare/report.py:154
+msgid "MintCare health report"
+msgstr ""
+
+#: mintcare/report.py:157
+msgid "System health report"
+msgstr ""
+
+#: mintcare/report.py:158
+#, python-brace-format
+msgid "Generated {0} by MintCare {1}"
+msgstr ""
+
 #: mintcare/report.py:159
 msgid " · personal details removed"
+msgstr ""
+
+#: mintcare/report.py:164
+#, python-brace-format
+msgid "{0} problems · {1} warnings · {2} tips from {3} checks"
+msgstr ""
+
+#: mintcare/report.py:176
+msgid "Area"
+msgstr ""
+
+#: mintcare/report.py:176
+msgid "Check"
+msgstr ""
+
+#: mintcare/report.py:176
+msgid "Checks"
+msgstr ""
+
+#: mintcare/report.py:176
+msgid "Result"
+msgstr ""
+
+#: mintcare/report.py:182
+msgid "Drives"
 msgstr ""
 
 #: mintcare/report.py:185
@@ -7946,8 +8018,17 @@ msgstr ""
 msgid "failing"
 msgstr ""
 
+#: mintcare/report.py:188
+msgid "S/N"
+msgstr ""
+
 #: mintcare/report.py:194
 msgid "Temperatures"
+msgstr ""
+
+#: mintcare/report.py:198
+#, python-brace-format
+msgid "{0} throttling"
 msgstr ""
 
 #: mintcare/report.py:203
@@ -7962,7 +8043,44 @@ msgstr ""
 msgid "Slowest units"
 msgstr ""
 
-#: mintcare/runner.py:85
+#: mintcare/report.py:214
+msgid "Time"
+msgstr ""
+
+#: mintcare/report.py:220
+msgid "Active optimisations"
+msgstr ""
+
+#: mintcare/report.py:226
+msgid "Apps"
+msgstr ""
+
+#: mintcare/report.py:228
+#, python-brace-format
+msgid "Starting at login ({0}):"
+msgstr ""
+
+#: mintcare/report.py:230
+msgid "Broad access"
+msgstr ""
+
+#: mintcare/report.py:230
+msgid "Sandbox"
+msgstr ""
+
+#: mintcare/report.py:238
+msgid "Recent MintCare changes"
+msgstr ""
+
+#: mintcare/report.py:245
+msgid "Created with MintCare — clean, optimise and repair Linux Mint."
+msgstr ""
+
+#: mintcare/runner.py:92
+msgid "The snapshot failed, so the changes after it were not made."
+msgstr ""
+
+#: mintcare/runner.py:94
 msgid "Authentication was cancelled or failed."
 msgstr ""
 
@@ -8144,6 +8262,18 @@ msgstr ""
 msgid "The release has no checksum to verify against — not installing it"
 msgstr ""
 
+#: mintcare/shred.py:39
+msgid "Could not create the filler file"
+msgstr ""
+
+#: mintcare/shred.py:42
+msgid "No free space to wipe"
+msgstr ""
+
+#: mintcare/shred.py:45
+msgid "Free space wiped"
+msgstr ""
+
 #: mintcare/sources.py:221
 msgid ""
 "Has never downloaded successfully — apt can't reach it or it no longer exists"
@@ -8212,19 +8342,26 @@ msgstr ""
 msgid "Couldn't read this drive's serial number, so it can't be trusted."
 msgstr ""
 
-#: mintcare/space.py:469
+#: mintcare/space.py:482
 #, python-brace-format
 msgid "{0} has the setuid or setgid bit set, so it is not restored."
 msgstr ""
 
-#: mintcare/space.py:471
+#: mintcare/space.py:484
 #, python-brace-format
 msgid "{0} has file capabilities set, so it is not restored."
 msgstr ""
 
-#: mintcare/space.py:474
+#: mintcare/space.py:487
 #, python-brace-format
 msgid "{0} is reached through a symbolic link, so it is not restored."
+msgstr ""
+
+#: mintcare/space.py:488
+#, python-brace-format
+msgid ""
+"{0} is no longer a plain file without special privileges, so it is not "
+"restored."
 msgstr ""
 
 #: mintcare/startup_list.py:11

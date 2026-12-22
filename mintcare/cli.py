@@ -84,8 +84,12 @@ def cmd_scan(args):
         root += [("t-" + t.id, k.title, t.apply_script()) for k, t in tw if not t.user]
         user = [(k.id, k.title, r.fix.payload) for k, r in fixable if r.fix.kind == "user"]
         user += [("t-" + t.id, k.title, t.apply_script()) for k, t in tw if t.user]
-        run_steps(user, root=False)
-        run_steps(root, root=True)
+        res = run_steps(user, root=False)
+        res.update(run_steps(root, root=True))
+        if not all(rc == 0 for rc in res.values()):
+            return 1                            # a repair failed: say so, whatever the checks now show
+        results = [(chk, checks.apply_dismissals({chk.id: chk.run()}, dismissed)[chk.id]) for chk in checks.CHECKS]
+        print(f"\n{len([1 for _x, r in results if r.status in ('warn', 'fail')])} issue(s) remain after the repairs.")
     return 1 if any(r.status == "fail" for _x, r in results) else 0
 
 
@@ -106,15 +110,18 @@ def cmd_tweaks(args):
               "  (e.g. --apply profile:gaming)")
         return 0
     ids = args.apply or args.revert
+    # --apply takes what is off; --revert takes only what MintCare applied and is still active. A tweak that
+    # was already on before MintCare, or whose marker is gone, is never reverted.
+    want = "mintcare" if args.revert else "off"
     if ids == ["recommended"]:
-        ids = [t.id for t in tweaks.TWEAKS if t.recommended and t.available() and t.state() == "off"]
+        ids = [t.id for t in tweaks.TWEAKS if t.recommended and t.available() and t.state() == want]
     elif len(ids) == 1 and ids[0].startswith("profile:"):
         prof = tweaks.PROFILE_BY_ID.get(ids[0][8:])
         if not prof:
             sys.exit("Profiles: " + ", ".join(p.id for p in tweaks.PROFILES))
-        ids = [i for i in prof.tweaks if tweaks.BY_ID[i].available() and tweaks.BY_ID[i].state() == "off"]
+        ids = [i for i in prof.tweaks if tweaks.BY_ID[i].available() and tweaks.BY_ID[i].state() == want]
         if not ids:
-            print(f"Everything in the {prof.title} profile is already active.")
+            print(f"Nothing in the {prof.title} profile is {'applied by MintCare' if args.revert else 'off'}.")
             return 0
     unknown = [i for i in ids if i not in tweaks.BY_ID]
     if unknown:
@@ -122,6 +129,9 @@ def cmd_tweaks(args):
     missing = [i for i in ids if not tweaks.BY_ID[i].available()]
     if missing:
         sys.exit(f"Not available on this system: {', '.join(missing)}")
+    not_ours = [i for i in ids if args.revert and tweaks.BY_ID[i].state() != "mintcare"]
+    if not_ours:
+        sys.exit(f"Not applied by MintCare, so not reverted: {', '.join(not_ours)}")
     if args.apply:
         steps = [(tweaks.BY_ID[i], tweaks.BY_ID[i].apply_script()) for i in ids]
     else:
@@ -151,9 +161,9 @@ def cmd_clean(args):
         print("\nRun with --run to clean the [x] items, or --run ID... for specific ones.")
         return 0
     chosen = [i for i in items if (i.id in args.run if args.run != ["default"] else i.default)]
-    run_steps([(i.id, i.title, scripts[i.id]) for i in chosen if scripts[i.id]], root=False)
-    run_steps([(i.id, i.title, i.root_script) for i in chosen if i.root_script], root=True)
-    return 0
+    user_rc = run_steps([(i.id, i.title, scripts[i.id]) for i in chosen if scripts[i.id]], root=False)
+    root_rc = run_steps([(i.id, i.title, i.root_script) for i in chosen if i.root_script], root=True)
+    return 0 if all(rc == 0 for rc in list(user_rc.values()) + list(root_rc.values())) else 1
 
 
 def cmd_hardware(args):
@@ -257,10 +267,8 @@ def cmd_backup(args):
         r = backup.run_backup(progress=lambda pct, text: print(f"\r{text}", end="", flush=True))
         print()
         print(f"Backup: {r['files']} changed file(s) -> {r['snapshot']}" if r["ok"] else f"Backup failed: {r['error']}")
-        if r.get("warning"):
-            print(r["warning"])
-            for path in r["skipped"]:
-                print(f"  {path}")
+        for path in r.get("skipped", []):
+            print(f"  {path}")
         rc = 0 if r["ok"] else 1
     if b.get("restic_repo"):                       # the encrypted copy, once it has been set up
         ok, text = backup.restic_backup(b)

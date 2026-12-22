@@ -1,0 +1,56 @@
+"""The Timeshift snapshot gates the batch: when it fails, the changes after it never run.
+The generated scripts run here with sh, in a temporary folder, so nothing touches the system."""
+import os
+import subprocess
+import sys
+import unittest
+
+from mintcare import runner, space
+from tests.helpers import TempDirTest
+
+
+class SnapshotGate(TempDirTest):
+    def run_batch(self, steps):
+        result = subprocess.run(["sh", "-c", runner._script(steps)], capture_output=True, text=True)
+        return result.stdout
+
+    def test_a_failed_snapshot_stops_the_changes_after_it(self):
+        marker = os.path.join(self.tmp, "changed")
+        self.run_batch([("snapshot", "Snapshot", "exit 3"), ("change", "Change", f"touch {marker}")])
+        self.assertFalse(os.path.exists(marker))
+
+    def test_a_good_snapshot_lets_the_changes_run(self):
+        marker = os.path.join(self.tmp, "changed")
+        out = self.run_batch([("snapshot", "Snapshot", "true"), ("change", "Change", f"touch {marker}")])
+        self.assertTrue(os.path.exists(marker))
+        self.assertIn(f"{runner.END} change 0", out)
+
+    def test_a_failed_step_without_a_gate_does_not_stop_the_batch(self):
+        marker = os.path.join(self.tmp, "changed")
+        self.run_batch([("other", "Other", "exit 3"), ("change", "Change", f"touch {marker}")])
+        self.assertTrue(os.path.exists(marker))
+
+
+class RestoreSourceCheck(TempDirTest):
+    """The check the root script runs on each source file just before the copy."""
+
+    def check(self, path):
+        return subprocess.run([sys.executable, "-I", "-c", space.SRC_CHECK_PY, path]).returncode
+
+    def test_a_plain_file_passes(self):
+        self.assertEqual(self.check(self.write("plain.txt", b"x")), 0)
+
+    def test_a_setuid_file_is_refused(self):
+        path = self.write("suid", b"x")
+        os.chmod(path, 0o4755)
+        self.assertNotEqual(self.check(path), 0)
+
+    def test_a_symlink_is_refused(self):
+        target = self.write("target.txt", b"x")
+        link = os.path.join(self.tmp, "link")
+        os.symlink(target, link)
+        self.assertNotEqual(self.check(link), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
