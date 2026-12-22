@@ -20,12 +20,19 @@ ROOT_RUN = (
 )
 
 
+# A failed step with one of these ids stops the batch, so the changes after it never run. The Timeshift
+# snapshot is the one: a change made without the snapshot the user asked for is not a change they agreed to.
+GATE_IDS = {"snapshot"}
+
+
 def _script(steps):
     parts = ["#!/bin/bash", "export DEBIAN_FRONTEND=noninteractive LC_ALL=C"]
     for sid, title, body in steps:
         parts.append(f'echo "{BEGIN} {sid}"\necho {shlex.quote("==> " + title)}\n'
                      f"(\n{body}\n) </dev/null 2>&1\n"
-                     f'echo "{END} {sid} $?"')
+                     f'rc=$?\necho "{END} {sid} $rc"')
+        if sid in GATE_IDS:
+            parts.append('[ "$rc" -eq 0 ] || exit 1')
     return "\n".join(parts) + "\n"
 
 
@@ -81,6 +88,8 @@ def run_steps(steps, root, on_line=print, tails=None):
     for sid, _t, _b in steps:
         if sid not in results:
             results[sid] = prc or 1
+    if any(results[sid] != 0 for sid, _t, _b in steps if sid in GATE_IDS):
+        on_line(_("The snapshot failed, so the changes after it were not made."))
     if prc in (126, 127) and not any(rc == 0 for rc in results.values()):
         on_line(_("Authentication was cancelled or failed."))
     return results

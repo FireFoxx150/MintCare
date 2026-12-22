@@ -167,38 +167,48 @@ def run_backup(b=None, progress=lambda pct, text: None, cancel=lambda: False):
     if cancel():
         shutil.rmtree(partial, ignore_errors=True)
         return {"ok": False, "error": "Cancelled"}
-    if rc not in (0, 23, 24):          # 23: some files could not be copied; 24: some vanished (normal for live folders)
+    if rc not in (0, 23, 24):          # 23 and 24 leave an incomplete copy, kept below; anything else is a failure
         shutil.rmtree(partial, ignore_errors=True)       # a failed copy is not a snapshot
         return {"ok": False, "error": _('rsync failed (exit {0}): ').format(rc) + " ".join(tail[-2:])}
-    partial.rename(target)
-    old = snapshots(b["dest"])
-    if b.get("retention") == "gfs":
-        keep = keep_plan([p.name for p in old])
-        drop = [p for p in old if DATED.fullmatch(p.name) and p.name not in keep]
+    if rc == 0:
+        partial.rename(target)
+        old = snapshots(b["dest"])
+        if b.get("retention") == "gfs":
+            keep = keep_plan([p.name for p in old])
+            drop = [p for p in old if DATED.fullmatch(p.name) and p.name not in keep]
+        else:
+            drop = old[max(1, int(b.get("keep", 8))):]      # never prune down to nothing
+        for p in drop:
+            shutil.rmtree(p, ignore_errors=True)
+        (r / "latest").unlink(missing_ok=True)
+        try:
+            (r / "latest").symlink_to(target.name)
+        except OSError:
+            pass
     else:
-        drop = old[int(b.get("keep", 8)):]
-    for p in drop:
-        shutil.rmtree(p, ignore_errors=True)
-    (r / "latest").unlink(missing_ok=True)
-    try:
-        (r / "latest").symlink_to(target.name)
-    except OSError:
-        pass
-    result = {"ok": True, "snapshot": str(target), "files": stats.get("files", "?"),
+        # Exit 23 or 24: some files are missing from this copy. It is kept under a name snapshots() does not
+        # list, so it cannot displace the last complete snapshot: nothing is pruned and latest is left alone.
+        target = r / (name + ".incomplete")
+        partial.rename(target)
+    result = {"ok": rc == 0, "snapshot": str(target), "files": stats.get("files", "?"),
               "transferred": stats.get("transferred", "?"), "ts": time.time()}
-    if rc == 23:                       # the snapshot is kept, and the user is told what is missing from it
+    if rc != 0:
         result["skipped"] = skipped
-        result["warning"] = ngettext("{0} file could not be copied, so it is not in this backup",
-                                     "{0} files could not be copied, so they are not in this backup",
-                                     len(skipped)).format(len(skipped))
+        result["error"] = (ngettext("{0} file could not be copied, so this backup is incomplete. "
+                                    "The last complete backup was kept.",
+                                    "{0} files could not be copied, so this backup is incomplete. "
+                                    "The last complete backup was kept.", len(skipped)).format(len(skipped))
+                           if skipped else
+                           _("Files changed or disappeared during the backup, so it is incomplete. "
+                             "The last complete backup was kept."))
     from . import maintenance
     stored = {k: v for k, v in result.items() if k != "skipped"}      # file names stay out of the state file
     try:
         (maintenance.STATE / "last-backup.json").write_text(json.dumps(stored))
     except OSError:
         pass
-    maintenance.record("backup", _('Backed up {0} folder(s) to {1}').format(len(folders), b['dest']), True,
-                       result.get("warning") or _('{0} files changed').format(result['files']))
+    maintenance.record("backup", _('Backed up {0} folder(s) to {1}').format(len(folders), b['dest']), rc == 0,
+                       result.get("error") or _('{0} files changed').format(result['files']))
     return result
 
 
@@ -404,7 +414,8 @@ def verify(snapshot, sample=300):
     """Read a random sample of files in a snapshot. Returns (files read, unreadable paths).
 
     Checks that the copies can be read, not that they match the originals: a full comparison would
-    read everything again. shortcut: a damaged file outside the sample is missed; raise `sample` or compare fully.
+    read everything again. Each sampled file is read to the end, so a damaged tail is caught.
+    shortcut: a damaged file outside the sample is missed; raise `sample` or compare fully.
     """
     import random
     files = [p for p in Path(snapshot).rglob("*") if p.is_file() and not p.is_symlink()]
@@ -413,7 +424,8 @@ def verify(snapshot, sample=300):
     for f in picked:
         try:
             with open(f, "rb") as fh:
-                fh.read(1 << 16)
+                while fh.read(1 << 20):
+                    pass
         except OSError:
             bad.append(str(f))
     return len(picked), bad
@@ -431,7 +443,10 @@ def compare_with_originals(snapshot, folders, excludes=DEFAULT_EXCLUDES):
             differ.append(folder)
             continue
         args = ["rsync", "-rcn", "--stats", "--out-format=%i %n"] + [f"--exclude={ex}" for ex in excludes]
-        _rc, text = run(args + [folder.rstrip("/") + "/", str(copy) + "/"], timeout=24 * 3600)
+        rc, text = run(args + [folder.rstrip("/") + "/", str(copy) + "/"], timeout=24 * 3600)
+        if rc != 0:                    # an unfinished comparison proves nothing, so it counts as a failure
+            differ.append(_("rsync could not finish comparing {0} (exit {1})").format(folder, rc))
+            continue
         m = re.search(r"Number of files: ([\d,]+)", text)
         checked += int(m.group(1).replace(",", "")) if m else 0
         differ += [os.path.join(folder, rel) for rel in differing_files(text)]

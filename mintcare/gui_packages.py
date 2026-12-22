@@ -164,9 +164,17 @@ class PackagesPage:
         if not ok:
             return
         trash = cleaner.trash_step("leftovers", _("Move leftover folders to the Trash"), [p for p, _size in left])
-        self._root_job(_("Removing packages…"), [packages.remove_step(names)], "Packages",
-                       lambda r: (self.load_packages(), self.run_clean_scan()), snapshot_reason=_("removing packages"),
-                       user_steps=[trash] if with_folders and trash else [])
+
+        def after_removal(results):
+            self.load_packages()
+            self.run_clean_scan()
+            # the leftover folders go only when the removal (and any snapshot) succeeded, so a cancelled
+            # password or a failed apt run leaves the settings of still-installed software alone
+            if with_folders and trash and results and all(rc == 0 for rc in results.values()):
+                self.in_thread(_("Move leftover folders to the Trash"),
+                               lambda: self.execute((), [trash], "Packages"), lambda _r: self.run_clean_scan())
+        self._root_job(_("Removing packages…"), [packages.remove_step(names)], "Packages", after_removal,
+                       snapshot_reason=_("removing packages"))
 
     def _render_pkg_history(self):
         d = self.pkg_data

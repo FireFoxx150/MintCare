@@ -360,20 +360,40 @@ class PartialCopies(TempDirTest):
     def partials(self):
         return [p.name for p in self.backup.root(self.dest).iterdir() if p.name.endswith(".partial")]
 
-    def test_exit_23_keeps_the_snapshot_and_names_the_skipped_file(self):
+    def test_exit_23_is_incomplete_and_names_the_skipped_file(self):
         lines = ['rsync: [sender] send_files failed to open "/home/u/Docs/secret.txt": Permission denied (13)',
                  "rsync error: some files/attrs were not transferred (see previous errors) (code 23)"]
         result = self.copy(23, lines)
-        self.assertTrue(result["ok"], result)
+        self.assertFalse(result["ok"], result)
         self.assertEqual(result["skipped"], ["/home/u/Docs/secret.txt"])
+        self.assertIn("incomplete", result["error"])
         self.assertNotIn("secret.txt", (maintenance.STATE / "last-backup.json").read_text())
-        self.assertEqual(len(self.backup.snapshots(self.dest)), 1)
+        self.assertEqual(self.backup.snapshots(self.dest), [])            # not listed as a snapshot
+        self.assertTrue(Path(result["snapshot"]).name.endswith(".incomplete"))
         self.assertEqual(self.partials(), [])
 
-    def test_exit_24_is_an_ordinary_snapshot(self):
+    def test_an_incomplete_run_keeps_the_last_complete_snapshot(self):
+        first = self.copy(0)
+        self.assertTrue(first["ok"], first)
+        second = self.copy(23, ['rsync: send_files failed to open "/home/u/Docs/x": Permission denied (13)'])
+        self.assertFalse(second["ok"], second)
+        self.assertEqual([p.name for p in self.backup.snapshots(self.dest)], [Path(first["snapshot"]).name])
+        self.assertEqual(os.readlink(self.backup.root(self.dest) / "latest"), Path(first["snapshot"]).name)
+
+    def test_exit_24_is_incomplete_too(self):
         result = self.copy(24, ['file has vanished: "/home/u/Docs/tmp.txt"'])
-        self.assertTrue(result["ok"], result)
-        self.assertNotIn("skipped", result)
+        self.assertFalse(result["ok"], result)
+        self.assertEqual(self.backup.snapshots(self.dest), [])
+
+    def test_keep_below_one_still_keeps_the_newest_snapshot(self):
+        import itertools
+        names = (f"2001-01-01_00-{i:02d}" for i in itertools.count())     # one name per run, even in one minute
+        cfg = {"dest": str(self.dest), "folders": [str(self.home / "Docs")], "excludes": [], "keep": 0}
+        with mock.patch.object(self.backup.time, "strftime", side_effect=lambda *_a: next(names)), \
+                mock.patch.object(self.backup, "subprocess") as sp:
+            sp.Popen = FakeRsync(0).Popen
+            for _ in range(2):
+                self.assertTrue(self.backup.run_backup(cfg)["ok"])
         self.assertEqual(len(self.backup.snapshots(self.dest)), 1)
 
     def test_a_failed_copy_leaves_no_partial_folder(self):

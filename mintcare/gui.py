@@ -1041,6 +1041,9 @@ class MintCareWindow(SpacePage, CleanPage, BackupPage, MaintenancePage, Hardware
         ready, why = maintenance.timeshift_ready()
         if not ready:
             self.log(why)
+            if pref == "always":        # the user asked for a snapshot every time, so ask before going without one
+                body = GLib.markup_escape_text(why + "\n\n" + _("Continue without a snapshot?"))
+                return [] if self.confirm(_("Timeshift isn't ready"), body) else None
             return []
         if maintenance.recent_snapshot(30):
             self.log(_("A Timeshift snapshot was taken in the last 30 minutes; not taking another."))

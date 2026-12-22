@@ -436,6 +436,19 @@ def _has_file_caps(path):
 
 
 NOLINKS_FN = 'nolinks() { for d in "$@"; do if [ -L "$d" ]; then return 1; fi; done; return 0; }'
+# Run as root just before each copy, on the source itself: a plain file, no setuid or setgid bit, no file
+# capabilities. The unprivileged check ran earlier, and the snapshot could have changed since. Python is used
+# because it reads capabilities without an extra tool.
+SRC_CHECK_PY = ("import errno, os, stat, sys\n"
+                "p = sys.argv[1]\n"
+                "s = os.stat(p, follow_symlinks=False)\n"
+                "ok = stat.S_ISREG(s.st_mode) and not s.st_mode & (stat.S_ISUID | stat.S_ISGID)\n"
+                "try:\n"
+                "    os.getxattr(p, 'security.capability')\n"
+                "    ok = False\n"
+                "except OSError as e:\n"
+                "    ok = ok and e.errno in (errno.ENODATA, errno.ENOTSUP, errno.EOPNOTSUPP)\n"
+                "sys.exit(0 if ok else 1)\n")
 
 
 def _folders_above(path):
@@ -472,12 +485,18 @@ def restore_file_script(name, paths, base=None):
         dest = "/" + os.path.relpath(real, root)
         guard = f"pin_ok || {{ echo {q(_not_trusted())} >&2; exit 1; }}"   # checked again right before the copy
         blocked = _("{0} is reached through a symbolic link, so it is not restored.").format(dest)
+        changed = _("{0} is no longer a plain file without special privileges, so it is not restored.").format(p)
         links = " ".join(q(d) for d in _folders_above(dest))
+        # any failed step ends the script, so a failed copy is never followed by a success message
         lines.append(f"{guard}; nolinks {links} || {{ echo {q(blocked)} >&2; exit 1; }}; "
+                     f"srcok {q(real)} || {{ echo {q(changed)} >&2; exit 1; }}; "
                      f"mkdir -p {q(os.path.dirname(dest))} && cp --no-preserve=ownership "
                      f"--preserve=timestamps --backup=numbered -- {q(real)} {q(dest)} "
-                     f"&& echo {q('Restored ' + dest)}")
-    return "\n".join([_pin_fn(root, pinned), NOLINKS_FN] + lines) if lines else ""
+                     f"&& echo {q('Restored ' + dest)} || exit 1")
+    if not lines:
+        return ""
+    srcok = f"srcok() {{ python3 -I -c {q(SRC_CHECK_PY)} \"$1\"; }}"
+    return "\n".join([_pin_fn(root, pinned), NOLINKS_FN, srcok] + lines)
 
 
 def delete_snapshot_script(name):

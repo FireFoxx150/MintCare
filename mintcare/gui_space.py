@@ -672,11 +672,15 @@ class SpacePage:
         path = self._pick_folder(_("Choose a folder on the disk to wipe"))
         if not path:
             return
+        if shred.is_system_volume(path):
+            self.set_status(_("That disk holds the system. Choose a folder on another disk to wipe its free space."),
+                            bad=True)
+            return
         if not self.confirm(_("Wipe the free space on this disk?"),
-                            _('This fills all free space on the disk that holds <tt>{0}</tt> with random data for a '
-                              'while, then deletes the filler. Other programs may fail while the disk is full, and a '
-                              'large disk can take hours. On SSDs, deleted data may still be recoverable.').format(
-                                  GLib.markup_escape_text(path))):
+                            _('This fills the free space on the disk that holds <tt>{0}</tt> with random data for a '
+                              'while, then deletes the filler. About 1 GB is left free. Other programs may fail while '
+                              'the disk is full, and a large disk can take hours. On SSDs, deleted data may still be '
+                              'recoverable.').format(GLib.markup_escape_text(path))):
             return
         steps = [("wipe", _("Wipe free space"), shred.wipe_free_script(path))]
         self.in_thread(_("Wiping free space…"), lambda: self.execute([], steps, _("Wipe free space")),
