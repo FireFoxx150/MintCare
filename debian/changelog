@@ -1,3 +1,31 @@
+mintcare (1.13.2) noble; urgency=medium
+
+  * Backups: a restore writes only to the place the backup recorded for each
+    file, and never over an earlier restore copy. A drive inside a backed-up
+    folder is refused, and only one backup runs to a drive at a time.
+  * Backups: a copy cut short by a read error is kept as incomplete and is
+    not counted as a success.
+  * Safety snapshot: if the snapshot fails, the changes after it are not made.
+  * Background jobs that fail are shown as failed, not as complete.
+  * Cleanup: autoremove, leftover configuration, journal vacuum and old logs
+    are off by default.
+  * Removing packages is refused when it would also remove system software.
+  * The backup comparison reports files deleted from the original since the
+    backup.
+  * Support bundle: the activity list follows the same privacy rule as the
+    other exports.
+  * Guard: decoy files are created only where none exist. Its scan queue and
+    list of seen downloads are bounded. It watches the top level of each
+    folder only.
+  * Updates: downloads are capped at 50 MiB. The package name, architecture
+    and version are checked, and an older version is refused.
+  * Uninstall removes every MintCare schedule. Purge keeps quarantined files
+    and the original apt sources, and says so.
+  * Release: build, signing and publishing run as separate jobs, and actions
+    are pinned to commit IDs.
+
+ -- Matthew Allwood <matthewallwood@protonmail.com>  Tue, 22 Dec 2026 09:57:45 +0000
+
 mintcare (1.13.1) noble; urgency=medium
 
   * Dashboard: network rates wrap instead of cutting off the upload value,
