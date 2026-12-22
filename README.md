@@ -113,6 +113,15 @@ add-ons (opt-in, moved to the Trash), Trash (opt-in).
 * **History:** every change is appended to `~/.local/state/mintcare/history.jsonl`.
 * Settings live in `~/.config/mintcare/settings.json`.
 
+## Removing MintCare
+* `./uninstall.sh` removes the menu entry, the `mintcare` command and MintCare's scheduled checks. It keeps
+  your tweaks, backups and settings.
+* Removing the package (`sudo apt remove mintcare`) keeps your system changes.
+* Purge (`sudo apt purge mintcare`) deletes MintCare's state folder `/var/lib/mintcare`, except two things it
+  leaves and names: `quarantine/` (files moved there as possible malware) and
+  `official-package-repositories.list.orig` (your original apt sources). Tweaks and services MintCare changed
+  stay as they are. To undo them first, switch them off in MintCare before you remove the package.
+
 ## CLI
 ```
 mintcare scan [--fix]

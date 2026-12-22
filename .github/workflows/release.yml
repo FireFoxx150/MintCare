@@ -2,15 +2,13 @@ name: Release
 on:
   push:
     tags: ["v*"]
-permissions: {}              # nothing by default; the release job asks for what it needs
+# Three jobs, so the signing key is only ever given to the job that signs. Each job has only the permissions it needs.
+permissions: {}
 jobs:
-  release:
+  build:
     runs-on: ubuntu-24.04
-    environment: release       # holds the MINTCARE_RELEASE_KEY secret; see RELEASING.md
     permissions:
-      contents: write        # publish the release
-      id-token: write        # keyless Sigstore signing of the build provenance
-      attestations: write
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
@@ -27,6 +25,26 @@ jobs:
         run: ./build-deb.sh
       - name: Lint .deb
         run: lintian --fail-on error,warning dist/*.deb
+      - name: Upload the .deb
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: mintcare-deb
+          path: dist/*.deb
+  sign:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: release       # holds the MINTCARE_RELEASE_KEY secret; see RELEASING.md
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - name: Get the .deb from the build
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7
+        with:
+          name: mintcare-deb
+          path: dist
       - name: Checksums
         run: cd dist && sha256sum *.deb > SHA256SUMS && cat SHA256SUMS
       - name: Sign checksums
@@ -40,6 +58,28 @@ jobs:
           openssl pkeyutl -sign -inkey "$key" -rawin -in dist/SHA256SUMS -out dist/SHA256SUMS.sig
           rm -f "$key"
           openssl pkeyutl -verify -pubin -inkey packaging/release-signing.pub -rawin -in dist/SHA256SUMS -sigfile dist/SHA256SUMS.sig
+      - name: Upload the signed files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: mintcare-signed
+          path: |
+            dist/*.deb
+            dist/SHA256SUMS
+            dist/SHA256SUMS.sig
+  publish:
+    needs: sign
+    runs-on: ubuntu-24.04
+    environment: release       # the second approval: this job can create the GitHub release
+    permissions:
+      contents: write          # publish the release
+      id-token: write          # keyless Sigstore signing of the build provenance
+      attestations: write
+    steps:
+      - name: Get the signed files
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7
+        with:
+          name: mintcare-signed
+          path: dist
       - name: Sign build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4
         with:

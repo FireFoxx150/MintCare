@@ -4,9 +4,13 @@
   encrypts a folder usually reaches them early. If one changes, disappears or is renamed, you are warned.
 - Downloads: each finished download is checked with ClamAV (clamscan). Nothing is deleted or moved.
 
+Coverage is the top level of each folder only: decoys do not stop software that works through a subfolder
+first, and downloads saved into a subfolder are not checked.
+
 Neither part needs root. Both are off until you turn them on on the Security page.
 """
 
+import collections
 import hashlib
 import json
 import os
@@ -27,6 +31,8 @@ DECOY_NAMES = [f"!MintCare decoy {n} - do not edit.txt" for n in (1, 2, 3)]
 DECOY_TEXT = _("This is a MintCare decoy file. If it changes or disappears, MintCare warns you.\n"
                "Please leave it alone. Turning decoys off on the Security page removes it.\n")
 PARTIAL = (".part", ".crdownload", ".download", ".partial", ".tmp")
+MAX_QUEUED = 200      # downloads waiting for a scan; a file beyond this is reported, not queued
+MAX_SEEN = 2000       # recent downloads remembered so one file is not scanned twice; older ones are forgotten
 
 
 def documents_dir():
@@ -132,11 +138,40 @@ def check_download(path, notify):
     return status
 
 
+class Recent:
+    """Keys seen lately, up to `limit`; the oldest are forgotten first."""
+
+    def __init__(self, limit):
+        self.limit, self.keys = limit, collections.OrderedDict()
+
+    def add(self, key):
+        self.keys[key] = None
+        self.keys.move_to_end(key)
+        while len(self.keys) > self.limit:
+            self.keys.popitem(last=False)
+
+    def discard(self, key):
+        self.keys.pop(key, None)
+
+    def __contains__(self, key):
+        return key in self.keys
+
+
+def enqueue(scans, seen, path, key, notify):
+    """Queue one download for a scan. A full queue reports the file rather than growing without limit."""
+    try:
+        scans.put_nowait((path, key))
+    except queue.Full:
+        seen.discard(key)
+        notify(_("Too many downloads to check at once: {0} was not checked for malware.")
+               .format(os.path.basename(path)))
+
+
 def start_scanner(notify, seen):
     """Start the one thread that checks downloads, a file at a time. Returns the queue to put (path, key) pairs on.
     One thread, so a burst of new files cannot start a ClamAV scan (and its memory) for every file.
     A download whose check fails loses its key from `seen`, so the next event for that file tries again."""
-    scans = queue.Queue()
+    scans = queue.Queue(maxsize=MAX_QUEUED)
 
     def work():
         while True:
@@ -188,7 +223,7 @@ def watch():
                              "files.").format(n))
         monitors.append(_watch_folder(st["folder"], on_decoy))
     if st["downloads"] and clamscan_ready() and os.path.isdir(space.downloads_dir()):
-        seen = set()
+        seen = Recent(MAX_SEEN)
         new_events = {E.CREATED, E.CHANGES_DONE_HINT, E.MOVED_IN, E.RENAMED}
         scans = start_scanner(notify, seen)
 
@@ -202,7 +237,7 @@ def watch():
                 return
             if key not in seen:               # a download is checked once, however many events it causes
                 seen.add(key)
-                scans.put((path, key))
+                enqueue(scans, seen, path, key, notify)
         monitors.append(_watch_folder(space.downloads_dir(), on_download))
     if monitors:
         GLib.MainLoop().run()

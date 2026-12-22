@@ -37,13 +37,8 @@ if [ "$1" = configure ]; then
   command -v update-desktop-database >/dev/null && update-desktop-database -q /usr/share/applications || true
 fi
 POST
-cat > "$PKG/DEBIAN/postrm" <<'POST'
-#!/bin/sh
-set -e
-# Tweaks are only reverted from inside MintCare; on purge just drop the bookkeeping.
-if [ "$1" = purge ]; then rm -rf /var/lib/mintcare; fi
-POST
-chmod 755 "$PKG/DEBIAN/postinst" "$PKG/DEBIAN/postrm"
+install -m 755 packaging/postrm "$PKG/DEBIAN/postrm"
+chmod 755 "$PKG/DEBIAN/postinst"
 
 find "$PKG" -name __pycache__ -prune -exec rm -rf {} +
 fakeroot dpkg-deb --build -Zxz "$PKG" "dist/mintcare_${VER}_all.deb"

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Runs as root when the package is removed. On purge it clears MintCare's state folder, except the two
+# things that are the only copy of something: quarantined files, and the original package list (the way
+# back to the official mirrors). Changes MintCare made to the system stay as they are.
+set -e
+STATE="${MINTCARE_STATE_DIR:-/var/lib/mintcare}"
+if [ "$1" = purge ] && [ -d "$STATE" ]; then
+  find "$STATE" -mindepth 1 -maxdepth 1 ! -name quarantine ! -name official-package-repositories.list.orig \
+    -exec rm -rf -- {} +
+  for kept in quarantine official-package-repositories.list.orig; do
+    [ -e "$STATE/$kept" ] && echo "MintCare kept $STATE/$kept; delete it by hand once you no longer need it." >&2
+  done
+fi
+exit 0

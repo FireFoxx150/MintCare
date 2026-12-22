@@ -22,8 +22,10 @@ RELEASES_PAGE = f"https://github.com/{REPO}/releases"
 # MINTCARE_RELEASE_KEY secret of the GitHub `release` environment (see RELEASING.md), so a release
 # is only as trusted as that environment's reviewer and tag rules.
 RELEASE_KEY = Path("/usr/share/mintcare/release-signing.pub")
-# The most a package download may be when the release does not say how big it is.
-MAX_PACKAGE = 200 << 20
+# The most a package download may be, whatever the release says. The package is held in memory and sent to
+# the root helper in one batch, so this bounds that memory. shortcut: the .deb is about 0.4 MB, so 50 MiB is
+# over 100 times it; upgrade by having the helper read a checked, root-owned copy instead of the batch.
+MAX_PACKAGE = 50 << 20
 
 
 def _cache_file():
