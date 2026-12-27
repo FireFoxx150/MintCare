@@ -1,11 +1,15 @@
 """Backup records and paths: what a snapshot says it holds, where restores go, one backup per drive at a time,
-and a backup drive that sits inside a folder being backed up is refused. Nothing here runs rsync."""
+and a backup drive that sits inside a folder being backed up is refused. Only RealCopies runs rsync, between temporary folders."""
+import errno
+import itertools
+import os
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from mintcare import backup
+from mintcare import backup, checks, maintenance
 
 
 class Containment(unittest.TestCase):
@@ -42,6 +46,81 @@ class Lock(unittest.TestCase):
                     self.assertFalse(second)
             with backup._backup_lock(Path(d)) as again:
                 self.assertTrue(again)
+
+    def test_a_drive_without_locks_can_still_be_backed_up_to(self):
+        for code, usable in ((errno.EOPNOTSUPP, True), (errno.ENOLCK, True), (errno.EWOULDBLOCK, False),
+                             (errno.EACCES, False)):
+            with tempfile.TemporaryDirectory() as d, \
+                    mock.patch.object(backup.fcntl, "flock", side_effect=OSError(code, "x")), \
+                    backup._backup_lock(Path(d)) as free:
+                self.assertEqual(free, usable, errno.errorcode[code])
+
+
+@unittest.skipUnless(shutil.which("rsync"), "rsync needed")
+class RealCopies(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home, self.dest, state = (Path(tmp.name, n) for n in ("home", "dest", "state"))
+        for d in (self.home / "Docs", self.dest, state):
+            d.mkdir(parents=True)
+        names = (f"2001-01-01_00-{i:02d}" for i in itertools.count())         # one name per run, even in one minute
+        real = backup.time.strftime
+        for patch in (mock.patch.object(backup, "HOME", self.home), mock.patch.object(maintenance, "STATE", state),
+                      mock.patch.object(backup, "check_destination", lambda _d: []),
+                      mock.patch.object(backup.time, "strftime",
+                                        lambda f, *a: next(names) if f == "%Y-%m-%d_%H-%M" else real(f, *a))):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def back_up(self, folder, keep=2):
+        return backup.run_backup({"dest": str(self.dest), "folders": [str(folder)], "excludes": [], "keep": keep})
+
+    def test_a_whole_home_backup_restores_one_file_and_everything(self):
+        note = self.home / "note.txt"
+        note.write_text("v1")
+        snap = self.back_up(self.home)["snapshot"]
+        copy = next(Path(snap).rglob("note.txt"))
+        for pick in (str(copy), snap):
+            note.write_text("changed")
+            self.assertTrue(all(ok for _p, ok, _m in backup.restore(snap, [pick], [str(self.home)])), pick)
+            self.assertEqual(note.read_text(), "v1")
+
+    @unittest.skipIf(os.geteuid() == 0, "root can read every file")
+    def test_incomplete_copies_share_files_and_are_pruned(self):
+        (self.home / "Docs" / "big.bin").write_bytes(b"x" * 100_000)
+        locked = self.home / "Docs" / "locked"
+        locked.write_text("x")
+        locked.chmod(0)
+        for _ in range(4):
+            self.assertFalse(self.back_up(self.home / "Docs")["ok"])
+        kept = backup.incomplete(self.dest)
+        self.assertEqual([p.name for p in kept], ["2001-01-01_00-03.incomplete", "2001-01-01_00-02.incomplete"])
+        self.assertTrue(os.path.samefile(*(p / "Docs" / "big.bin" for p in kept)))
+
+    @unittest.skipIf(os.geteuid() == 0, "root can read every file")
+    def test_an_incomplete_copy_goes_once_every_complete_backup_is_newer(self):
+        locked = self.home / "Docs" / "locked"
+        locked.write_text("x")
+        locked.chmod(0)
+        self.back_up(self.home / "Docs")
+        locked.chmod(0o600)
+        self.assertTrue(self.back_up(self.home / "Docs")["ok"])
+        self.assertEqual(backup.incomplete(self.dest), [])
+
+    def test_the_health_check_warns_about_an_incomplete_backup(self):
+        import time
+        cfg = {"dest": str(self.dest), "frequency": "daily"}
+        for error, level in (("1 file could not be copied", checks.WARN), (None, checks.OK)):
+            last = {"ok": not error, "ts": time.time()} | ({"error": error} if error else {})
+            with mock.patch.object(backup, "config", return_value=cfg), \
+                    mock.patch.object(backup, "last_backup", return_value=last), \
+                    mock.patch.object(backup, "timer_next", return_value="tomorrow"):
+                self.assertEqual(checks.c_backup().status, level)
+
+    def test_only_dated_folders_count_as_incomplete_copies(self):
+        (backup.root(self.dest) / "my files.incomplete").mkdir(parents=True)
+        self.assertEqual(backup.incomplete(self.dest), [])
 
 
 class DestinationInsideSource(unittest.TestCase):

@@ -34,8 +34,8 @@
 ## Release jobs
 
 - `release.yml` has three jobs. `build` runs the tests and builds and lints the `.deb` with no secrets.
-  `sign` alone has the `release` environment and the `MINTCARE_RELEASE_KEY` secret. `publish` alone can write
-  to the repository, and it also sits behind the `release` environment, so a second reviewer approves it.
+  `sign` alone reads the `MINTCARE_RELEASE_KEY` secret. `publish` alone can write to the repository. Both use the
+  `release` environment, so each waits for its own approval. The same person can give both.
 - Actions are pinned to commit SHAs. When you bump one, look up the commit it points to (for an annotated tag,
   dereference the tag object) and update the `# vX` comment beside it.
 

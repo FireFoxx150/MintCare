@@ -108,11 +108,22 @@ def undo_candidates(entry, pk=None):
     return [p["pkg"] for p in entry["install"] if not p["auto"] and p["pkg"] in pk and not protected(p["pkg"], pk[p["pkg"]])]
 
 
+# What no removal may take along. Narrower than protected(), whose prefixes also match ordinary apps' companions
+# (python3-uno goes with LibreOffice, mintchat with Firefox).
+CORE = {"apt", "dpkg", "sudo", "pkexec", "polkitd", "systemd", "systemd-sysv", "python3", "python3-gi", "python3-apt",
+        "network-manager", "lightdm", "slick-greeter", "xorg", "xserver-xorg", "xserver-xorg-core", "cinnamon",
+        "cinnamon-common", "cinnamon-session", "muffin", "nemo", "mate-desktop-environment-core", "xfce4-session",
+        "mint-meta-core", "mint-meta-cinnamon", "mint-meta-mate", "mint-meta-xfce", "mintsystem", "mintupdate",
+        "pipewire", "wireplumber"}
+CORE_PREFIXES = ("linux-image-", "linux-modules-", "linux-firmware", "grub-", "shim-signed")
+
+
 def protected_among(names, pk=None):
     """The system packages in names. A removal that would take any of them is refused, even when they came in
     only as dependencies of the package the user chose."""
     pk = installed() if pk is None else pk
-    return [n for n in names if n in pk and protected(n, pk[n])]
+    return [n for n in names if n in pk and (n in CORE or n.startswith(CORE_PREFIXES) or pk[n].get("essential")
+                                             or pk[n].get("priority") in ("required", "important"))]
 
 
 def simulate_remove(names):

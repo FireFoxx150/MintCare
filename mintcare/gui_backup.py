@@ -281,10 +281,11 @@ class BackupPage:
             (_('Last backup {0}: {1} changed file(s). ').format(time.strftime('%a %d %b %H:%M', time.localtime(last['ts'])), last['files']) if last else _("No backup yet. ")) +
             (_('Next automatic backup: {0}.').format(nxt) if nxt else _("Automatic backup is off.")))
         self._clear(self.bk_snap_list, "bk_snap")
-        snaps = backup.snapshots(b["dest"]) if b["dest"] else []
+        snaps = sorted(backup.snapshots(b["dest"]) + backup.incomplete(b["dest"]), reverse=True) if b["dest"] else []
         self.bk_snap_head.set_text(_('SNAPSHOTS ({0})').format(len(snaps)))
         for sp in snaps:
-            self.bk_snap_list.add(self._row(sp.name.replace("_", " "), "", str(sp), "folder-symbolic", (),
+            self.bk_snap_list.add(self._row(sp.stem.replace("_", " "), _("Incomplete: some files could not be copied")
+                                            if sp.suffix else "", str(sp), "folder-symbolic", (),
                                             [self._btn(_("Open"), lambda sp=sp: self._open_uri(sp.as_uri()),
                                                        tag="bk_snap"),
                                              self._btn(_("Restore…"), lambda sp=sp: self.restore_backup(sp),
@@ -294,7 +295,7 @@ class BackupPage:
         self.bk_snap_list.show_all()
 
     def restore_backup(self, snapshot):
-        paths = self._pick_from(str(snapshot), _('Restore from the backup of {0}').format(snapshot.name.replace("_", " ")),
+        paths = self._pick_from(str(snapshot), _('Restore from the backup of {0}').format(snapshot.stem.replace("_", " ")),
                                 everything=_("Restore everything"))
         if not paths:
             return
@@ -302,7 +303,7 @@ class BackupPage:
             ngettext("{0} item", "{0} items", len(paths)).format(len(paths))
         if not self.confirm(_('Restore {0}?').format(what),
                             _("Files go back to where they were backed up from. Anything they would replace is "
-                              "kept beside it as NAME.before-restore, so nothing is lost.")):
+                              "kept beside it as NAME.before-restore-DATE-TIME, so nothing is lost.")):
             return
 
         def done(results):

@@ -267,6 +267,8 @@ def cmd_backup(args):
         r = backup.run_backup(progress=lambda pct, text: print(f"\r{text}", end="", flush=True))
         print()
         print(f"Backup: {r['files']} changed file(s) -> {r['snapshot']}" if r["ok"] else f"Backup failed: {r['error']}")
+        if r.get("warning"):
+            print(f"  {r['warning']}")
         for path in r.get("skipped", []):
             print(f"  {path}")
         rc = 0 if r["ok"] else 1

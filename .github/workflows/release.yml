@@ -87,4 +87,5 @@ jobs:
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}   # no checkout in this job, so gh cannot read it from git
         run: gh release create "$GITHUB_REF_NAME" dist/*.deb dist/SHA256SUMS dist/SHA256SUMS.sig --title "MintCare $GITHUB_REF_NAME" --generate-notes

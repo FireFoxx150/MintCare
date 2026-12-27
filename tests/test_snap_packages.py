@@ -22,7 +22,11 @@ class OldRevisions(unittest.TestCase):
 class RemovalStep(unittest.TestCase):
     def test_builds_a_root_step_for_one_revision(self):
         self.assertEqual(snap_packages.removal_step("firefox", "2900"),
-                         ("snap-rm", "Remove firefox 2900", "snap remove firefox --revision=2900"))
+                         ("snap-rm-firefox-2900", "Remove firefox 2900", "snap remove firefox --revision=2900"))
+
+    def test_each_revision_has_its_own_step_id(self):
+        ids = {snap_packages.removal_step(n, r)[0] for n, r, _v in snap_packages.old_revisions(LIST)}
+        self.assertEqual(len(ids), 2)
 
     def test_refuses_anything_that_is_not_a_snap_name_and_a_number(self):
         for name, rev in (("fire fox", "1"), ("x; rm -rf /", "1"), ("firefox", "1; reboot"), ("firefox", "-1")):

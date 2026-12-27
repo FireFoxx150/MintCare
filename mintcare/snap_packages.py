@@ -28,4 +28,4 @@ def removal_step(name, rev):
     """Root step removing one disabled revision. Refuses anything that isn't a snap name and a number."""
     if not NAME.match(name) or not str(rev).isdigit():
         raise ValueError(f"{name} {rev}")
-    return ("snap-rm", f"Remove {name} {rev}", f"snap remove {q(name)} --revision={q(str(rev))}")
+    return (f"snap-rm-{name}-{rev}", f"Remove {name} {rev}", f"snap remove {q(name)} --revision={q(str(rev))}")

@@ -31,7 +31,7 @@ DECOY_NAMES = [f"!MintCare decoy {n} - do not edit.txt" for n in (1, 2, 3)]
 DECOY_TEXT = _("This is a MintCare decoy file. If it changes or disappears, MintCare warns you.\n"
                "Please leave it alone. Turning decoys off on the Security page removes it.\n")
 PARTIAL = (".part", ".crdownload", ".download", ".partial", ".tmp")
-MAX_QUEUED = 200      # downloads waiting for a scan; a file beyond this is reported, not queued
+MAX_QUEUED = 200      # downloads waiting for a scan; files beyond this are reported, not queued
 MAX_SEEN = 2000       # recent downloads remembered so one file is not scanned twice; older ones are forgotten
 
 
@@ -64,19 +64,30 @@ def _digest(path):
 
 # ------------------------------------------------------------------ decoy files
 
+def _is_decoy(p):
+    """True for a file MintCare wrote and nobody has changed: a decoy left behind when guard.json was lost."""
+    return os.path.isfile(p) and not os.path.islink(p) and Path(p).read_bytes() == DECOY_TEXT.encode()
+
+
 def make_decoys(folder, path=None):
-    """Create any decoy that is missing, and remember each one's hash so a change can be seen."""
+    """Create any decoy that is missing, and remember each one's hash so a change can be seen. Raises if that
+    leaves nothing to watch."""
     st = state(path)
     st["folder"] = folder
     for name in DECOY_NAMES:
         p = os.path.join(folder, name)
-        try:   # exclusive: a file that is already there is someone's own, so it is never adopted or trashed later
+        try:   # exclusive: a file already there is someone's own, never watched or trashed, unless it is our decoy
             fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o644)
         except FileExistsError:
+            if name not in st["hashes"] and _is_decoy(p):
+                st["hashes"][name] = _digest(p)
             continue
         with os.fdopen(fd, "w") as f:
             f.write(DECOY_TEXT)
         st["hashes"][name] = _digest(p)
+    if not st["hashes"]:
+        raise RuntimeError(_("{0} already has files with the decoy names that MintCare did not make. Rename them, "
+                             "then try again.").format(folder))
     _save(st, path)
     return st
 
@@ -157,21 +168,32 @@ class Recent:
         return key in self.keys
 
 
+class Scans(queue.Queue):
+    """Downloads waiting for a scan. told: the user has had the one notification for this burst."""
+    told = False
+
+
 def enqueue(scans, seen, path, key, notify):
-    """Queue one download for a scan. A full queue reports the file rather than growing without limit."""
+    """Queue one download for a scan. A full queue leaves the file out rather than growing without limit; the user
+    is told once until the queue has emptied, and every file left out is named in the journal."""
+    if scans.empty():
+        scans.told = False
     try:
         scans.put_nowait((path, key))
     except queue.Full:
         seen.discard(key)
-        notify(_("Too many downloads to check at once: {0} was not checked for malware.")
-               .format(os.path.basename(path)))
+        print(f"too many downloads at once, not checked: {path}", file=sys.stderr, flush=True)
+        if not scans.told:
+            scans.told = True
+            notify(_("Too many downloads to check at once. Some were not checked for malware, starting with {0}.")
+                   .format(os.path.basename(path)))
 
 
 def start_scanner(notify, seen):
     """Start the one thread that checks downloads, a file at a time. Returns the queue to put (path, key) pairs on.
     One thread, so a burst of new files cannot start a ClamAV scan (and its memory) for every file.
     A download whose check fails loses its key from `seen`, so the next event for that file tries again."""
-    scans = queue.Queue(maxsize=MAX_QUEUED)
+    scans = Scans(maxsize=MAX_QUEUED)
 
     def work():
         while True:
