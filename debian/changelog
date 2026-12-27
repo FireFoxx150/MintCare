@@ -1,3 +1,15 @@
+mintcare (1.13.3) noble; urgency=medium
+
+  * Flatpak: removing an app from a custom installation removes that copy. It
+    removed the copy in the default system installation instead.
+  * Processes: ending a program, or restoring its priority, is refused if its
+    process ID now belongs to a program with a different name.
+  * Backups: each backup first clears the .partial folders that a crash or
+    power cut left on the drive, if the drive supports locks. Copies listed as
+    incomplete are kept.
+
+ -- Matthew Allwood <matthewallwood@protonmail.com>  Sun, 27 Dec 2026 08:50:05 +0000
+
 mintcare (1.13.2) noble; urgency=medium
 
   * Backups: a restore writes only to the place the backup recorded for each
