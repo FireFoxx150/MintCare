@@ -1,9 +1,10 @@
 """Restoring from a MintCare backup puts files back and keeps whatever they would overwrite."""
+import json
 import os
 from pathlib import Path
 from unittest import mock
 
-from mintcare import backup
+from mintcare import backup, gui
 from tests.helpers import TempDirTest
 
 
@@ -60,3 +61,39 @@ class Restore(TempDirTest):
         res = self.restore([evil])
         self.assertFalse(res[0][1], res)
         self.assertFalse((target / "autostart").exists())
+
+    def record(self, sources):
+        (self.snap / backup.SOURCES_FILE).write_text(json.dumps(sources))
+
+    def test_a_record_that_sends_a_folder_elsewhere_is_not_used(self):
+        autostart = self.home / ".config" / "autostart"
+        for folder in (str(autostart), "Documents", str(self.home / ".config" / ".." / "Documents"), ""):
+            self.record({"Documents": folder})
+            self.assertIsNone(backup._sources(self.snap), folder)
+        self.restore([self.snap / "Documents"])
+        self.assertFalse(autostart.exists())
+        self.assertEqual((self.home / "Documents" / "a.txt").read_text(), "from backup")
+
+    def test_the_record_a_backup_writes_is_accepted(self):
+        with mock.patch.object(backup, "HOME", self.home):
+            for folder in (*self.folders, str(self.home)):
+                self.record({backup._key(folder): folder})
+                self.assertIsNotNone(backup._sources(self.snap), folder)
+
+    def test_destinations_mark_places_outside_the_chosen_folders(self):
+        self.record({"Documents": "/home/someone/Documents", str(self.outside).lstrip("/"): str(self.outside)})
+        with mock.patch.object(backup, "HOME", self.home):
+            found = backup.destinations(self.snap, [self.snap], self.folders)
+        self.assertEqual(found, [("/home/someone/Documents", False), (str(self.outside), True)])
+
+    def test_the_dialog_shows_destinations_and_no_writes_nothing(self):
+        (self.snap / "Documents" / "a.txt").rename(self.snap / "Documents" / "<b>x\udcff")
+        self.record({"Documents": "/home/someone/Documents"})
+        asked, window = [], mock.Mock()
+        window._pick_from.return_value = [str(self.snap / "Documents" / "<b>x\udcff")]
+        window.confirm.side_effect = lambda _title, body: asked.append(body)          # answers no
+        with mock.patch.object(backup, "config", return_value={"folders": self.folders}):
+            gui.MintCareWindow.restore_backup(window, self.snap)
+        self.assertIn("/home/someone/Documents/&lt;b&gt;x", asked[0])
+        self.assertIn("not in your backup folders", asked[0])
+        self.assertFalse(window.in_thread.called)

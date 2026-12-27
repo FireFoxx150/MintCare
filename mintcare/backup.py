@@ -288,12 +288,17 @@ def _key(folder):
 
 
 def _sources(snapshot):
-    """The {key: folder} record a snapshot wrote when it was made, or None for snapshots made before it existed."""
+    """The {key: folder} record a snapshot wrote when it was made, or None for snapshots made before it existed.
+    The drive can be edited elsewhere, so a record is used only if every folder ends in its key, as _key() makes
+    them: files shown under Documents can then only go to a Documents."""
     try:
         data = json.loads((Path(snapshot) / SOURCES_FILE).read_text())
     except (OSError, ValueError):
         return None
-    return data if isinstance(data, dict) and all(isinstance(v, str) for v in data.values()) else None
+    ok = isinstance(data, dict) and all(
+        isinstance(v, str) and k.strip("/") and ".." not in v.split("/") and v.startswith("/")
+        and v.rstrip("/").endswith("/" + k.rstrip("/")) for k, v in data.items())
+    return data if ok else None
 
 
 def _origin(rel, folders, sources=None):
@@ -319,6 +324,26 @@ def _via_symlink(dest):
         if cur.is_symlink():
             return True
     return False
+
+
+def destinations(snapshot, paths, folders=None):
+    """Where restore() would write: [(destination, True if it is in a folder chosen for backup now)]. A path restore()
+    would refuse is left out."""
+    snapshot = os.path.realpath(snapshot)
+    folders = folders if folders is not None else config()["folders"]
+    sources = _sources(snapshot)
+    found = []
+    for p in paths:
+        src = os.path.realpath(p)
+        keys = sources if sources is not None else [_key(f) for f in folders]
+        for item in [os.path.join(snapshot, k) for k in keys] if src == snapshot else [src]:
+            try:
+                dest = _origin(os.path.relpath(item, snapshot), folders, sources)
+            except ValueError:
+                continue
+            if os.path.exists(item):
+                found.append((dest, any(_within(dest, f) for f in folders)))
+    return found
 
 
 def restore(snapshot, paths, folders=None):

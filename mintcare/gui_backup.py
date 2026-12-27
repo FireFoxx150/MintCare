@@ -10,6 +10,7 @@ from pathlib import Path
 from gi.repository import GLib, Gtk
 from . import backup, maintenance
 from .i18n import _, ngettext
+from .runner import display_text
 from .util import human
 from .widgets import describe, show_or_hide
 # gui imports this module after defining these helpers, so they exist here (import gui, not this module, first)
@@ -301,9 +302,19 @@ class BackupPage:
             return
         what = _("everything in this backup") if paths == [str(snapshot)] else \
             ngettext("{0} item", "{0} items", len(paths)).format(len(paths))
-        if not self.confirm(_('Restore {0}?').format(what),
-                            _("Files go back to where they were backed up from. Anything they would replace is "
-                              "kept beside it as NAME.before-restore-DATE-TIME, so nothing is lost.")):
+        body = _("Files go back to where they were backed up from. Anything they would replace is "
+                 "kept beside it as NAME.before-restore-DATE-TIME, so nothing is lost.")
+        # the backup drive says where files go, so show it before anything is written
+        found = backup.destinations(snapshot, paths)
+        for heading, dests in ((_("Files will go to:"), [d for d, chosen in found if chosen]),
+                               (_("These places are not in your backup folders. Continue only if you expect them:"),
+                                [d for d, chosen in found if not chosen])):
+            if dests:
+                shown = GLib.markup_escape_text(display_text("\n".join(dests[:10])))
+                body += f"\n\n<b>{heading}</b>\n<tt>{shown}</tt>"
+            if len(dests) > 10:
+                body += "\n" + _("…and {0} more").format(len(dests) - 10)
+        if not self.confirm(_('Restore {0}?').format(what), body):
             return
 
         def done(results):

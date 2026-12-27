@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 07:38+0000\n"
+"POT-Creation-Date: 2026-12-27 07:59+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: French\n"
@@ -37,21 +37,21 @@ msgstr "La batterie est à {0} % et ne charge pas"
 msgid "{0} is running hot: {1:.0f}°C"
 msgstr "{0} chauffe trop : {1:.0f} °C"
 
-#: mintcare/backup.py:95
+#: mintcare/backup.py:96
 msgid "No backup destination chosen yet"
 msgstr "Aucune destination de sauvegarde choisie"
 
-#: mintcare/backup.py:98
+#: mintcare/backup.py:99
 #, python-brace-format
 msgid "{0} isn't available — is the drive connected and mounted?"
 msgstr "{0} n'est pas disponible — le disque est-il branché et monté ?"
 
-#: mintcare/backup.py:100
+#: mintcare/backup.py:101
 #, python-brace-format
 msgid "You can't write to {0}"
 msgstr "Impossible d'écrire dans {0}"
 
-#: mintcare/backup.py:103
+#: mintcare/backup.py:104
 msgid ""
 "This folder is on the same drive as your home folder — if that drive fails, "
 "the backup goes with it. Choose another drive."
@@ -59,7 +59,7 @@ msgstr ""
 "Ce dossier est sur le même disque que votre dossier personnel — si ce disque "
 "tombe en panne, la sauvegarde disparaît avec lui. Choisissez un autre disque."
 
-#: mintcare/backup.py:109
+#: mintcare/backup.py:110
 #, python-brace-format
 msgid ""
 "The drive uses {0}, which can't hard-link files, so every snapshot is a full "
@@ -69,101 +69,106 @@ msgstr ""
 "instantané est donc une copie complète. ext4 ou NTFS économisent beaucoup de "
 "place."
 
-#: mintcare/backup.py:111
+#: mintcare/backup.py:112
 msgid "unknown filesystem"
 msgstr "système de fichiers inconnu"
 
-#: mintcare/backup.py:111
+#: mintcare/backup.py:112
 #, python-brace-format
 msgid "{0} free on the destination ({1})"
 msgstr "{0} libres sur la destination ({1})"
 
-#: mintcare/backup.py:175 mintcare/backup.py:400
+#: mintcare/backup.py:178 mintcare/backup.py:431
 msgid "None of the chosen folders exist"
 msgstr "Aucun des dossiers choisis n'existe"
 
-#: mintcare/backup.py:177
+#: mintcare/backup.py:180
 msgid ""
 "The backup drive is inside a folder being backed up. Choose another drive."
 msgstr ""
 "Le disque de sauvegarde se trouve dans un dossier sauvegardé. Choisissez un "
 "autre disque."
 
-#: mintcare/backup.py:182
+#: mintcare/backup.py:185
 msgid "Another backup to this drive is already running"
 msgstr "Une autre sauvegarde est déjà en cours sur ce disque"
 
-#: mintcare/backup.py:192
+#: mintcare/backup.py:195
 msgid "A backup was already made this minute. Try again in a minute."
 msgstr ""
 "Une sauvegarde a déjà été faite cette minute. Réessayez dans une minute."
 
-#: mintcare/backup.py:227
+#: mintcare/backup.py:230
 #, python-brace-format
 msgid "rsync failed (exit {0}): "
 msgstr "rsync a échoué (code {0}) : "
 
-#: mintcare/backup.py:232
+#: mintcare/backup.py:235
 #, python-brace-format
 msgid "Could not finish the backup: {0}"
 msgstr "Impossible de terminer la sauvegarde : {0}"
 
-#: mintcare/backup.py:258
+#: mintcare/backup.py:264
 msgid "Some files disappeared during the backup and were left out"
-msgstr "Certains fichiers ont disparu pendant la sauvegarde et n'ont pas été inclus"
+msgstr ""
+"Certains fichiers ont disparu pendant la sauvegarde et n'ont pas été inclus"
 
-#: mintcare/backup.py:261
+#: mintcare/backup.py:267
 #, python-brace-format
 msgid "{0} file could not be copied, so this backup is incomplete."
 msgid_plural "{0} files could not be copied, so this backup is incomplete."
-msgstr[0] "{0} fichier n'a pas pu être copié, cette sauvegarde est donc incomplète."
-msgstr[1] "{0} fichiers n'ont pas pu être copiés, cette sauvegarde est donc incomplète."
+msgstr[0] ""
+"{0} fichier n'a pas pu être copié, cette sauvegarde est donc incomplète."
+msgstr[1] ""
+"{0} fichiers n'ont pas pu être copiés, cette sauvegarde est donc incomplète."
 
-#: mintcare/backup.py:264
+#: mintcare/backup.py:270
 msgid "Some files could not be copied, so this backup is incomplete."
-msgstr "Certains fichiers n'ont pas pu être copiés, cette sauvegarde est donc incomplète."
+msgstr ""
+"Certains fichiers n'ont pas pu être copiés, cette sauvegarde est donc "
+"incomplète."
 
-#: mintcare/backup.py:266
+#: mintcare/backup.py:272
 msgid "The last complete backup was kept."
 msgstr "La dernière sauvegarde complète a été conservée."
 
-#: mintcare/backup.py:273
+#: mintcare/backup.py:279
 #, python-brace-format
 msgid "Backed up {0} folder(s) to {1}"
 msgstr "{0} dossier(s) sauvegardé(s) vers {1}"
 
-#: mintcare/backup.py:274
+#: mintcare/backup.py:280
 #, python-brace-format
 msgid "{0} files changed"
 msgstr "{0} fichiers modifiés"
 
-#: mintcare/backup.py:334
+#: mintcare/backup.py:365
 msgid "not inside this snapshot"
 msgstr "pas dans cette sauvegarde"
 
-#: mintcare/backup.py:339
+#: mintcare/backup.py:370
 msgid "This backup doesn't record where that came from, so nothing was written"
 msgstr ""
 "Cette sauvegarde n'enregistre pas l'origine de cet élément, rien n'a donc "
 "été écrit"
 
-#: mintcare/backup.py:342
+#: mintcare/backup.py:373
 msgid "the path goes through a symlink, so nothing was written"
 msgstr "le chemin passe par un lien symbolique, rien n'a donc été écrit"
 
-#: mintcare/backup.py:371
+#: mintcare/backup.py:402
 msgid "Choose a folder or repository first"
 msgstr "Choisissez d'abord un dossier ou un dépôt"
 
-#: mintcare/backup.py:380
+#: mintcare/backup.py:411
 msgid "Type a password first"
 msgstr "Saisissez d'abord un mot de passe"
 
-#: mintcare/backup.py:473
+#: mintcare/backup.py:504
 msgid "This isn't a MintCare settings file"
 msgstr "Ce n'est pas un fichier de réglages MintCare"
 
-#: mintcare/backup.py:531
+#: mintcare/backup.py:562
 #, python-brace-format
 msgid "rsync could not finish comparing {0} (exit {1})"
 msgstr "rsync n'a pas pu terminer la comparaison de {0} (code {1})"
@@ -503,7 +508,7 @@ msgstr[1] "{0} noyaux installés"
 msgid "{0} kernels installed; old ones waste space in /boot"
 msgstr "{0} noyaux installés ; les anciens gaspillent de la place dans /boot"
 
-#: mintcare/checks.py:223 mintcare/checks.py:232 mintcare/checks.py:809
+#: mintcare/checks.py:223 mintcare/checks.py:232 mintcare/checks.py:811
 msgid "Open cleaner"
 msgstr "Ouvrir le nettoyeur"
 
@@ -714,7 +719,7 @@ msgstr[1] "Services utilisateur en échec : {0}"
 msgid "No errors logged since boot"
 msgstr "Aucune erreur enregistrée depuis le démarrage"
 
-#: mintcare/checks.py:402 mintcare/checks.py:799
+#: mintcare/checks.py:402 mintcare/checks.py:801
 msgid "Every error since boot has been dismissed"
 msgstr "Toutes les erreurs depuis le démarrage sont masquées"
 
@@ -1085,7 +1090,7 @@ msgstr ""
 msgid "Set up backup"
 msgstr "Configurer la sauvegarde"
 
-#: mintcare/checks.py:658
+#: mintcare/checks.py:658 mintcare/checks.py:664
 msgid "Open backup"
 msgstr "Ouvrir la sauvegarde"
 
@@ -1093,8 +1098,8 @@ msgstr "Ouvrir la sauvegarde"
 msgid "Automatic backup is off"
 msgstr "La sauvegarde automatique est désactivée"
 
-#: mintcare/checks.py:660 mintcare/checks.py:662 mintcare/checks.py:667
-#: mintcare/gui_backup.py:132 mintcare/gui_backup.py:134
+#: mintcare/checks.py:660 mintcare/checks.py:662 mintcare/checks.py:669
+#: mintcare/gui_backup.py:133 mintcare/gui_backup.py:135
 #: mintcare/gui_dashboard.py:93 mintcare/gui_dashboard.py:138
 msgid "Back up now"
 msgstr "Sauvegarder maintenant"
@@ -1103,300 +1108,300 @@ msgstr "Sauvegarder maintenant"
 msgid "Backup is set up but hasn't run yet"
 msgstr "La sauvegarde est configurée mais n'a pas encore tourné"
 
-#: mintcare/checks.py:667
+#: mintcare/checks.py:669
 #, python-brace-format
 msgid "Last backup was {0:.0f} days ago"
 msgstr "La dernière sauvegarde date de {0:.0f} jours"
 
-#: mintcare/checks.py:668
+#: mintcare/checks.py:670
 #, python-brace-format
 msgid "Personal files backed up {0:.0f} day(s) ago to {1}"
 msgstr "Fichiers personnels sauvegardés il y a {0:.0f} jour(s) vers {1}"
 
-#: mintcare/checks.py:675
+#: mintcare/checks.py:677
 msgid "No battery (desktop PC)"
 msgstr "Pas de batterie (PC de bureau)"
 
-#: mintcare/checks.py:678
+#: mintcare/checks.py:680
 msgid "Battery health isn't reported by this laptop"
 msgstr "Ce portable n'indique pas l'état de sa batterie"
 
-#: mintcare/checks.py:681
+#: mintcare/checks.py:683
 #, no-python-format, python-brace-format
 msgid "Battery holds only {0}% of its original charge — consider replacing it"
 msgstr ""
 "La batterie ne garde que {0} % de sa charge d'origine — pensez à la remplacer"
 
-#: mintcare/checks.py:682
+#: mintcare/checks.py:684
 msgid "View battery"
 msgstr "Voir la batterie"
 
-#: mintcare/checks.py:684
+#: mintcare/checks.py:686
 #, no-python-format, python-brace-format
 msgid "Battery holds {0}% of its original charge"
 msgstr "La batterie garde {0} % de sa charge d'origine"
 
-#: mintcare/checks.py:689
+#: mintcare/checks.py:691
 msgid "Internet connection"
 msgstr "Connexion Internet"
 
-#: mintcare/checks.py:689 mintcare/checks.py:690 mintcare/checks.py:691
-#: mintcare/checks.py:692 mintcare/checks.py:693 mintcare/gui.py:590
+#: mintcare/checks.py:691 mintcare/checks.py:692 mintcare/checks.py:693
+#: mintcare/checks.py:694 mintcare/checks.py:695 mintcare/gui.py:590
 #: mintcare/gui_troubleshoot.py:25 mintcare/tweaks.py:346
 #: mintcare/tweaks.py:356 mintcare/tweaks.py:367
 msgid "Network"
 msgstr "Réseau"
 
-#: mintcare/checks.py:690
+#: mintcare/checks.py:692
 msgid "DNS resolution"
 msgstr "Résolution DNS"
 
-#: mintcare/checks.py:691 mintcare/tweaks.py:346
+#: mintcare/checks.py:693 mintcare/tweaks.py:346
 msgid "TCP BBR congestion control"
 msgstr "Contrôle de congestion TCP BBR"
 
-#: mintcare/checks.py:692
+#: mintcare/checks.py:694
 msgid "Hostname resolution"
 msgstr "Résolution du nom d'hôte"
 
-#: mintcare/checks.py:693
+#: mintcare/checks.py:695
 msgid "Wi-Fi security"
 msgstr "Sécurité du Wi-Fi"
 
-#: mintcare/checks.py:694
+#: mintcare/checks.py:696
 msgid "Interrupted package installs"
 msgstr "Installations de paquets interrompues"
 
-#: mintcare/checks.py:694 mintcare/checks.py:695 mintcare/checks.py:696
-#: mintcare/checks.py:697 mintcare/checks.py:698 mintcare/checks.py:699
-#: mintcare/checks.py:700 mintcare/checks.py:701 mintcare/checks.py:702
+#: mintcare/checks.py:696 mintcare/checks.py:697 mintcare/checks.py:698
+#: mintcare/checks.py:699 mintcare/checks.py:700 mintcare/checks.py:701
+#: mintcare/checks.py:702 mintcare/checks.py:703 mintcare/checks.py:704
 #: mintcare/gui.py:36 mintcare/gui.py:94 mintcare/gui_packages.py:20
 msgid "Packages"
 msgstr "Paquets"
 
-#: mintcare/checks.py:695
+#: mintcare/checks.py:697
 msgid "Broken dependencies"
 msgstr "Dépendances cassées"
 
-#: mintcare/checks.py:696
+#: mintcare/checks.py:698
 msgid "Pending updates"
 msgstr "Mises à jour en attente"
 
-#: mintcare/checks.py:697
+#: mintcare/checks.py:699
 msgid "Flatpak app updates"
 msgstr "Mises à jour des apps Flatpak"
 
-#: mintcare/checks.py:698
+#: mintcare/checks.py:700
 msgid "Restart needed"
 msgstr "Redémarrage nécessaire"
 
-#: mintcare/checks.py:699
+#: mintcare/checks.py:701
 msgid "Installed kernels"
 msgstr "Noyaux installés"
 
-#: mintcare/checks.py:700
+#: mintcare/checks.py:702
 msgid "Leftover package config"
 msgstr "Configuration de paquets restante"
 
-#: mintcare/checks.py:701
+#: mintcare/checks.py:703
 msgid "Software sources"
 msgstr "Sources de logiciels"
 
-#: mintcare/checks.py:702 mintcare/gui_software.py:29
+#: mintcare/checks.py:704 mintcare/gui_software.py:29
 msgid "MintCare updates"
 msgstr "Mises à jour de MintCare"
 
-#: mintcare/checks.py:703 mintcare/gui.py:92 mintcare/gui_space.py:26
+#: mintcare/checks.py:705 mintcare/gui.py:92 mintcare/gui_space.py:26
 msgid "Disk space"
 msgstr "Espace disque"
 
-#: mintcare/checks.py:703 mintcare/checks.py:704 mintcare/checks.py:705
-#: mintcare/checks.py:706 mintcare/checks.py:707 mintcare/checks.py:708
+#: mintcare/checks.py:705 mintcare/checks.py:706 mintcare/checks.py:707
+#: mintcare/checks.py:708 mintcare/checks.py:709 mintcare/checks.py:710
 #: mintcare/tweaks.py:419 mintcare/tweaks.py:426 mintcare/tweaks.py:441
 #: mintcare/tweaks.py:512
 msgid "Storage"
 msgstr "Stockage"
 
-#: mintcare/checks.py:704
+#: mintcare/checks.py:706
 msgid "/boot space"
 msgstr "Espace de /boot"
 
-#: mintcare/checks.py:705
+#: mintcare/checks.py:707
 msgid "SSD TRIM"
 msgstr "TRIM du SSD"
 
-#: mintcare/checks.py:706
+#: mintcare/checks.py:708
 msgid "Log size"
 msgstr "Taille des journaux"
 
-#: mintcare/checks.py:707
+#: mintcare/checks.py:709
 msgid "System snapshots"
 msgstr "Instantanés système"
 
-#: mintcare/checks.py:708
+#: mintcare/checks.py:710
 msgid "Personal file backup"
 msgstr "Sauvegarde des fichiers personnels"
 
-#: mintcare/checks.py:709 mintcare/checks.py:710 mintcare/gui.py:589
+#: mintcare/checks.py:711 mintcare/checks.py:712 mintcare/gui.py:589
 #: mintcare/report.py:58 mintcare/tweaks.py:385 mintcare/tweaks.py:403
 #: mintcare/tweaks.py:409
 msgid "Memory"
 msgstr "Mémoire"
 
-#: mintcare/checks.py:709
+#: mintcare/checks.py:711
 msgid "Swap / zram"
 msgstr "Swap / zram"
 
-#: mintcare/checks.py:710
+#: mintcare/checks.py:712
 msgid "Memory usage"
 msgstr "Utilisation de la mémoire"
 
-#: mintcare/checks.py:711
+#: mintcare/checks.py:713
 msgid "CPU microcode"
 msgstr "Microcode du processeur"
 
-#: mintcare/checks.py:711 mintcare/checks.py:712 mintcare/checks.py:713
-#: mintcare/checks.py:714 mintcare/checks.py:715 mintcare/checks.py:716
-#: mintcare/checks.py:717 mintcare/gui.py:97 mintcare/report.py:171
+#: mintcare/checks.py:713 mintcare/checks.py:714 mintcare/checks.py:715
+#: mintcare/checks.py:716 mintcare/checks.py:717 mintcare/checks.py:718
+#: mintcare/checks.py:719 mintcare/gui.py:97 mintcare/report.py:171
 msgid "Hardware"
 msgstr "Matériel"
 
-#: mintcare/checks.py:712
+#: mintcare/checks.py:714
 msgid "Graphics driver"
 msgstr "Pilote graphique"
 
-#: mintcare/checks.py:713
+#: mintcare/checks.py:715
 msgid "Laptop power management"
 msgstr "Gestion d'énergie du portable"
 
-#: mintcare/checks.py:714
+#: mintcare/checks.py:716
 msgid "Disk health (SMART)"
 msgstr "Santé des disques (SMART)"
 
-#: mintcare/checks.py:715
+#: mintcare/checks.py:717
 msgid "Temperatures & throttling"
 msgstr "Températures et bridage"
 
-#: mintcare/checks.py:716
+#: mintcare/checks.py:718
 msgid "Firmware updates"
 msgstr "Mises à jour du firmware"
 
-#: mintcare/checks.py:717
+#: mintcare/checks.py:719
 msgid "Battery health"
 msgstr "Santé de la batterie"
 
-#: mintcare/checks.py:718 mintcare/gui.py:81 mintcare/gui_dashboard.py:399
+#: mintcare/checks.py:720 mintcare/gui.py:81 mintcare/gui_dashboard.py:399
 #: mintcare/gui_security.py:433
 msgid "Firewall"
 msgstr "Pare-feu"
 
-#: mintcare/checks.py:718 mintcare/checks.py:719 mintcare/checks.py:720
-#: mintcare/checks.py:721 mintcare/checks.py:722 mintcare/gui.py:37
+#: mintcare/checks.py:720 mintcare/checks.py:721 mintcare/checks.py:722
+#: mintcare/checks.py:723 mintcare/checks.py:724 mintcare/gui.py:37
 #: mintcare/gui.py:98 mintcare/gui_security.py:22 mintcare/tweaks.py:473
 #: mintcare/tweaks.py:480 mintcare/tweaks.py:488 mintcare/tweaks.py:494
 msgid "Security"
 msgstr "Sécurité"
 
-#: mintcare/checks.py:719
+#: mintcare/checks.py:721
 msgid "Disk encryption"
 msgstr "Chiffrement du disque"
 
-#: mintcare/checks.py:720
+#: mintcare/checks.py:722
 msgid "Audit logging (auditd)"
 msgstr "Audit des journaux (auditd)"
 
-#: mintcare/checks.py:721
+#: mintcare/checks.py:723
 msgid "Home folder privacy"
 msgstr "Confidentialité du dossier personnel"
 
-#: mintcare/checks.py:722
+#: mintcare/checks.py:724
 msgid "Open network ports"
 msgstr "Ports réseau ouverts"
 
-#: mintcare/checks.py:723
+#: mintcare/checks.py:725
 msgid "Clock sync"
 msgstr "Synchronisation de l'horloge"
 
-#: mintcare/checks.py:723 mintcare/checks.py:724 mintcare/checks.py:725
-#: mintcare/checks.py:726 mintcare/checks.py:727 mintcare/checks.py:728
-#: mintcare/checks.py:729 mintcare/checks.py:730 mintcare/checks.py:731
-#: mintcare/checks.py:732 mintcare/report.py:166
+#: mintcare/checks.py:725 mintcare/checks.py:726 mintcare/checks.py:727
+#: mintcare/checks.py:728 mintcare/checks.py:729 mintcare/checks.py:730
+#: mintcare/checks.py:731 mintcare/checks.py:732 mintcare/checks.py:733
+#: mintcare/checks.py:734 mintcare/report.py:166
 msgid "System"
 msgstr "Système"
 
-#: mintcare/checks.py:724
+#: mintcare/checks.py:726
 msgid "Failed services"
 msgstr "Services en échec"
 
-#: mintcare/checks.py:725
+#: mintcare/checks.py:727
 msgid "Failed user services"
 msgstr "Services utilisateur en échec"
 
-#: mintcare/checks.py:726
+#: mintcare/checks.py:728
 msgid "Boot time"
 msgstr "Durée de démarrage"
 
-#: mintcare/checks.py:727
+#: mintcare/checks.py:729
 msgid "Boot menu timeout"
 msgstr "Délai du menu de démarrage"
 
-#: mintcare/checks.py:728
+#: mintcare/checks.py:730
 msgid "GameMode permissions"
 msgstr "Permissions de GameMode"
 
-#: mintcare/checks.py:729
+#: mintcare/checks.py:731
 msgid "Errors since boot"
 msgstr "Erreurs depuis le démarrage"
 
-#: mintcare/checks.py:730
+#: mintcare/checks.py:732
 msgid "Bluetooth plugin errors"
 msgstr "Erreurs des modules Bluetooth"
 
-#: mintcare/checks.py:731
+#: mintcare/checks.py:733
 msgid "Unused ecryptfs login module"
 msgstr "Module ecryptfs inutilisé"
 
-#: mintcare/checks.py:732
+#: mintcare/checks.py:734
 msgid "File watcher limit"
 msgstr "Limite de surveillance de fichiers"
 
-#: mintcare/checks.py:798
+#: mintcare/checks.py:800
 msgid "Restore dismissed errors"
 msgstr "Réafficher les erreurs masquées"
 
-#: mintcare/checks.py:802
+#: mintcare/checks.py:804
 msgid "(no output)"
 msgstr "(aucune sortie)"
 
-#: mintcare/checks.py:808
+#: mintcare/checks.py:810
 msgid "Manage kernels"
 msgstr "Gérer les noyaux"
 
-#: mintcare/checks.py:811
+#: mintcare/checks.py:813
 msgid "Find big files"
 msgstr "Trouver les gros fichiers"
 
-#: mintcare/checks.py:814
+#: mintcare/checks.py:816
 msgid "Open process explorer"
 msgstr "Ouvrir l'explorateur de processus"
 
-#: mintcare/checks.py:816
+#: mintcare/checks.py:818
 msgid "Open drive details"
 msgstr "Ouvrir les détails du disque"
 
-#: mintcare/checks.py:817
+#: mintcare/checks.py:819
 msgid "Open sensors"
 msgstr "Ouvrir les capteurs"
 
-#: mintcare/checks.py:818
+#: mintcare/checks.py:820
 msgid "Open firmware"
 msgstr "Ouvrir le firmware"
 
-#: mintcare/checks.py:819
+#: mintcare/checks.py:821
 msgid "Open Security page"
 msgstr "Ouvrir la page Sécurité"
 
-#: mintcare/checks.py:822 mintcare/checks.py:823
+#: mintcare/checks.py:824 mintcare/checks.py:825
 msgid "Network troubleshooter"
 msgstr "Dépannage réseau"
 
@@ -1813,7 +1818,9 @@ msgstr ""
 msgid ""
 "{0} already has files with the decoy names that MintCare did not make. "
 "Rename them, then try again."
-msgstr "{0} contient déjà des fichiers portant les noms des leurres, que MintCare n'a pas créés. Renommez-les, puis réessayez."
+msgstr ""
+"{0} contient déjà des fichiers portant les noms des leurres, que MintCare "
+"n'a pas créés. Renommez-les, puis réessayez."
 
 #: mintcare/guard.py:143
 #, python-brace-format
@@ -1838,7 +1845,9 @@ msgstr ""
 msgid ""
 "Too many downloads to check at once. Some were not checked for malware, "
 "starting with {0}."
-msgstr "Trop de téléchargements à la fois. La recherche de logiciels malveillants n'a pas été faite pour certains, à commencer par {0}."
+msgstr ""
+"Trop de téléchargements à la fois. La recherche de logiciels malveillants "
+"n'a pas été faite pour certains, à commencer par {0}."
 
 #: mintcare/guard.py:241
 #, python-brace-format
@@ -1862,7 +1871,7 @@ msgstr ""
 msgid "ClamAV isn't installed (clamscan not found)"
 msgstr "ClamAV n'est pas installé (clamscan introuvable)"
 
-#: mintcare/gui.py:35 mintcare/gui.py:101 mintcare/gui_backup.py:66
+#: mintcare/gui.py:35 mintcare/gui.py:101 mintcare/gui_backup.py:67
 msgid "Backup"
 msgstr "Sauvegarde"
 
@@ -2300,8 +2309,8 @@ msgid "Remember my choice"
 msgstr "Retenir mon choix"
 
 #: mintcare/gui.py:1061 mintcare/gui.py:1275 mintcare/gui.py:1290
-#: mintcare/gui.py:1392 mintcare/gui.py:1446 mintcare/gui_backup.py:124
-#: mintcare/gui_backup.py:406 mintcare/gui_backup.py:419
+#: mintcare/gui.py:1392 mintcare/gui.py:1446 mintcare/gui_backup.py:125
+#: mintcare/gui_backup.py:417 mintcare/gui_backup.py:430
 #: mintcare/gui_log.py:147 mintcare/gui_processes.py:225
 #: mintcare/gui_processes.py:261 mintcare/gui_space.py:98
 #: mintcare/gui_space.py:375 mintcare/gui_space.py:426
@@ -2318,7 +2327,7 @@ msgstr "Continuer sans"
 msgid "Snapshot first"
 msgstr "Instantané d'abord"
 
-#: mintcare/gui.py:1098
+#: mintcare/gui.py:1098 mintcare/gui_backup.py:316
 #, python-brace-format
 msgid "…and {0} more"
 msgstr "…et {0} de plus"
@@ -2429,7 +2438,7 @@ msgstr "Démarrer dans la zone de notification : non"
 msgid "Start in tray at login: on"
 msgstr "Démarrer dans la zone de notification : oui"
 
-#: mintcare/gui.py:1392 mintcare/gui_backup.py:406 mintcare/gui_log.py:147
+#: mintcare/gui.py:1392 mintcare/gui_backup.py:417 mintcare/gui_log.py:147
 #: mintcare/gui_startup.py:84
 msgid "Export"
 msgstr "Exporter"
@@ -2614,27 +2623,27 @@ msgstr "Redémarrer MintCare maintenant pour l'utiliser ?"
 msgid "Updating MintCare…"
 msgstr "Mise à jour de MintCare…"
 
-#: mintcare/gui_backup.py:26 mintcare/gui_backup.py:44
+#: mintcare/gui_backup.py:27 mintcare/gui_backup.py:45
 msgid "No backup found yet"
 msgstr "Aucune sauvegarde pour le moment"
 
-#: mintcare/gui_backup.py:32
+#: mintcare/gui_backup.py:33
 #, python-brace-format
 msgid "{0} of {1} sampled files could not be read — back up again"
 msgstr ""
 "{0} fichiers sur {1} de l'échantillon n'ont pas pu être lus ; refaites une "
 "sauvegarde"
 
-#: mintcare/gui_backup.py:35
+#: mintcare/gui_backup.py:36
 #, python-brace-format
 msgid "Verified: {0} sampled files can be read"
 msgstr "Vérifié : {0} fichiers de l'échantillon peuvent être lus"
 
-#: mintcare/gui_backup.py:36
+#: mintcare/gui_backup.py:37
 msgid "Verifying backup…"
 msgstr "Vérification de la sauvegarde…"
 
-#: mintcare/gui_backup.py:55
+#: mintcare/gui_backup.py:56
 #, python-brace-format
 msgid ""
 "{0} of {1} files differ from the originals (changed since the backup, or "
@@ -2643,16 +2652,16 @@ msgstr ""
 "{0} fichiers sur {1} diffèrent des originaux (modifiés depuis la sauvegarde, "
 "ou endommagés)"
 
-#: mintcare/gui_backup.py:58
+#: mintcare/gui_backup.py:59
 #, python-brace-format
 msgid "Verified: all {0} files match the originals"
 msgstr "Vérifié : les {0} fichiers correspondent aux originaux"
 
-#: mintcare/gui_backup.py:59
+#: mintcare/gui_backup.py:60
 msgid "Comparing backup with your files…"
 msgstr "Comparaison de la sauvegarde avec vos fichiers…"
 
-#: mintcare/gui_backup.py:67
+#: mintcare/gui_backup.py:68
 msgid ""
 "Copies your personal folders to another drive. Each backup is a dated "
 "snapshot; files that didn't change are hard-linked, so extra snapshots cost "
@@ -2663,78 +2672,78 @@ msgstr ""
 "instantanés supplémentaires ne coûtent presque rien. Timeshift couvre le "
 "système ; ceci couvre vos fichiers."
 
-#: mintcare/gui_backup.py:70
+#: mintcare/gui_backup.py:71
 msgid "Verify latest backup"
 msgstr "Vérifier la dernière sauvegarde"
 
-#: mintcare/gui_backup.py:72
+#: mintcare/gui_backup.py:73
 msgid "Check against originals"
 msgstr "Comparer aux originaux"
 
-#: mintcare/gui_backup.py:76
+#: mintcare/gui_backup.py:77
 msgid "Destination"
 msgstr "Destination"
 
-#: mintcare/gui_backup.py:79
+#: mintcare/gui_backup.py:80
 msgid "Choose drive…"
 msgstr "Choisir un disque…"
 
-#: mintcare/gui_backup.py:86
+#: mintcare/gui_backup.py:87
 msgid "Folders"
 msgstr "Dossiers"
 
-#: mintcare/gui_backup.py:89 mintcare/gui_space.py:352
+#: mintcare/gui_backup.py:90 mintcare/gui_space.py:352
 msgid "Add folder…"
 msgstr "Ajouter un dossier…"
 
-#: mintcare/gui_backup.py:95 mintcare/gui_backup.py:96
+#: mintcare/gui_backup.py:96 mintcare/gui_backup.py:97
 msgid "Automatic backup"
 msgstr "Sauvegarde automatique"
 
-#: mintcare/gui_backup.py:100
+#: mintcare/gui_backup.py:101
 msgid "How often to back up"
 msgstr "Fréquence des sauvegardes"
 
-#: mintcare/gui_backup.py:101
+#: mintcare/gui_backup.py:102
 msgid "Every Sunday"
 msgstr "Chaque dimanche"
 
-#: mintcare/gui_backup.py:101 mintcare/gui_maintenance.py:51
+#: mintcare/gui_backup.py:102 mintcare/gui_maintenance.py:51
 msgid "Every day"
 msgstr "Chaque jour"
 
-#: mintcare/gui_backup.py:101
+#: mintcare/gui_backup.py:102
 msgid "Monthly"
 msgstr "Mensuelle"
 
-#: mintcare/gui_backup.py:105
+#: mintcare/gui_backup.py:106
 msgid "Keep"
 msgstr "Garder"
 
-#: mintcare/gui_backup.py:107
+#: mintcare/gui_backup.py:108
 msgid "Number of backups to keep"
 msgstr "Nombre de sauvegardes à conserver"
 
-#: mintcare/gui_backup.py:110
+#: mintcare/gui_backup.py:111
 msgid "snapshots"
 msgstr "instantanés"
 
-#: mintcare/gui_backup.py:113
+#: mintcare/gui_backup.py:114
 msgid ""
 "Keep daily, weekly and monthly copies (7 days, 4 weeks, 12 months) instead"
 msgstr ""
 "Garder des copies quotidiennes, hebdomadaires et mensuelles (7 jours, 4 "
 "semaines, 12 mois) à la place"
 
-#: mintcare/gui_backup.py:140 mintcare/gui_space.py:743
+#: mintcare/gui_backup.py:141 mintcare/gui_space.py:743
 msgid "SNAPSHOTS"
 msgstr "INSTANTANÉS"
 
-#: mintcare/gui_backup.py:150
+#: mintcare/gui_backup.py:151
 msgid "Move MintCare to another PC"
 msgstr "Déplacer MintCare vers un autre PC"
 
-#: mintcare/gui_backup.py:151
+#: mintcare/gui_backup.py:152
 msgid ""
 "Save your MintCare settings, the optimisations it applied and your startup-"
 "app choices to a file, then import them on another computer."
@@ -2743,19 +2752,19 @@ msgstr ""
 "appliquées et vos choix d'applications au démarrage, puis importez-les sur "
 "un autre ordinateur."
 
-#: mintcare/gui_backup.py:155
+#: mintcare/gui_backup.py:156
 msgid "Import…"
 msgstr "Importer…"
 
-#: mintcare/gui_backup.py:156
+#: mintcare/gui_backup.py:157
 msgid "Export…"
 msgstr "Exporter…"
 
-#: mintcare/gui_backup.py:167
+#: mintcare/gui_backup.py:168
 msgid "Encrypted copy (restic)"
 msgstr "Copie chiffrée (restic)"
 
-#: mintcare/gui_backup.py:168
+#: mintcare/gui_backup.py:169
 msgid ""
 "A second copy that only your password can open: a folder on another drive, a "
 "network share, or an rclone remote. It runs with the automatic backup."
@@ -2764,72 +2773,72 @@ msgstr ""
 "un autre disque, un partage réseau ou un distant rclone. Elle s'exécute avec "
 "la sauvegarde automatique."
 
-#: mintcare/gui_backup.py:172
+#: mintcare/gui_backup.py:173
 msgid "Install restic"
 msgstr "Installer restic"
 
-#: mintcare/gui_backup.py:176
+#: mintcare/gui_backup.py:177
 msgid "Folder, or rclone:remote:path"
 msgstr "Dossier, ou rclone:distant:chemin"
 
-#: mintcare/gui_backup.py:178
+#: mintcare/gui_backup.py:179
 msgid "Password"
 msgstr "Mot de passe"
 
-#: mintcare/gui_backup.py:180
+#: mintcare/gui_backup.py:181
 msgid "Set up"
 msgstr "Configurer"
 
-#: mintcare/gui_backup.py:181
+#: mintcare/gui_backup.py:182
 msgid "Encrypted backup now"
 msgstr "Copie chiffrée maintenant"
 
-#: mintcare/gui_backup.py:199
+#: mintcare/gui_backup.py:200
 msgid "Install restic first. It's a small program from Ubuntu's repositories."
 msgstr ""
 "Installez d'abord restic. C'est un petit programme des dépôts d'Ubuntu."
 
-#: mintcare/gui_backup.py:201
+#: mintcare/gui_backup.py:202
 msgid "Choose a folder or repository and a password, then press Set up."
 msgstr ""
 "Choisissez un dossier ou un dépôt et un mot de passe, puis appuyez sur "
 "Configurer."
 
-#: mintcare/gui_backup.py:208
+#: mintcare/gui_backup.py:209
 #, python-brace-format
 msgid "Last encrypted copy: {0}"
 msgstr "Dernière copie chiffrée : {0}"
 
-#: mintcare/gui_backup.py:209
+#: mintcare/gui_backup.py:210
 msgid "No encrypted copy yet."
 msgstr "Aucune copie chiffrée pour l'instant."
 
-#: mintcare/gui_backup.py:212
+#: mintcare/gui_backup.py:213
 msgid "Installing restic…"
 msgstr "Installation de restic…"
 
-#: mintcare/gui_backup.py:219
+#: mintcare/gui_backup.py:220
 msgid "Enter a folder or repository, and a password"
 msgstr "Saisissez un dossier ou un dépôt, et un mot de passe"
 
-#: mintcare/gui_backup.py:221
+#: mintcare/gui_backup.py:222
 msgid "Creating the encrypted copy…"
 msgstr "Création de la copie chiffrée…"
 
-#: mintcare/gui_backup.py:224
+#: mintcare/gui_backup.py:225
 msgid "Couldn't create the encrypted copy"
 msgstr "Impossible de créer la copie chiffrée"
 
-#: mintcare/gui_backup.py:226
+#: mintcare/gui_backup.py:227
 #, python-brace-format
 msgid "Set-up failed: {0}"
 msgstr "Échec de la configuration : {0}"
 
-#: mintcare/gui_backup.py:232
+#: mintcare/gui_backup.py:233
 msgid "Encrypted copy set up"
 msgstr "Copie chiffrée configurée"
 
-#: mintcare/gui_backup.py:233
+#: mintcare/gui_backup.py:234
 msgid ""
 "Keep a copy of the password somewhere safe: without it the copy can't be "
 "opened."
@@ -2837,205 +2846,220 @@ msgstr ""
 "Gardez une copie du mot de passe en lieu sûr : sans lui, la copie ne pourra "
 "pas être ouverte."
 
-#: mintcare/gui_backup.py:239
+#: mintcare/gui_backup.py:240
 msgid "Making an encrypted copy…"
 msgstr "Création d'une copie chiffrée…"
 
-#: mintcare/gui_backup.py:242
+#: mintcare/gui_backup.py:243
 msgid "Couldn't make the encrypted copy"
 msgstr "Impossible de créer la copie chiffrée"
 
-#: mintcare/gui_backup.py:243
+#: mintcare/gui_backup.py:244
 msgid "Encrypted copy failed"
 msgstr "Échec de la copie chiffrée"
 
-#: mintcare/gui_backup.py:243
+#: mintcare/gui_backup.py:244
 msgid "Encrypted copy made"
 msgstr "Copie chiffrée créée"
 
-#: mintcare/gui_backup.py:247
+#: mintcare/gui_backup.py:248
 #, python-brace-format
 msgid "Encrypted copy failed: {0}"
 msgstr "Échec de la copie chiffrée : {0}"
 
-#: mintcare/gui_backup.py:254
+#: mintcare/gui_backup.py:255
 msgid "(not chosen)"
 msgstr "(non choisi)"
 
-#: mintcare/gui_backup.py:271 mintcare/gui_packages.py:211
+#: mintcare/gui_backup.py:272 mintcare/gui_packages.py:211
 msgid "Remove"
 msgstr "Supprimer"
 
-#: mintcare/gui_backup.py:275
+#: mintcare/gui_backup.py:276
 msgid "measuring…"
 msgstr "mesure…"
 
-#: mintcare/gui_backup.py:277
+#: mintcare/gui_backup.py:278
 #, python-brace-format
 msgid "{0} to back up (first time)"
 msgstr "{0} à sauvegarder (première fois)"
 
-#: mintcare/gui_backup.py:281
+#: mintcare/gui_backup.py:282
 #, python-brace-format
 msgid "Last backup {0}: {1} changed file(s). "
 msgstr "Dernière sauvegarde {0} : {1} fichier(s) modifié(s). "
 
-#: mintcare/gui_backup.py:281
+#: mintcare/gui_backup.py:282
 msgid "No backup yet. "
 msgstr "Aucune sauvegarde pour l'instant. "
 
-#: mintcare/gui_backup.py:282
+#: mintcare/gui_backup.py:283
 msgid "Automatic backup is off."
 msgstr "La sauvegarde automatique est désactivée."
 
-#: mintcare/gui_backup.py:282
+#: mintcare/gui_backup.py:283
 #, python-brace-format
 msgid "Next automatic backup: {0}."
 msgstr "Prochaine sauvegarde automatique : {0}."
 
-#: mintcare/gui_backup.py:285
+#: mintcare/gui_backup.py:286
 #, python-brace-format
 msgid "SNAPSHOTS ({0})"
 msgstr "INSTANTANÉS ({0})"
 
-#: mintcare/gui_backup.py:287
+#: mintcare/gui_backup.py:288
 msgid "Incomplete: some files could not be copied"
 msgstr "Incomplète : certains fichiers n'ont pas pu être copiés"
 
-#: mintcare/gui_backup.py:289
+#: mintcare/gui_backup.py:290
 msgid "Open"
 msgstr "Ouvrir"
 
-#: mintcare/gui_backup.py:291
+#: mintcare/gui_backup.py:292
 msgid "Restore…"
 msgstr "Restaurer…"
 
-#: mintcare/gui_backup.py:294
+#: mintcare/gui_backup.py:295
 msgid "No snapshots yet"
 msgstr "Aucun instantané pour l'instant"
 
-#: mintcare/gui_backup.py:294
+#: mintcare/gui_backup.py:295
 msgid "Press Back up now to make the first one."
 msgstr "Appuyez sur Sauvegarder maintenant pour créer le premier."
 
-#: mintcare/gui_backup.py:298
+#: mintcare/gui_backup.py:299
 #, python-brace-format
 msgid "Restore from the backup of {0}"
 msgstr "Restaurer depuis la sauvegarde du {0}"
 
-#: mintcare/gui_backup.py:299
+#: mintcare/gui_backup.py:300
 msgid "Restore everything"
 msgstr "Tout restaurer"
 
-#: mintcare/gui_backup.py:302
+#: mintcare/gui_backup.py:303
 msgid "everything in this backup"
 msgstr "tout le contenu de cette sauvegarde"
 
-#: mintcare/gui_backup.py:303
+#: mintcare/gui_backup.py:304
 #, python-brace-format
 msgid "{0} item"
 msgid_plural "{0} items"
 msgstr[0] "{0} élément"
 msgstr[1] "{0} éléments"
 
-#: mintcare/gui_backup.py:304
-#, python-brace-format
-msgid "Restore {0}?"
-msgstr "Restaurer {0} ?"
-
 #: mintcare/gui_backup.py:305
 msgid ""
 "Files go back to where they were backed up from. Anything they would replace "
 "is kept beside it as NAME.before-restore-DATE-TIME, so nothing is lost."
-msgstr "Les fichiers retournent là d'où ils ont été sauvegardés. Ce qu'ils remplaceraient est gardé à côté sous le nom NOM.before-restore-DATE-TIME : rien n'est perdu."
+msgstr ""
+"Les fichiers retournent là d'où ils ont été sauvegardés. Ce qu'ils "
+"remplaceraient est gardé à côté sous le nom NOM.before-restore-DATE-TIME : "
+"rien n'est perdu."
 
-#: mintcare/gui_backup.py:313
+#: mintcare/gui_backup.py:309
+msgid "Files will go to:"
+msgstr "Les fichiers iront dans :"
+
+#: mintcare/gui_backup.py:310
+msgid ""
+"These places are not in your backup folders. Continue only if you expect "
+"them:"
+msgstr ""
+"Ces emplacements ne font pas partie de vos dossiers à sauvegarder. Ne "
+"continuez que si vous vous y attendez :"
+
+#: mintcare/gui_backup.py:317
+#, python-brace-format
+msgid "Restore {0}?"
+msgstr "Restaurer {0} ?"
+
+#: mintcare/gui_backup.py:324
 #, python-brace-format
 msgid "Could not restore {0}: {1}"
 msgstr "Impossible de restaurer {0} : {1}"
 
-#: mintcare/gui_backup.py:313
+#: mintcare/gui_backup.py:324
 #, python-brace-format
 msgid "Restored {0}"
 msgstr "{0} restauré"
 
-#: mintcare/gui_backup.py:316
+#: mintcare/gui_backup.py:327
 #, python-brace-format
 msgid "Restored {0} from the backup of {1}"
 msgstr "{0} restauré depuis la sauvegarde du {1}"
 
-#: mintcare/gui_backup.py:317
+#: mintcare/gui_backup.py:328
 #, python-brace-format
 msgid "Restore finished with {0} problem(s) — see the Activity log"
 msgstr ""
 "Restauration terminée avec {0} problème(s) — voir le journal d'activité"
 
-#: mintcare/gui_backup.py:318
+#: mintcare/gui_backup.py:329
 msgid "Restore finished"
 msgstr "Restauration terminée"
 
-#: mintcare/gui_backup.py:319 mintcare/gui_space.py:853
+#: mintcare/gui_backup.py:330 mintcare/gui_space.py:853
 msgid "Restoring…"
 msgstr "Restauration…"
 
-#: mintcare/gui_backup.py:333
+#: mintcare/gui_backup.py:344
 #, python-brace-format
 msgid "Backup timer: {0}"
 msgstr "Minuterie de sauvegarde : {0}"
 
-#: mintcare/gui_backup.py:341
+#: mintcare/gui_backup.py:352
 msgid "Choose a destination first"
 msgstr "Choisissez d'abord une destination"
 
-#: mintcare/gui_backup.py:347
+#: mintcare/gui_backup.py:358
 msgid "Automatic backup turned on"
 msgstr "Sauvegarde automatique activée"
 
-#: mintcare/gui_backup.py:350
+#: mintcare/gui_backup.py:361
 msgid "Automatic backup turned off"
 msgstr "Sauvegarde automatique désactivée"
 
-#: mintcare/gui_backup.py:354
+#: mintcare/gui_backup.py:365
 msgid "Choose where to keep backups"
 msgstr "Choisissez où garder les sauvegardes"
 
-#: mintcare/gui_backup.py:362
+#: mintcare/gui_backup.py:373
 msgid "Add a folder to back up"
 msgstr "Ajoutez un dossier à sauvegarder"
 
-#: mintcare/gui_backup.py:395
+#: mintcare/gui_backup.py:406
 #, python-brace-format
 msgid "Backup done: {0} changed file(s)"
 msgstr "Sauvegarde terminée : {0} fichier(s) modifié(s)"
 
-#: mintcare/gui_backup.py:396
+#: mintcare/gui_backup.py:407
 #, python-brace-format
 msgid "Backup: {0}"
 msgstr "Sauvegarde : {0}"
 
-#: mintcare/gui_backup.py:403
+#: mintcare/gui_backup.py:414
 msgid "Export MintCare settings"
 msgstr "Exporter les réglages MintCare"
 
-#: mintcare/gui_backup.py:413
+#: mintcare/gui_backup.py:424
 #, python-brace-format
 msgid "Exported settings and {0} optimisation(s)"
 msgstr "Réglages et {0} optimisation(s) exportés"
 
-#: mintcare/gui_backup.py:416
+#: mintcare/gui_backup.py:427
 msgid "Import MintCare settings"
 msgstr "Importer les réglages MintCare"
 
-#: mintcare/gui_backup.py:419
+#: mintcare/gui_backup.py:430
 msgid "Import"
 msgstr "Importer"
 
-#: mintcare/gui_backup.py:427
+#: mintcare/gui_backup.py:438
 #, python-brace-format
 msgid "Import failed: {0}"
 msgstr "Échec de l'import : {0}"
 
-#: mintcare/gui_backup.py:437
+#: mintcare/gui_backup.py:448
 #, python-brace-format
 msgid "Imported settings; {0} optimisation(s) selected — press Apply changes"
 msgstr ""
