@@ -48,12 +48,12 @@ class Lock(unittest.TestCase):
                 self.assertTrue(again)
 
     def test_a_drive_without_locks_can_still_be_backed_up_to(self):
-        for code, usable in ((errno.EOPNOTSUPP, True), (errno.ENOLCK, True), (errno.EWOULDBLOCK, False),
+        for code, answer in ((errno.EOPNOTSUPP, None), (errno.ENOLCK, None), (errno.EWOULDBLOCK, False),
                              (errno.EACCES, False)):
             with tempfile.TemporaryDirectory() as d, \
                     mock.patch.object(backup.fcntl, "flock", side_effect=OSError(code, "x")), \
                     backup._backup_lock(Path(d)) as free:
-                self.assertEqual(free, usable, errno.errorcode[code])
+                self.assertIs(free, answer, errno.errorcode[code])
 
 
 @unittest.skipUnless(shutil.which("rsync"), "rsync needed")
@@ -117,6 +117,21 @@ class RealCopies(unittest.TestCase):
                     mock.patch.object(backup, "last_backup", return_value=last), \
                     mock.patch.object(backup, "timer_next", return_value="tomorrow"):
                 self.assertEqual(checks.c_backup().status, level)
+
+    def leftovers(self):
+        root = backup.root(self.dest)
+        for name in ("2000-01-01_00-00.partial", "my files.partial"):
+            (root / name / "Docs").mkdir(parents=True)
+        self.assertTrue(self.back_up(self.home / "Docs")["ok"])
+        return sorted(p.name for p in root.glob("*.partial"))
+
+    def test_a_backup_clears_what_a_crash_left_behind(self):
+        self.assertEqual(self.leftovers(), ["my files.partial"])           # only names MintCare gives
+
+    def test_nothing_is_cleared_on_a_drive_without_locks(self):
+        # another backup could be running there, and this could be its copy
+        with mock.patch.object(backup.fcntl, "flock", side_effect=OSError(errno.ENOLCK, "x")):
+            self.assertEqual(self.leftovers(), ["2000-01-01_00-00.partial", "my files.partial"])
 
     def test_only_dated_folders_count_as_incomplete_copies(self):
         (backup.root(self.dest) / "my files.incomplete").mkdir(parents=True)

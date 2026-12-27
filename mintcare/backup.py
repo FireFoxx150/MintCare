@@ -154,15 +154,15 @@ def _in_home(folder):
 
 @contextlib.contextmanager
 def _backup_lock(r):
-    """An exclusive lock on the destination for the whole backup. Yields False if another backup holds it. A drive
-    that has no locks (some network shares) is used without one: no lock is no reason to never back up."""
+    """An exclusive lock on the destination for the whole backup. Yields True, or False if another backup holds
+    it. A drive that has no locks (some network shares) is used without one, and yields None: no lock is no reason to
+    never back up."""
     with open(r / ".lock", "w") as fh:
         try:
             fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as e:
-            if e.errno not in (errno.ENOLCK, errno.EOPNOTSUPP, errno.ENOSYS, errno.EINVAL):
-                yield False
-                return
+            yield None if e.errno in (errno.ENOLCK, errno.EOPNOTSUPP, errno.ENOSYS, errno.EINVAL) else False
+            return
         yield True
 
 
@@ -180,9 +180,13 @@ def run_backup(b=None, progress=lambda pct, text: None, cancel=lambda: False):
         return {"ok": False, "error": _("The backup drive is inside a folder being backed up. Choose another drive.")}
     r = root(b["dest"])
     r.mkdir(parents=True, exist_ok=True)
-    with _backup_lock(r) as free:
-        if not free:
+    with _backup_lock(r) as locked:
+        if locked is False:
             return {"ok": False, "error": _("Another backup to this drive is already running")}
+        if locked:      # no other backup can be running, so these were left by a crash or a power cut
+            for p in r.iterdir():
+                if p.suffix == ".partial" and DATED.fullmatch(p.stem):
+                    shutil.rmtree(p, ignore_errors=True)
         return _backup_once(b, folders, r, progress, cancel)
 
 
