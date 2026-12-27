@@ -92,6 +92,15 @@ class TestUntrustedText(unittest.TestCase):
             self.assertIn(f"==> End $(touch {mark})", out)
             self.assertIn(f"Quarantined {d}/{name}", out)
 
+    def test_flatpak_uninstall_names_the_installation(self):
+        from mintcare import flatpaks
+        for shown, scope, as_root in (("user", "--user", False), ("system", "--system", True),
+                                      ("system (extra)", "--installation=extra", True),
+                                      ("x; reboot", "--installation='x; reboot'", True)):
+            root, user = flatpaks.uninstall_steps({"id": "org.example.Demo", "name": "Demo", "install": shown})
+            self.assertEqual((len(root), len(user)), (1, 0) if as_root else (0, 1), shown)
+            self.assertEqual((root + user)[0][2], f"flatpak uninstall {scope} -y --noninteractive org.example.Demo")
+
     def test_source_credentials_hidden(self):
         from mintcare import report, sources
         s = sources.Source("f", 1, "list", "deb", "https://TOKEN:secret@packagecloud.io/org/repo/ubuntu", "noble", [])
