@@ -105,13 +105,18 @@ def _stream(p, results, on_line, tails=None, token=""):
         if len(parts) == 3 and parts[0] == BEGIN and parts[1] == token:
             current = parts[2]
             continue
-        if len(parts) == 4 and parts[0] == END and parts[1] == token and parts[3].isdigit():
-            results[parts[2]] = int(parts[3])
-            on_line("    ✔ done" if parts[3] == "0" else f"    ✖ failed (exit {parts[3]})")
-            continue
-        if line.startswith("(Reading database ...") and "files and directories" not in line:
-            continue  # dpkg progress spam
-        if tails is not None and current:
-            tails.setdefault(current, collections.deque(maxlen=3)).append(line)
-        on_line(line)
+        before, _mark, rest = line.partition(f"{END} {token} ")    # output with no final newline shares the marker's line
+        ended = rest.split()
+        if len(ended) == 2 and ended[1].isdigit():
+            line = before
+        else:
+            ended = []
+        spam = line.startswith("(Reading database ...") and "files and directories" not in line     # dpkg progress
+        if not spam and (line or not ended):
+            if tails is not None and current:
+                tails.setdefault(current, collections.deque(maxlen=3)).append(line)
+            on_line(line)
+        if ended:
+            results[ended[0]] = int(ended[1])
+            on_line("    ✔ done" if ended[1] == "0" else f"    ✖ failed (exit {ended[1]})")
     return p.wait()

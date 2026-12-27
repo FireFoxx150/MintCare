@@ -18,7 +18,8 @@ Each step below that publishes something needs your accounts and your go-ahead.
    then `git push -u origin main --tags`.
 2. `.github/workflows/ci.yml` runs the tests and builds a `.deb` on every push.
 3. Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yml`, which checks the tag matches the
-   version, runs the tests and attaches the `.deb` to a GitHub Release.
+   version, runs the tests and attaches the `.deb` to a GitHub Release. It stops twice for your approval on the
+   run's page: before signing, and before publishing.
 
 ## Verifying a release
 Each release has the `.deb`, a `SHA256SUMS` file, a `SHA256SUMS.sig` made with the release key, and a

@@ -3,13 +3,15 @@ mintcare (1.13.2) noble; urgency=medium
   * Backups: a restore writes only to the place the backup recorded for each
     file, and never over an earlier restore copy. A drive inside a backed-up
     folder is refused, and only one backup runs to a drive at a time.
-  * Backups: a copy cut short by a read error is kept as incomplete and is
-    not counted as a success.
+  * Backups: a copy with files that could not be read is kept and listed as
+    incomplete, shares unchanged files with earlier copies, and is not counted
+    as a success. Files deleted while a backup runs are only a warning.
   * Safety snapshot: if the snapshot fails, the changes after it are not made.
   * Background jobs that fail are shown as failed, not as complete.
   * Cleanup: autoremove, leftover configuration, journal vacuum and old logs
     are off by default.
-  * Removing packages is refused when it would also remove system software.
+  * Removing packages is refused when it would also remove the desktop, the
+    kernel or another core part of the system.
   * The backup comparison reports files deleted from the original since the
     backup.
   * Support bundle: the activity list follows the same privacy rule as the
@@ -19,8 +21,10 @@ mintcare (1.13.2) noble; urgency=medium
     folder only.
   * Updates: downloads are capped at 50 MiB. The package name, architecture
     and version are checked, and an older version is refused.
-  * Uninstall removes every MintCare schedule. Purge keeps quarantined files
-    and the original apt sources, and says so.
+  * Uninstall removes every MintCare schedule. Purge keeps quarantined files,
+    the original apt sources and what undoes MintCare's changes, and says so.
+  * Wiping free space works past 4 GB on FAT32 drives, and refuses the system
+    disk on Btrfs too.
   * Release: build, signing and publishing run as separate jobs, and actions
     are pinned to commit IDs.
 

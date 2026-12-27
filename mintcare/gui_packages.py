@@ -149,12 +149,18 @@ class PackagesPage:
         self.pkg_list.show_all()
 
     def remove_packages(self, names, heading=_("Remove packages")):
-        removed, ok = packages.simulate_remove(names)
+        def check():                   # apt's dry run and the package list take seconds, so not on the UI thread
+            removed, ok = packages.simulate_remove(names)
+            pk = packages.installed()
+            return removed, ok, packages.protected_among(removed, pk), cleaner.apt_leftovers(names, pk)
+        self.in_thread(_("Checking what would be removed…"), check,
+                       lambda res: self._confirm_removal(names, *res) if res else self.notify_done(None, heading))
+
+    def _confirm_removal(self, names, removed, ok, system, left):
         if not ok or not removed:
             self.set_status(_("apt can't remove that cleanly — see the Activity log"), bad=True)
             self.log(_('apt-get -s remove {0} failed or would remove nothing').format(' '.join(names)))
             return
-        system = packages.protected_among(removed)
         if system:
             self.set_status(_("That would also remove system software — not doing it"), bad=True)
             self.log(_("Not removing {0}: it would also remove {1}").format(
@@ -165,7 +171,6 @@ class PackagesPage:
                 ("…" if len(removed) > 40 else "") + "</tt>")
         if extra:
             body += "\n\n<b>" + _('{0} other package(s) depend on it and go too.').format(len(extra)) + "</b>"
-        left = cleaner.apt_leftovers(names, packages.installed())
         ok, with_folders = self.confirm_with_leftovers(_('Remove {0} package(s)?').format(len(removed)), body, left)
         if not ok:
             return

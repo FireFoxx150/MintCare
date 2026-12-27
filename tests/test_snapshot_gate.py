@@ -45,6 +45,14 @@ class MarkerSpoof(unittest.TestCase):
                        results, lambda _t: None, None, "secret")
         self.assertEqual(results, {})
 
+    def test_output_without_a_final_newline_keeps_its_step_result(self):
+        lines, tails = [], {}
+        results = runner.run_steps([("a", "A", "printf done"), ("b", "B", "printf oops; exit 3")], root=False,
+                                   on_line=lines.append, tails=tails)
+        self.assertEqual(results, {"a": 0, "b": 3})
+        self.assertIn("done", lines)
+        self.assertEqual(tails["b"][-1], "oops")
+
     def test_a_malformed_marker_with_the_token_does_not_raise(self):
         results = {}
         runner._stream(self.FakeRun([f"{runner.END} secret change x"]), results, lambda _t: None, None, "secret")

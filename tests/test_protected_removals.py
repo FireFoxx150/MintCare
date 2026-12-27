@@ -21,6 +21,10 @@ class ProtectedAmong(unittest.TestCase):
         self.assertEqual(packages.protected_among(["gimp", "python3-gi", "libc6"], self.PK),
                          ["python3-gi", "libc6"])
 
+    def test_a_companion_of_an_ordinary_app_does_not_block(self):
+        pk = {n: {"essential": False, "priority": "optional"} for n in ("firefox", "mintchat", "python3-uno")}
+        self.assertEqual(packages.protected_among(list(pk), pk), [])
+
     def test_names_not_installed_are_ignored(self):
         self.assertEqual(packages.protected_among(["not-installed"], self.PK), [])
 

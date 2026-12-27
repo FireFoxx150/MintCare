@@ -9,3 +9,8 @@ override_dh_auto_test:
 
 override_dh_auto_install:
 	packaging/install-tree.sh debian/mintcare
+
+# the same removal script as build-deb.sh ships, with the place debhelper puts its own steps
+override_dh_installdeb:
+	sed 's/^exit 0$$/#DEBHELPER#\n&/' packaging/postrm > debian/mintcare.postrm
+	dh_installdeb

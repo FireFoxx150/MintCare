@@ -2,6 +2,7 @@
 import hashlib
 import io
 import os
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -172,7 +173,7 @@ class Ports(TempDirTest):
 
     def test_owner_of_a_real_program(self):
         pkg, _summary = ports.owner("/bin/ls")                     # merged /usr: listed as /usr/bin/ls
-        self.assertEqual(pkg, "coreutils")
+        self.assertIn(pkg, ("coreutils", "coreutils-from-uutils"))   # newer Ubuntu ships the uutils version
 
 
 class SelfUpdate(TempDirTest):
@@ -385,10 +386,32 @@ class PartialCopies(TempDirTest):
         self.assertEqual([p.name for p in self.backup.snapshots(self.dest)], [Path(first["snapshot"]).name])
         self.assertEqual(os.readlink(self.backup.root(self.dest) / "latest"), Path(first["snapshot"]).name)
 
-    def test_exit_24_is_incomplete_too(self):
+    def test_files_that_vanish_leave_a_complete_backup_with_a_warning(self):
         result = self.copy(24, ['file has vanished: "/home/u/Docs/tmp.txt"'])
+        self.assertTrue(result["ok"], result)
+        self.assertIn("disappeared", result["warning"])
+        self.assertEqual([p.name for p in self.backup.snapshots(self.dest)], [Path(result["snapshot"]).name])
+
+    def test_the_error_mentions_a_complete_backup_only_when_there_is_one(self):
+        lines = ['rsync: send_files failed to open "/home/u/Docs/x": Permission denied (13)']
+        self.assertNotIn("last complete backup", self.copy(23, lines)["error"])
+        (self.backup.root(self.dest) / "2001-01-01_00-00").mkdir()
+        for p in self.backup.incomplete(self.dest):
+            shutil.rmtree(p)            # its name holds this minute, which a second run would refuse
+        self.assertIn("last complete backup", self.copy(23, lines)["error"])
+
+    def test_a_full_disk_at_the_source_record_is_a_plain_failure(self):
+        write = Path.write_text
+
+        def full(path, *a, **k):
+            if path.name == self.backup.SOURCES_FILE:
+                raise OSError(28, "No space left on device")
+            return write(path, *a, **k)
+        with mock.patch.object(Path, "write_text", full):
+            result = self.copy(0)
         self.assertFalse(result["ok"], result)
-        self.assertEqual(self.backup.snapshots(self.dest), [])
+        self.assertIn("No space left", result["error"])
+        self.assertEqual((self.backup.snapshots(self.dest), self.partials()), ([], []))
 
     def test_keep_below_one_still_keeps_the_newest_snapshot(self):
         import itertools

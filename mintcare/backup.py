@@ -5,6 +5,7 @@ Layout: <destination>/MintCare-backups/<computer>/<YYYY-MM-DD_HH-MM>/<folders…
 """
 
 import contextlib
+import errno
 import fcntl
 import fnmatch
 import json
@@ -75,6 +76,15 @@ def snapshots(dest):
     return snaps
 
 
+def incomplete(dest):
+    """Copies rsync could not finish, newest first. Kept apart from snapshots(), so they never replace a complete one."""
+    r = root(dest)
+    if not r.is_dir():
+        return []
+    return sorted((p for p in r.iterdir() if p.suffix == ".incomplete" and DATED.fullmatch(p.stem) and p.is_dir()),
+                  reverse=True)
+
+
 def fstype(path):
     return out(["findmnt", "-n", "-o", "FSTYPE", "-T", str(path)])
 
@@ -137,21 +147,28 @@ def _under(path, root):
     return _within(os.path.realpath(path), os.path.realpath(root))
 
 
+def _in_home(folder):
+    """True for folders inside HOME, not HOME itself: its key would be ".", which matches no path in a snapshot."""
+    return _within(folder, HOME) and os.path.abspath(folder) != str(HOME)
+
+
 @contextlib.contextmanager
 def _backup_lock(r):
-    """An exclusive lock on the destination for the whole backup. Yields False if another backup holds it."""
+    """An exclusive lock on the destination for the whole backup. Yields False if another backup holds it. A drive
+    that has no locks (some network shares) is used without one: no lock is no reason to never back up."""
     with open(r / ".lock", "w") as fh:
         try:
             fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError:
-            yield False
-            return
+        except OSError as e:
+            if e.errno not in (errno.ENOLCK, errno.EOPNOTSUPP, errno.ENOSYS, errno.EINVAL):
+                yield False
+                return
         yield True
 
 
 def run_backup(b=None, progress=lambda pct, text: None, cancel=lambda: False):
-    """Make one snapshot. Returns {'ok', 'snapshot', 'transferred', 'files', 'error'}, and 'skipped' and 'warning'
-    when rsync could not copy some files."""
+    """Make one snapshot. Returns {'ok', 'snapshot', 'transferred', 'files', 'error'}, 'skipped' when
+    rsync could not copy some files, and 'warning' when some disappeared while it ran."""
     b = b or config()
     problems = [t for lvl, t in check_destination(b["dest"]) if lvl == "fail"]
     if problems:
@@ -179,12 +196,12 @@ def _backup_once(b, folders, r, progress, cancel):
     fs = fstype(b["dest"])
     args = ["rsync", "-rlt" if fs in NO_HARDLINKS | {"ntfs", "ntfs3", "fuseblk"} else "-a", "--relative",
             "--delete", "--info=progress2", "--no-inc-recursive", "--stats", "--human-readable"]
-    if prev and fs not in NO_HARDLINKS:
-        args.append(f"--link-dest={prev[0]}")
+    if fs not in NO_HARDLINKS:         # an incomplete copy is a link source too, or each retry copies everything again
+        args += [f"--link-dest={p}" for p in prev[:1] + incomplete(b["dest"])[:1]]
     for ex in b.get("excludes", DEFAULT_EXCLUDES):
         args.append(f"--exclude={ex}")
     # "/home/you/./Documents" makes --relative keep just "Documents/…" inside the snapshot
-    args += [f"{HOME}/./{os.path.relpath(f, HOME)}" if _within(f, HOME) else f for f in folders]
+    args += [f"{HOME}/./{os.path.relpath(f, HOME)}" if _in_home(f) else f for f in folders]
     args.append(str(partial) + "/")
     proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
     stats, tail, skipped = {}, [], []
@@ -207,10 +224,16 @@ def _backup_once(b, folders, r, progress, cancel):
     if cancel():
         shutil.rmtree(partial, ignore_errors=True)
         return {"ok": False, "error": "Cancelled"}
-    if rc not in (0, 23, 24):          # 23 and 24 leave an incomplete copy, kept below; anything else is a failure
+    complete = rc in (0, 24)           # 24: files deleted while rsync ran, which is routine in a home folder in use
+    if not complete and rc != 23:      # 23 leaves an incomplete copy, kept below; anything else is a failure
         shutil.rmtree(partial, ignore_errors=True)       # a failed copy is not a snapshot
         return {"ok": False, "error": _('rsync failed (exit {0}): ').format(rc) + " ".join(tail[-2:])}
-    if rc == 0:
+    try:       # where each key came from; written before the rename, so a snapshot that is listed always has it
+        (partial / SOURCES_FILE).write_text(json.dumps({_key(f): f for f in folders}))
+    except OSError as e:
+        shutil.rmtree(partial, ignore_errors=True)
+        return {"ok": False, "error": _("Could not finish the backup: {0}").format(e.strerror or e)}
+    if complete:
         partial.rename(target)
         old = snapshots(b["dest"])
         if b.get("retention") == "gfs":
@@ -226,37 +249,42 @@ def _backup_once(b, folders, r, progress, cancel):
         except OSError:
             pass
     else:
-        # Exit 23 or 24: some files are missing from this copy. It is kept under a name snapshots() does not
-        # list, so it cannot displace the last complete snapshot: nothing is pruned and latest is left alone.
+        # Exit 23: some files are missing from this copy. It is kept under a name snapshots() does not list, so it
+        # cannot displace the last complete snapshot: no complete one is pruned and latest is left alone.
         target = r / (name + ".incomplete")
         partial.rename(target)
-    (target / SOURCES_FILE).write_text(json.dumps({_key(f): f for f in folders}))   # where each key came from
-    result = {"ok": rc == 0, "snapshot": str(target), "files": stats.get("files", "?"),
+    unfinished = incomplete(b["dest"])
+    oldest = min((p.name for p in snapshots(b["dest"])), default="") if complete else ""
+    for i, p in enumerate(unfinished):       # beyond the limit, or older than every complete backup still kept
+        if i >= max(1, int(b.get("keep", 8))) or p.stem < oldest:
+            shutil.rmtree(p, ignore_errors=True)
+    result = {"ok": complete, "snapshot": str(target), "files": stats.get("files", "?"),
               "transferred": stats.get("transferred", "?"), "ts": time.time()}
-    if rc != 0:
+    if rc == 24:
+        result["warning"] = _("Some files disappeared during the backup and were left out")
+    elif not complete:
         result["skipped"] = skipped
-        result["error"] = (ngettext("{0} file could not be copied, so this backup is incomplete. "
-                                    "The last complete backup was kept.",
-                                    "{0} files could not be copied, so this backup is incomplete. "
-                                    "The last complete backup was kept.", len(skipped)).format(len(skipped))
-                           if skipped else
-                           _("Files changed or disappeared during the backup, so it is incomplete. "
-                             "The last complete backup was kept."))
+        result["error"] = (ngettext("{0} file could not be copied, so this backup is incomplete.",
+                                    "{0} files could not be copied, so this backup is incomplete.",
+                                    len(skipped)).format(len(skipped))
+                           if skipped else _("Some files could not be copied, so this backup is incomplete."))
+        if prev:
+            result["error"] += " " + _("The last complete backup was kept.")
     from . import maintenance
     stored = {k: v for k, v in result.items() if k != "skipped"}      # file names stay out of the state file
     try:
         (maintenance.STATE / "last-backup.json").write_text(json.dumps(stored))
     except OSError:
         pass
-    maintenance.record("backup", _('Backed up {0} folder(s) to {1}').format(len(folders), b['dest']), rc == 0,
-                       result.get("error") or _('{0} files changed').format(result['files']))
+    maintenance.record("backup", _('Backed up {0} folder(s) to {1}').format(len(folders), b['dest']), complete,
+                       result.get("error") or result.get("warning") or _('{0} files changed').format(result['files']))
     return result
 
 
 def _key(folder):
     """How a backed-up folder is stored inside a snapshot: relative to home, or its full path without
     the leading slash for folders elsewhere."""
-    return os.path.relpath(folder, HOME) if _within(folder, HOME) else folder.lstrip("/")
+    return os.path.relpath(folder, HOME) if _in_home(folder) else folder.lstrip("/")
 
 
 def _sources(snapshot):
@@ -295,7 +323,7 @@ def _via_symlink(dest):
 
 def restore(snapshot, paths, folders=None):
     """Copy files or folders from a snapshot back to where they came from. Files that would be
-    overwritten are kept beside them as NAME.before-restore. Returns [(path, ok, message)]."""
+    overwritten are kept beside them as NAME.before-restore-DATE-TIME. Returns [(path, ok, message)]."""
     snapshot = os.path.realpath(snapshot)
     folders = folders if folders is not None else config()["folders"]
     sources = _sources(snapshot)

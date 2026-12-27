@@ -170,7 +170,7 @@ def download(info, progress=lambda done, total: None):
     if not info.get("asset"):
         raise RuntimeError(_("This release has no .deb attached"))
     too_big = _("The download is bigger than the release says — not installing it")
-    # the release's size may allow more than the cap, never less: MAX_PACKAGE holds whatever it says
+    # the release's size can lower the limit, never raise it past MAX_PACKAGE
     limit = min(int(info["size"]) + (1 << 20), MAX_PACKAGE) if info.get("size") else MAX_PACKAGE
     h = hashlib.sha256()
     chunks = []

@@ -47,6 +47,28 @@ class Decoys(unittest.TestCase):
         with open(original) as f:
             self.assertEqual(f.read(), "the user's own file")
 
+    def test_decoys_left_from_a_lost_state_file_are_watched_again(self):
+        guard.make_decoys(self.folder, self.state)
+        os.remove(self.state)
+        guard.make_decoys(self.folder, self.state)
+        os.remove(os.path.join(self.folder, guard.DECOY_NAMES[0]))
+        self.assertEqual(guard.decoy_problems(self.state), [(guard.DECOY_NAMES[0], "missing")])
+
+    def test_a_changed_decoy_is_not_accepted_as_good_again(self):
+        guard.make_decoys(self.folder, self.state)
+        with open(os.path.join(self.folder, guard.DECOY_NAMES[0]), "a") as f:
+            f.write("encrypted")
+        guard.make_decoys(self.folder, self.state)
+        self.assertEqual(guard.decoy_problems(self.state), [(guard.DECOY_NAMES[0], "changed")])
+
+    def test_nothing_to_watch_is_an_error(self):
+        for name in guard.DECOY_NAMES:
+            with open(os.path.join(self.folder, name), "w") as f:
+                f.write("the user's own file")
+        with self.assertRaises(RuntimeError):
+            guard.make_decoys(self.folder, self.state)
+        self.assertFalse(os.path.exists(self.state))
+
     def test_no_problems_without_a_folder(self):
         self.assertEqual(guard.decoy_problems(self.state), [])
 

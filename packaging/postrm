@@ -1,14 +1,16 @@
 #!/bin/sh
-# Runs as root when the package is removed. On purge it clears MintCare's state folder, except the two
-# things that are the only copy of something: quarantined files, and the original package list (the way
-# back to the official mirrors). Changes MintCare made to the system stay as they are.
+# Runs as root when the package is removed. On purge it deletes only what MintCare can make again. Everything else
+# in its state folder is the only copy of something: quarantined files, the original package list, and the saved
+# values and markers that undo changes, which stay in effect after a purge.
 set -e
 STATE="${MINTCARE_STATE_DIR:-/var/lib/mintcare}"
 if [ "$1" = purge ] && [ -d "$STATE" ]; then
-  find "$STATE" -mindepth 1 -maxdepth 1 ! -name quarantine ! -name official-package-repositories.list.orig \
-    -exec rm -rf -- {} +
-  for kept in quarantine official-package-repositories.list.orig; do
-    [ -e "$STATE/$kept" ] && echo "MintCare kept $STATE/$kept; delete it by hand once you no longer need it." >&2
+  for made in memory.txt lynis-summary lynis-items timeshift-device; do
+    rm -f -- "$STATE/$made"
   done
+  if ! rmdir -- "$STATE" 2>/dev/null; then
+    echo "MintCare kept $STATE: it holds what undoes MintCare's changes, and any quarantined files." >&2
+    echo "Delete it by hand once you no longer need it." >&2
+  fi
 fi
 exit 0

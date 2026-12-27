@@ -660,6 +660,8 @@ def c_backup():
         return Result(INFO, _("Automatic backup is off"), Fix("page", "backup", _("Back up now")))
     if not last:
         return Result(INFO, _("Backup is set up but hasn't run yet"), Fix("page", "backup", _("Back up now")))
+    if last.get("error"):
+        return Result(WARN, last["error"], Fix("page", "backup", _("Open backup")))
     import time as _t
     days = (_t.time() - last["ts"]) / 86400
     limit = {"daily": 2, "weekly": 9, "monthly": 35}.get(b["frequency"], 9)

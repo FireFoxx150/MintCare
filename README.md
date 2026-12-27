@@ -58,7 +58,7 @@ Requires only what Mint ships: Python 3, GTK 3 (python3-gi) and pkexec.
 | **Security** | Every listening service, whether other computers can reach it, firewall state and rules (admin), program identification, and *Turn off* for risky services (SSH, Samba, RDP, databases…); login audit (failed logins, SSH settings, AppArmor, auto-login, screen lock), disk encryption and auditd checks, and a read-only Lynis hardening audit whose WARN labels flag findings that might break something if changed; ClamAV and rkhunter scans with quarantine; unknown listeners explained (program, package, service) with a keep-or-turn-off suggestion; connections right now per program; devices on your network from the neighbour table, with new ones flagged; real-time protection with decoy files and ClamAV checks of new files directly in Downloads, not in its subfolders (both optional) |
 | **Troubleshoot** | Sound, network and Wi-Fi (with an internet speed test), printers, Bluetooth, crash reports and maintenance tasks, each with one-click fixes |
 | **Boot & Startup** | Boot timeline (firmware/loader/kernel/services), boot-time history, slowest units with *blocks boot* markers and Disable/Enable for known-safe services, startup-app switches; delay startup apps (10 s, 30 s, 1 min) so the desktop is ready sooner |
-| **Backup** | rsync snapshots of chosen folders to another drive (unchanged files hard-linked), schedule, keep N or daily/weekly/monthly copies, check against the originals by checksum; export/import MintCare settings to move to another PC; restore files, folders or a whole snapshot, keeping anything replaced as NAME.before-restore |
+| **Backup** | rsync snapshots of chosen folders to another drive (unchanged files hard-linked), schedule, keep N or daily/weekly/monthly copies, check against the originals by checksum; export/import MintCare settings to move to another PC; restore files, folders or a whole snapshot, keeping anything replaced as NAME.before-restore-DATE-TIME |
 | **Maintenance** | Scheduled check-up (systemd user timer, daily/weekly/monthly) with optional safe cleaning and a desktop notification when something needs attention; safety-snapshot preference (ask / always / never); *Undo all* for every MintCare change; a persistent history timeline; threshold alerts every 15 minutes for a full disk, a low battery or a hot processor or drive |
 | **Activity log** | Full output of every command that ran |
 
@@ -117,10 +117,10 @@ add-ons (opt-in, moved to the Trash), Trash (opt-in).
 * `./uninstall.sh` removes the menu entry, the `mintcare` command and MintCare's scheduled checks. It keeps
   your tweaks, backups and settings.
 * Removing the package (`sudo apt remove mintcare`) keeps your system changes.
-* Purge (`sudo apt purge mintcare`) deletes MintCare's state folder `/var/lib/mintcare`, except two things it
-  leaves and names: `quarantine/` (files moved there as possible malware) and
-  `official-package-repositories.list.orig` (your original apt sources). Tweaks and services MintCare changed
-  stay as they are. To undo them first, switch them off in MintCare before you remove the package.
+* Purge (`sudo apt purge mintcare`) deletes the scan results MintCare can make again. It keeps the
+  rest of `/var/lib/mintcare` and says so: quarantined files, your original apt sources, and the saved values
+  that undo tweaks. Tweaks and services MintCare changed stay as they are. To undo them first, switch them off
+  in MintCare before you remove the package; after a reinstall you can still undo them.
 
 ## CLI
 ```
