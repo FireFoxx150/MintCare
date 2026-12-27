@@ -6,7 +6,7 @@ import signal
 import time
 
 from .i18n import _, ngettext
-from .util import has_cmd, out, read, run
+from .util import has_cmd, out, q, read, run
 
 KNOWN = {
     "Xorg": _("The display server that draws your screen."),
@@ -317,9 +317,17 @@ def gpu_processes():
     return parse_gpu_processes(o) if rc == 0 else []
 
 
+def _still(pid, name):
+    """Shell lines that stop a root step if the PID now belongs to a different program: it can be reused while the
+    password prompt is open. The name is compared with the line in /proc that processes() read it from."""
+    line = q("Name:\t" + name)
+    return (f"grep -qsxF -- {line} /proc/{int(pid)}/status || "
+            "{ echo 'That program has already closed.'; exit 1; }\n")
+
+
 def end_step(pid, name, force=False):
     sig = "KILL" if force else "TERM"
-    return ("kill", f"End {name} ({pid})", f"kill -{sig} {int(pid)}")
+    return ("kill", f"End {name} ({pid})", f"{_still(pid, name)}kill -{sig} {int(pid)}")
 
 
 def nice_of(pid):
@@ -350,4 +358,4 @@ def restore_step(pid, name, nice=0):
     administrator rights, which is why this is a root step."""
     p = int(pid)
     return (f"restore{p}", _("Restore normal priority: {0} ({1})").format(name, p),
-            f"renice -n {int(nice)} -p {p}\nionice -c 2 -n 4 -p {p}")
+            f"{_still(p, name)}renice -n {int(nice)} -p {p}\nionice -c 2 -n 4 -p {p}")

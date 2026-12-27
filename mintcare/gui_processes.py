@@ -229,13 +229,13 @@ class ProcessesPage:
             return
         force = resp == 2
         if r["mine"]:
-            try:
-                processes.end(r["pid"], force)
+            result = processes.end_checked(r["pid"], r["name"], force)
+            if result == "ended":
                 maintenance.record("other", f"Ended {r['name']} ({r['pid']})")
                 self.set_status(_('Ended {0}').format(r['name']))
-            except ProcessLookupError:
+            elif result == "gone":
                 self.set_status(_("It had already closed"))
-            except PermissionError:
+            else:
                 self.set_status(_("Not allowed to end that process"), bad=True)
             GLib.timeout_add(600, lambda: self._poll_procs(True) and False)
         else:

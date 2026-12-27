@@ -204,6 +204,21 @@ class Priority(unittest.TestCase):
         self.assertEqual(step[0], "restore4242")
         self.assertIn("renice -n -3 -p 4242", step[2])
 
+    def test_root_steps_leave_a_reused_pid_alone(self):
+        child = subprocess.Popen(["sleep", "30"])
+        try:
+            name = processes.read(f"/proc/{child.pid}/comm")
+            for step in (processes.end_step(child.pid, "firefox"), processes.end_step(child.pid, name[:-1], True),
+                         processes.restore_step(child.pid, "firefox")):
+                rc = subprocess.run(["bash", "-c", step[2]], capture_output=True, text=True)
+                self.assertEqual((rc.returncode, rc.stdout), (1, "That program has already closed.\n"))
+                self.assertIsNone(child.poll())
+            self.assertEqual(subprocess.run(["bash", "-c", processes.end_step(child.pid, name)[2]]).returncode, 0)
+            self.assertEqual(child.wait(5), -processes.signal.SIGTERM)
+        finally:
+            child.kill()
+            child.wait()
+
 
 class ProcessInfo(unittest.TestCase):
     def test_the_package_lookup_runs_once_per_program(self):

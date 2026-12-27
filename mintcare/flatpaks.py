@@ -4,6 +4,7 @@ Permission changes are written as per-user overrides with `flatpak override --us
 so they need no root and can be undone with "Reset".
 """
 
+import re
 from pathlib import Path
 
 from gi.repository import GLib
@@ -194,7 +195,10 @@ def repair_steps():
 
 
 def uninstall_steps(app):
-    scope = "--user" if app["install"] == "user" else "--system"
+    # `flatpak list` shows a custom installation as "system (ID)". --system would remove the default one's copy.
+    custom = re.fullmatch(r"system \((.+)\)", app["install"])
+    scope = f"--{app['install']}" if app["install"] in ("user", "system") else \
+        f"--installation={q(custom[1] if custom else app['install'])}"
     step = (f"fp-rm", f"Uninstall {app['name']}",
             f"flatpak uninstall {scope} -y --noninteractive {q(app['id'])}")
-    return ([step], []) if scope == "--system" else ([], [step])
+    return ([], [step]) if scope == "--user" else ([step], [])

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MintCare 1.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 07:59+0000\n"
+"POT-Creation-Date: 2026-12-27 08:39+0000\n"
 "PO-Revision-Date: 2026-10-15 21:01+0100\n"
 "Last-Translator: Matthew Allwood <matthewallwood@protonmail.com>\n"
 "Language-Team: French\n"
@@ -78,7 +78,7 @@ msgstr "système de fichiers inconnu"
 msgid "{0} free on the destination ({1})"
 msgstr "{0} libres sur la destination ({1})"
 
-#: mintcare/backup.py:178 mintcare/backup.py:431
+#: mintcare/backup.py:178 mintcare/backup.py:435
 msgid "None of the chosen folders exist"
 msgstr "Aucun des dossiers choisis n'existe"
 
@@ -93,27 +93,27 @@ msgstr ""
 msgid "Another backup to this drive is already running"
 msgstr "Une autre sauvegarde est déjà en cours sur ce disque"
 
-#: mintcare/backup.py:195
+#: mintcare/backup.py:199
 msgid "A backup was already made this minute. Try again in a minute."
 msgstr ""
 "Une sauvegarde a déjà été faite cette minute. Réessayez dans une minute."
 
-#: mintcare/backup.py:230
+#: mintcare/backup.py:234
 #, python-brace-format
 msgid "rsync failed (exit {0}): "
 msgstr "rsync a échoué (code {0}) : "
 
-#: mintcare/backup.py:235
+#: mintcare/backup.py:239
 #, python-brace-format
 msgid "Could not finish the backup: {0}"
 msgstr "Impossible de terminer la sauvegarde : {0}"
 
-#: mintcare/backup.py:264
+#: mintcare/backup.py:268
 msgid "Some files disappeared during the backup and were left out"
 msgstr ""
 "Certains fichiers ont disparu pendant la sauvegarde et n'ont pas été inclus"
 
-#: mintcare/backup.py:267
+#: mintcare/backup.py:271
 #, python-brace-format
 msgid "{0} file could not be copied, so this backup is incomplete."
 msgid_plural "{0} files could not be copied, so this backup is incomplete."
@@ -122,53 +122,53 @@ msgstr[0] ""
 msgstr[1] ""
 "{0} fichiers n'ont pas pu être copiés, cette sauvegarde est donc incomplète."
 
-#: mintcare/backup.py:270
+#: mintcare/backup.py:274
 msgid "Some files could not be copied, so this backup is incomplete."
 msgstr ""
 "Certains fichiers n'ont pas pu être copiés, cette sauvegarde est donc "
 "incomplète."
 
-#: mintcare/backup.py:272
+#: mintcare/backup.py:276
 msgid "The last complete backup was kept."
 msgstr "La dernière sauvegarde complète a été conservée."
 
-#: mintcare/backup.py:279
+#: mintcare/backup.py:283
 #, python-brace-format
 msgid "Backed up {0} folder(s) to {1}"
 msgstr "{0} dossier(s) sauvegardé(s) vers {1}"
 
-#: mintcare/backup.py:280
+#: mintcare/backup.py:284
 #, python-brace-format
 msgid "{0} files changed"
 msgstr "{0} fichiers modifiés"
 
-#: mintcare/backup.py:365
+#: mintcare/backup.py:369
 msgid "not inside this snapshot"
 msgstr "pas dans cette sauvegarde"
 
-#: mintcare/backup.py:370
+#: mintcare/backup.py:374
 msgid "This backup doesn't record where that came from, so nothing was written"
 msgstr ""
 "Cette sauvegarde n'enregistre pas l'origine de cet élément, rien n'a donc "
 "été écrit"
 
-#: mintcare/backup.py:373
+#: mintcare/backup.py:377
 msgid "the path goes through a symlink, so nothing was written"
 msgstr "le chemin passe par un lien symbolique, rien n'a donc été écrit"
 
-#: mintcare/backup.py:402
+#: mintcare/backup.py:406
 msgid "Choose a folder or repository first"
 msgstr "Choisissez d'abord un dossier ou un dépôt"
 
-#: mintcare/backup.py:411
+#: mintcare/backup.py:415
 msgid "Type a password first"
 msgstr "Saisissez d'abord un mot de passe"
 
-#: mintcare/backup.py:504
+#: mintcare/backup.py:508
 msgid "This isn't a MintCare settings file"
 msgstr "Ce n'est pas un fichier de réglages MintCare"
 
-#: mintcare/backup.py:562
+#: mintcare/backup.py:566
 #, python-brace-format
 msgid "rsync could not finish comparing {0} (exit {1})"
 msgstr "rsync n'a pas pu terminer la comparaison de {0} (code {1})"
@@ -1727,78 +1727,78 @@ msgstr "Télécharger le dernier catalogue de firmware"
 msgid "Install firmware updates"
 msgstr "Installer les mises à jour du firmware"
 
-#: mintcare/flatpaks.py:20
+#: mintcare/flatpaks.py:21
 msgid "Internet and local network"
 msgstr "Internet et réseau local"
 
-#: mintcare/flatpaks.py:20
+#: mintcare/flatpaks.py:21
 msgid "Network access"
 msgstr "Accès au réseau"
 
-#: mintcare/flatpaks.py:22 mintcare/gui_space.py:48
+#: mintcare/flatpaks.py:23 mintcare/gui_space.py:48
 msgid "Home folder"
 msgstr "Dossier personnel"
 
-#: mintcare/flatpaks.py:22
+#: mintcare/flatpaks.py:23
 msgid "Read and write all your personal files"
 msgstr "Lire et écrire tous vos fichiers personnels"
 
-#: mintcare/flatpaks.py:24
+#: mintcare/flatpaks.py:25
 msgid "Entire filesystem"
 msgstr "Tout le système de fichiers"
 
-#: mintcare/flatpaks.py:24
+#: mintcare/flatpaks.py:25
 msgid "Read and write almost every file on the computer"
 msgstr "Lire et écrire presque tous les fichiers de l'ordinateur"
 
-#: mintcare/flatpaks.py:26
+#: mintcare/flatpaks.py:27
 msgid "Downloads folder"
 msgstr "Dossier Téléchargements"
 
-#: mintcare/flatpaks.py:26
+#: mintcare/flatpaks.py:27
 msgid "Read and write ~/Downloads"
 msgstr "Lire et écrire ~/Téléchargements"
 
-#: mintcare/flatpaks.py:28
+#: mintcare/flatpaks.py:29
 msgid "All devices"
 msgstr "Tous les périphériques"
 
-#: mintcare/flatpaks.py:28
+#: mintcare/flatpaks.py:29
 msgid "Webcams, game controllers, USB and GPU devices"
 msgstr "Webcams, manettes, périphériques USB et GPU"
 
-#: mintcare/flatpaks.py:30
+#: mintcare/flatpaks.py:31
 msgid "PulseAudio / PipeWire audio"
 msgstr "Son PulseAudio / PipeWire"
 
-#: mintcare/flatpaks.py:32
+#: mintcare/flatpaks.py:33
 msgid "Legacy display access: can read other windows and keystrokes"
 msgstr ""
 "Accès d'affichage ancien : peut lire les autres fenêtres et les frappes au "
 "clavier"
 
-#: mintcare/flatpaks.py:138
+#: mintcare/flatpaks.py:139
 #, python-brace-format
 msgid "flatpak override failed ({0})"
 msgstr "échec de flatpak override ({0})"
 
-#: mintcare/flatpaks.py:144
+#: mintcare/flatpaks.py:145
 msgid "reset failed"
 msgstr "échec de la réinitialisation"
 
-#: mintcare/flatpaks.py:183
+#: mintcare/flatpaks.py:184
 msgid "Update system Flatpaks"
 msgstr "Mettre à jour les Flatpaks du système"
 
-#: mintcare/flatpaks.py:185
+#: mintcare/flatpaks.py:186
 msgid "Update your Flatpaks"
 msgstr "Mettre à jour vos Flatpaks"
 
-#: mintcare/flatpaks.py:190
+#: mintcare/flatpaks.py:191
 msgid "Repair system Flatpak installation"
 msgstr "Réparer l'installation Flatpak du système"
 
-#: mintcare/flatpaks.py:192
+#: mintcare/flatpaks.py:193
 msgid "Repair your Flatpak installation"
 msgstr "Réparer votre installation Flatpak"
 
@@ -5231,7 +5231,7 @@ msgstr[1] "{0} connexions"
 msgid "{0} now runs at lower priority"
 msgstr "{0} s'exécute maintenant avec une priorité plus basse"
 
-#: mintcare/gui_processes.py:206 mintcare/processes.py:343
+#: mintcare/gui_processes.py:206 mintcare/processes.py:351
 msgid "Could not change the priority"
 msgstr "Impossible de modifier la priorité"
 
@@ -8486,12 +8486,12 @@ msgstr[1] ""
 msgid "Idle since it started"
 msgstr "Inactif depuis son lancement"
 
-#: mintcare/processes.py:340
+#: mintcare/processes.py:348
 #, python-brace-format
 msgid "{0} has already closed"
 msgstr "{0} est déjà fermé"
 
-#: mintcare/processes.py:352
+#: mintcare/processes.py:360
 #, python-brace-format
 msgid "Restore normal priority: {0} ({1})"
 msgstr "Rétablir la priorité normale : {0} ({1})"
